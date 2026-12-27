@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>표 로딩과 갱신 · 업무 웹앱 설계도</title>
+<style>
+.report { width:100%;position:relative;background:#fff;container-type:inline-size;isolation:isolate;overflow:hidden }
+.report-block {position:absolute}
+.art,.art * {box-sizing:border-box;min-width:0;min-height:0}
+.art {font-family:"Noto Sans KR","Malgun Gothic",sans-serif;display:flex;flex-direction:column;width:100%;height:100%;overflow:hidden;color:#111827;letter-spacing:-.04em;font-size:2cqw;line-height:1.3;text-align:left;pointer-events:none}
+.art span,.art b {white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:none;max-width:100%}
+.art-title {font-size:4.9cqw;line-height:1.14;justify-content:center;padding-left:.55cqw;letter-spacing:-.046em}
+.art-title b {font-weight:800}
+.art-title.style-rule {border-left:.72cqw solid #2857eb;padding-left:1.6cqw}
+.art-metric {flex-direction:row;gap:2cqw}
+.art-metric div {flex:1;background:#eff2f7;border-radius:.72cqw;padding:1.65cqw 2.25cqw;display:flex;flex-direction:column;justify-content:space-between}
+.art-metric span {font-size:2.05cqw;font-weight:550}
+.art-metric strong {font-size:3.65cqw;font-weight:750}
+.art-text,.art-chart,.art-table,.art-area,.art-image {border:.14cqw solid #c4cbd8;background:#fff;border-radius:.7cqw;padding:1.8cqw 2cqw 2.3cqw;gap:2.7cqw}
+.art .region-name {font-size:2.76cqw;font-weight:730}
+.art .lines {display:flex;flex-direction:column;align-items:start;gap:1.8cqw}
+.art .lines i {height:1.9cqw;background:#d3d7df;border-radius:.44cqw}
+.art.style-bullets .lines {padding-left:2.8cqw}
+.art.style-bullets i:before {content:"";display:block;border-radius:50%;background:#6689fc;width:1.2cqw;height:1.2cqw;transform:translate(-2.55cqw,.35cqw)}
+.art .plot {flex:1;display:flex;position:relative;align-items:flex-end;justify-content:space-evenly;border-bottom:.16cqw solid #c7cfdd;background:repeating-linear-gradient(to top,transparent 0 calc(20% - .13cqw),#dfe4ed calc(20% - .13cqw) 20%)}
+.art .plot i {width:9.1%;background:#315ef8}
+.art .plot>div {display:flex;align-items:flex-end;width:14%;height:100%;gap:8%}
+.art .plot>div i {flex:1}
+.art .plot>div i:first-child {background:#b4c5fa}
+.art .h-bars {display:flex;flex:1;flex-direction:column;gap:6%;padding-inline:2%}
+.art .h-bars i {background:#96aef9;flex:1}
+.art .h-bars i:first-child {background:#315ef8}
+.art.style-funnel .h-bars {align-items:center;gap:2.5%}
+.art.style-funnel .h-bars i {clip-path:polygon(0 0,100% 0,91% 100%,9% 100%)}
+.art.style-funnel .h-bars i:nth-child(2){background:#577ff2}
+.art.style-funnel .h-bars i:nth-child(3){background:#7698f6}
+.art.style-funnel .h-bars i:last-child{background:#b6c9ff}
+.art .plot svg {position:absolute;width:100%;height:100%;inset:0}
+.art .donut {align-self:center;height:85%;aspect-ratio:1;max-width:100%;border-radius:50%;background:conic-gradient(#315ef8 0 45%,#92adff 45% 81%,#dbe4fc 81%);mask:radial-gradient(circle closest-side,transparent 0 58%,#000 59%)}
+.art-table {padding:1.8cqw 2.25cqw;gap:2cqw}
+.art .ghost-table {border:.13cqw solid #c3cad5;border-radius:.46cqw;overflow:hidden;display:flex;flex-direction:column;flex:1}
+.ghost-table div {display:flex;flex:1}
+.ghost-table div+div {border-top:.13cqw solid #ccd2dc}
+.ghost-table div:first-child {background:#ccd1da;flex:1.18}
+.ghost-table i {display:flex;align-items:center;flex:1}
+.ghost-table i+i {border-left:.12cqw solid #ccd2dc}
+.ghost-table div:first-child i+i {border-color:white}
+.ghost-table i span {height:35%;border-radius:.42cqw;background:#c8ced8;margin-left:10%}
+.ghost-table div:first-child span {background:#989fad}
+.style-stripe .ghost-table div:nth-child(even) {background:#f0f4fa}
+.style-total .ghost-table div:last-child {background:#e2eaff}
+.style-total .ghost-table div:last-child span {background:#7797f6}
+.art-divider {justify-content:center}
+.art-divider i {border-top:.2cqw solid #a8b1c2}
+.art-divider.style-dash i {border-top-style:dashed}
+.art-area {background:#f4f7fb50;border-style:dashed;border-width:.2cqw;color:#636e80;gap:0;padding:.8cqw}
+.art-area.style-note {background:#dbe6ff80;border-color:#5476d0;border-style:solid;color:#204ab5}
+.art-image {justify-content:center;align-items:center;color:#637088;background:#f3f6fa;gap:1.5cqw;padding:.5cqw}
+.art-image svg {width:8cqw;height:auto}
+.art-image.style-caption span {border-top:.13cqw solid #c3cad5;text-align:center;width:100%;padding-top:1cqw}
+.art.compact {justify-content:center;align-items:start;padding:.25cqw .45cqw;background:#f0f3fa}
+.art.compact .region-name {font-size:1.6cqw}
+
+.art.ui-part{justify-content:center;align-items:center;letter-spacing:0;font-size:initial;border-radius:5px}
+.art.ui-part>svg{display:block;width:100%;height:100%;min-height:0}
+.art.ui-frame {border:.13cqw solid #d6deeb;background:#f8faff;border-radius:.65cqw;padding:.35cqw}
+.art.ui-mock {font-size:1.55cqw;line-height:1.35;font-weight:500;color:#233249;letter-spacing:-.028em;border-radius:.62cqw;background:white}
+.ui-mock svg {width:1.25em;height:1.25em;display:block;flex:none}
+.ui-bar {display:flex;flex-direction:row;align-items:center;gap:1.1cqw;padding:0 1.25cqw}
+.ui-bar span,.ui-bar b {flex:0 1 auto}
+.ui-mock.ui-soft {background:#eef3f9}
+.ui-even {justify-content:space-evenly;padding:0 .25cqw}
+.ui-even svg:first-child {color:#2857df}
+.ui-mock.ui-status {font-size:1.28cqw;color:#415371;gap:1.5cqw}
+.ui-status i {height:.6em;width:.6em;border-radius:50%;background:#0a8b70}
+.ui-mock.ui-primary {background:#2857df;color:white;justify-content:center}
+.ui-switch {justify-content:center}
+.ui-switch i {background:#2857df;border-radius:2em;flex:none;width:2.8em;height:1.5em;display:flex;align-items:center;justify-content:flex-end;padding:.16em}
+.ui-switch i:before {content:"";background:white;border-radius:100%;width:1.18em;height:1.18em}
+.ui-slider i {flex:1;height:.32em;background:linear-gradient(90deg,#2857df 65%,#ccd6e7 65%);border-radius:1em;position:relative}
+.ui-slider i:after {content:"";width:1em;height:1em;position:absolute;background:#2857df;top:50%;left:65%;transform:translate(-50%,-50%);border-radius:50%}
+.ui-mock.ui-field {border:.12cqw solid #bac8dc;color:#576b85}
+.ui-field b {margin-left:auto;color:#2857df}
+.ui-tabs {border-bottom:.14cqw solid #d4dfea}
+.ui-tabs span,.ui-pages span {padding:.45em .7em}
+.ui-tabs span:first-child,.ui-pages span:nth-child(2) {color:#164bd4;font-weight:700;background:#e4edff;border-radius:.45em}
+.ui-mock.ui-nav,.ui-props,.ui-grid {border:.12cqw solid #cfd9e9}
+.ui-mock.ui-nav {background:#f6f8fc;padding:.9cqw;gap:.35cqw}
+.ui-nav>b,.ui-props>b {font-size:1.65cqw;padding:1.3cqw}
+.ui-nav .ui-bar {border-radius:.48cqw;height:4.2cqw;flex:none}
+.ui-tree .ui-bar:not(:first-of-type) {margin-left:1.8cqw}
+.ui-tree svg {color:#7296e4;fill:#dce7ff}
+.ui-nav .ui-bar:nth-child(3) {background:#e1eaff;color:#174cd6;font-weight:650}
+.ui-nav .ui-bar:nth-child(3) svg {color:#2b5bec}
+.ui-props>b,.ui-grid .ui-row:first-child {background:#f0f4fa;font-weight:700;color:#465979}
+.ui-props .ui-bar,.ui-grid .ui-row {display:flex;align-items:center;flex:1;border-top:.1cqw solid #e1e7f1;overflow:hidden}
+.ui-props .ui-bar span:first-child {color:#586981;width:34%}
+.ui-grid .ui-row:first-child {border:none}
+.ui-row span {flex:1;padding:0 1.3cqw}
+.ui-row span:first-child {flex:1.45}
+.ui-files .ui-row span:nth-child(2) {text-align:right}
+.ui-files .ui-row svg {display:inline-block;vertical-align:middle;margin-right:.6em;color:#537ccc}
+.ui-files .ui-row:nth-child(2) {background:#e6edff;color:#1343c6}
+.ui-row em {display:inline-block;font-size:.88em;font-style:normal;font-weight:600;background:#eef2f8;color:#455673;padding:.17em .7em;border-radius:1em}
+.ui-row em.done {background:#d9f5ee;color:#116551}
+.ui-row em.active {background:#e5eeff;color:#1b48bb}
+.art.ui-log {background:#1c2940;color:#e2ebfc;justify-content:space-evenly;padding:.35cqw 1.6cqw;font-size:1.4cqw;letter-spacing:0;font-variant-numeric:tabular-nums}
+.ui-log b {color:white}
+.ui-log span:nth-child(3) {color:#69e4c4}
+
+*{box-sizing:border-box} body{font:16px/1.65 "Noto Sans KR","Malgun Gothic",sans-serif;background:#f4f6fa;color:#172033;margin:0 auto;max-width:1264px;padding:clamp(12px,3vw,32px)}
+h1{font-size:24px;margin:0;overflow-wrap:anywhere} h2{font-size:20px;margin:32px 0 12px} p{color:#525f73} .report{box-shadow:0 0 0 1px #d3dae5} section{overflow:auto} table{border-collapse:collapse;background:#fff;font-size:14px;width:100%} th,td{padding:10px 12px;border:1px solid #d5dbe4;text-align:left;min-width:60px;white-space:pre-wrap;overflow-wrap:anywhere} th{background:#e7edf7;white-space:nowrap} td:nth-child(3),td:nth-child(4){min-width:120px} td:last-child{min-width:240px} pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;margin:0;background:white;padding:24px}
+</style></head>
+<body>
+<h1>표 로딩과 갱신 · 설계도</h1>
+<p>업무 웹앱 · 기준 폭 1200px · 설계 높이 824px · 객체 8개<br>그림과 수치는 배치 예시입니다. 실제 내용과 동작은 아래 명세에 따르세요.</p>
+<div class="report" style="aspect-ratio:1200/824"><div class="report-block" style="z-index:8;left:2%;top:2.912621359223301%;width:18.666666666666668%;height:90.29126213592234%"><div class="art ui-mock ui-nav "><b>업무 관리</b><div class="ui-bar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg><span>대시보드</span></div><div class="ui-bar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16M4 12h16M4 19h16"/></svg><span>업무 목록</span></div><div class="ui-bar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v16H3zM8 3v5m8-5v5M3 11h18"/></svg><span>일정</span></div><div class="ui-bar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h8l2 3h10v12H2Z"/></svg><span>파일 관리</span></div><div class="ui-bar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5 11-11"/></svg><span>완료 항목</span></div><div class="ui-bar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8V3h5m8 0h5v5m0 8v5h-5m-8 0H3v-5"/></svg><span>설정</span></div></div></div><div class="report-block" style="z-index:7;left:22.666666666666664%;top:2.912621359223301%;width:30.666666666666664%;height:5.825242718446602%"><div class="art ui-mock ui-bar "><span>홈</span><span>›</span><span>업무 관리</span><span>›</span><b>업무 목록</b></div></div><div class="report-block" style="z-index:6;left:58.666666666666664%;top:2.912621359223301%;width:23.333333333333332%;height:5.825242718446602%"><div class="art ui-mock ui-bar ui-field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6"/></svg><span>업무명 검색</span></div></div><div class="report-block" style="z-index:5;left:84%;top:2.912621359223301%;width:12%;height:5.825242718446602%"><div class="art ui-mock ui-bar ui-primary"><b>조회</b></div></div><div class="report-block" style="z-index:4;left:22.666666666666664%;top:11.650485436893204%;width:32%;height:7.766990291262135%"><div class="art ui-mock ui-bar ui-tabs ui-even"><span>전체</span><span>진행 중</span><span>완료</span></div></div><div class="report-block" style="z-index:3;left:62.66666666666667%;top:12.62135922330097%;width:33.33333333333333%;height:5.825242718446602%"><div class="art ui-mock ui-bar ui-field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v16H3zM8 3v5m8-5v5M3 11h18"/></svg><span>2026.04.01　–　2026.04.30</span></div></div><div class="report-block" style="z-index:2;left:22.666666666666664%;top:22.330097087378643%;width:73.33333333333333%;height:57.28155339805825%"><div class="art ui-mock ui-grid "><div class="ui-row"><span>업무명 ↑</span><span>담당</span><span>마감일</span><span>상태</span></div><div class="ui-row"><span>검사 기준 갱신</span><span>개발팀</span><span>04.16</span><span><em class="active">진행 중</em></span></div><div class="ui-row"><span>테스트 환경 점검</span><span>품질팀</span><span>04.17</span><span><em class="done">완료</em></span></div><div class="ui-row"><span>이미지 데이터 분류</span><span>개발팀</span><span>04.18</span><span><em class="">대기</em></span></div><div class="ui-row"><span>변경 이력 정리</span><span>기획팀</span><span>04.18</span><span><em class="done">완료</em></span></div><div class="ui-row"><span>신규 기능 검토</span><span>개발팀</span><span>04.19</span><span><em class="active">진행 중</em></span></div><div class="ui-row"><span>설정 화면 수정</span><span>개발팀</span><span>04.22</span><span><em class="">대기</em></span></div><div class="ui-row"><span>배포 일정 확인</span><span>기획팀</span><span>04.24</span><span><em class="">대기</em></span></div></div></div><div class="report-block" style="z-index:1;left:44.666666666666664%;top:83.49514563106796%;width:30%;height:7.766990291262135%"><div class="art ui-mock ui-bar ui-pages ui-even"><span>‹</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>›</span></div></div></div>
+<h2>객체 명세</h2>
+<p>왼쪽 위 원점 기준 CSS px입니다. 레이어 1이 맨 앞입니다. 배치 그림과 아래 표가 다르면 표를 따르세요.</p>
+<section tabindex="0" aria-label="객체 명세"><table>
+<thead><tr><th>레이어</th><th>종류</th><th>이름</th><th>영문명 / 유형</th><th>X</th><th>Y</th><th>W</th><th>H</th><th>AI에게 전달할 설명</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>왼쪽 메뉴</td><td>왼쪽 메뉴</td><td>Sidebar</td><td>24</td><td>24</td><td>224</td><td>744</td><td>왼쪽 메뉴로 업무 목록과 설정 화면을 전환해 줘.</td></tr>
+<tr><td>2</td><td>경로 표시줄</td><td>경로 표시줄</td><td>Breadcrumb</td><td>272</td><td>24</td><td>368</td><td>48</td><td>현재 페이지까지의 경로를 표시해 줘.</td></tr>
+<tr><td>3</td><td>검색창</td><td>검색창</td><td>Search Box</td><td>704</td><td>24</td><td>280</td><td>48</td><td>업무명으로 검색해 줘.</td></tr>
+<tr><td>4</td><td>버튼</td><td>조회</td><td>Button</td><td>1008</td><td>24</td><td>144</td><td>48</td><td>검색 조건을 적용해 줘.</td></tr>
+<tr><td>5</td><td>탭</td><td>탭</td><td>Tabs</td><td>272</td><td>96</td><td>384</td><td>64</td><td>전체, 진행 중, 완료 탭으로 나눠 줘.</td></tr>
+<tr><td>6</td><td>기간 선택기</td><td>기간 선택기</td><td>Date Range Picker</td><td>752</td><td>104</td><td>400</td><td>48</td><td>시작일과 종료일을 지정해 줘.</td></tr>
+<tr><td>7</td><td>데이터 표</td><td>데이터 표</td><td>Data Grid</td><td>272</td><td>184</td><td>880</td><td>472</td><td>업무명, 담당, 마감일, 상태를 정렬 가능한 열로 표시해 줘.
+디자인 효과 · 표 스켈레톤 (Table Skeleton) — 처음 조회할 때 열 제목과 너비를 유지하고 행마다 회색 틀을 표시한다. 결과가 오면 같은 자리에 값을 채우고 빈 결과와 오류는 구분해 안내한다.
+디자인 효과 · 이전 결과 유지 (Background Refresh) — 같은 조건으로 갱신할 때 이전 결과와 시각을 남기고 갱신 중임을 표시한다. 최신 요청이 성공하면 교체하고 실패하면 기존 결과임을 표시한다.
+디자인 효과 · 바뀐 셀 강조 (Cell Highlight) — 값이 실제로 바뀐 셀에만 잠시 배경 강조와 증감 기호를 표시하고 서서히 지운다. 정렬이나 필터 이동을 값 변경으로 처리하지 않는다.</td></tr>
+<tr><td>8</td><td>페이지 이동</td><td>페이지 이동</td><td>Pagination</td><td>536</td><td>688</td><td>360</td><td>64</td><td>이전·다음 페이지로 이동해도 검색 조건을 유지해 줘.</td></tr>
+</tbody></table></section>
+<h2>디자인 가이드</h2>
+<pre># 프로그램 화면 구현 가이드
+
+작업 폴더에서 지정된 설계도의 객체 명세를 읽고 실제 대상 프로그램에 화면을 구현한다. 설계도 자체는 보존한다. HTML은 배치를 전달하는 파일 형식이다. 구현 기술은 현재 프로젝트에 맞춘다.
+
+## 구현 전
+
+- 현재 화면, 사용할 프레임워크, 공용 부품, 변경할 범위와 유지할 동작을 확인한다. 새 프로젝트에서 대상 플랫폼이나 실행 환경을 알 수 없으면 먼저 질문한다.
+- 각 객체의 한글 종류와 영문명으로 해당 프레임워크의 부품을 찾는다. 이름은 화면에서의 역할, 설명은 사용자가 원하는 동작이다. 그림 속 숫자·그래프·아이콘·예시 문구를 실제 데이터나 요구사항으로 해석하지 않는다.
+- 동작이 명시되지 않은 항목은 기존 동작을 유지한다. 새 기능의 처리 방식이나 연결 대상이 모호하면 그 부분만 질문한다. 저장, 삭제, 외부 전송, 권한 변경을 추측해 추가하지 않는다.
+
+## 배치와 표현
+
+- 객체에 ‘디자인 효과’가 지정되면 해당 객체의 상태나 동작에만 적용한다. 예를 들어 표의 첫 조회에는 스켈레톤을 쓰고 같은 조건으로 갱신할 때는 이전 결과를 유지할 수 있다. 효과 예시의 장면이나 문구를 별도 부품으로 추가하지 않는다. 사용자 설명과 효과가 충돌하면 적용 전에 확인한다.
+- 로딩 표시는 실제 요청을 기준으로 시작하고 성공·실패·취소 시 해제한다. 시연 시간을 구현에 강제하지 않는다. 동작 줄이기 설정에서는 이동·반복·깜빡임을 생략하되 상태 정보는 유지한다.
+
+- 설계 폭은 1200px이고 왼쪽 위가 원점이다. X, Y는 위치이고 W, H는 너비와 높이다. 칸의 상대적인 크기와 정렬, 옆에 붙은 부품의 관계를 유지한다. 레이어 1이 가장 앞이다.
+- 창 크기, 화면 배율, 글자 크기가 달라져도 구성이 유지되도록 대상 환경의 레이아웃 기능을 사용한다. 도구 모음과 상태 표시줄의 위치를 유지하고 작업 영역이 남는 공간을 사용하게 한다. 표와 트리처럼 내용이 길어지는 곳은 필요한 영역 안에서 스크롤한다.
+- 공용 스타일을 우선하며 색상·글꼴·테두리와 세부 여백은 사용 목적에 맞춰 정한다. 일반 텍스트의 대비는 4.5:1 이상을 목표로 한다. 상태는 색만으로 알리지 않는다. 키보드로 이동하고 실행할 수 있게 하며 포커스 위치를 표시한다.
+- 미리보기 그림을 조작 부품으로 사용하지 않는다. 버튼·스위치·입력란은 실제 컨트롤로 구현한다. 차트에는 단위와 범례를 넣고, 이미지 측정은 원본 좌표와 화면 좌표를 구분한다. 확대나 이동으로 실제 측정값이 달라지지 않아야 한다.
+
+## 적용과 확인
+
+- 사용자의 작업 범위 밖에 있는 데이터·파일·API·권한은 유지한다. 기존 공용 부품이나 다른 화면을 변경해야 하면 영향 범위를 먼저 설명하고 승인을 기다린다. 외부 서비스 호출이나 의존성 추가가 필요하면 이유를 알린다.
+- 실행해서 각 부품의 조작, 상태 변경, 오류, 키보드 이동, 창 크기 변경을 확인한다. 기존 화면을 수정했다면 같은 입력으로 앞뒤 결과를 대조한다.
+- 결과에는 변경한 파일, 유지한 기능, 실제 확인한 동작과 미검증 항목, 이번 변경만 되돌릴 방법을 적는다.
+</pre>
+<script type="application/json" id="blueprint-data">{"format":"program-blueprint-1","target":"web","name":"표 로딩과 갱신","height":824,"items":[{"id":1,"type":"control","variant":"sidebar","x":24,"y":24,"w":224,"h":744,"note":"왼쪽 메뉴로 업무 목록과 설정 화면을 전환해 줘.","name":"왼쪽 메뉴"},{"id":2,"type":"control","variant":"crumb","x":272,"y":24,"w":368,"h":48,"note":"현재 페이지까지의 경로를 표시해 줘.","name":"경로 표시줄"},{"id":3,"type":"control","variant":"find","x":704,"y":24,"w":280,"h":48,"note":"업무명으로 검색해 줘.","name":"검색창"},{"id":4,"type":"control","variant":"button","x":1008,"y":24,"w":144,"h":48,"note":"검색 조건을 적용해 줘.","name":"조회"},{"id":5,"type":"control","variant":"tabs","x":272,"y":96,"w":384,"h":64,"note":"전체, 진행 중, 완료 탭으로 나눠 줘.","name":"탭"},{"id":6,"type":"control","variant":"dateRange","x":752,"y":104,"w":400,"h":48,"note":"시작일과 종료일을 지정해 줘.","name":"기간 선택기"},{"id":7,"type":"control","variant":"grid","x":272,"y":184,"w":880,"h":472,"note":"업무명, 담당, 마감일, 상태를 정렬 가능한 열로 표시해 줘.","name":"데이터 표","effects":["tableSk","keepData","cellFlash"]},{"id":8,"type":"control","variant":"pages","x":536,"y":688,"w":360,"h":64,"note":"이전·다음 페이지로 이동해도 검색 조건을 유지해 줘.","name":"페이지 이동"}]}</script>
+</body></html>

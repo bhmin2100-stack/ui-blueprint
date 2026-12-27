@@ -1,0 +1,18 @@
+// Use the Korean calendar day for both offline copies and the scheduled update.
+export const additions={
+  '2026-12-27':['keyTips','transfer','brush']
+}
+
+export const addedOn=Object.fromEntries(Object.entries(additions).flatMap(
+  ([date,ids])=>ids.map(id=>[id,date])
+))
+export function recentIds(now=Date.now()){
+  const day=86400000
+  const today=Math.floor((now+9*3600000)/day)
+  return Object.keys(additions).filter(date=>{
+    const age=today-Date.parse(date)/day
+    return age>=0&&age<7
+  }).sort().reverse().flatMap(date=>additions[date])
+}
+export const newIds=new Set(recentIds())
+export const newGroup='새로 추가'

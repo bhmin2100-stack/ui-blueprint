@@ -1,0 +1,10 @@
+node_modules/
+.vite/
+.build/
+*.zip
+!ui-blueprint.zip
+.env
+.env.*
+*.log
+*-설계도.html
+!examples/*-설계도.html
