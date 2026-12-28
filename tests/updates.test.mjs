@@ -2,6 +2,7 @@ import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {parts,findParts,byPart} from '../src/parts.js'
 import {recentIds,newIds,newGroup,additions,addedOn} from '../src/updates.js'
+import {maskCount,partArt} from '../src/part-art.js'
 
 test('every addition is dated once and references a real part',()=>{
   const ids=Object.values(additions).flat()
@@ -25,7 +26,19 @@ test('NEW includes seven Korean calendar days, excluding future and expired addi
   }
 })
 test('new examples can be found without knowing their names',()=>{
-  for(const [query,id] of [['마우스 없이','keyTips'],['양쪽 리스트','transfer'],['그래프 구간','brush']]){
+  for(const [query,id] of [['마우스 없이','keyTips'],['양쪽 리스트','transfer'],['그래프 구간','brush'],
+    ['최근 파일 고정','jumpList'],['빠진 항목','errorSummary'],['밝은 부분만','threshold']]){
     assert.ok(findParts({query}).includes(byPart[id]))
   }
+})
+test('threshold bounds are inclusive and showing the original preserves the selection',()=>{
+  const count=maskCount(128,255)
+  assert.equal(count,53)
+  assert.equal(maskCount(0,127)+count,270)
+  assert.equal(maskCount(0,0),0)
+  assert.equal(maskCount(255,255),1)
+  const original=partArt('threshold','',true,{overlay:false})
+  assert.match(original,/53 px/)
+  assert.doesNotMatch(original,/#ff545b/)
+  assert.match(partArt('threshold'),/#ff545b/)
 })

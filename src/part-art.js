@@ -50,6 +50,10 @@ function controls(k,name){
 }
 function menus(k,value){
   switch(k){
+    case 'jumpList':return panel(32,3,152,88)+t(45,18,'고정됨',10,gray)+folder(45,24)+t(69,34,'월간 점검')+
+      path('M163 23l6 6-2 1-4 4v3l-8-8h3l4-4Z M159 33l-5 5',blue,1.3,cloud)+
+      line(43,43,172,43)+t(45,58,'최근 사용',10,gray)+rect(39,62,138,22,cloud,4)+folder(45,67,blue)+t(69,78,'측정 결과',11,blue)+
+      rect(14,94,188,16,soft,4)+repeat(3,i=>rect(80+i*22,96,12,12,[gray,blue,teal][i],3))+line(101,110,115,110,blue,2)
     case 'keyTips':return panel(7,29,202,47)+['파일','편집','보기','도움말'].map((s,i)=>{
       const x=34+i*49
       return mid(x,56,s,12)+(value===false?'':rect(x-11,63,22,20,ink,4)+mid(x,77,'FEVH'[i],12,white,650))
@@ -103,6 +107,12 @@ function data(k,name){
     case 'spinner':return dot(60,56,15,'none',edge)+path('M60 41a15 15 0 0115 15',blue,4)+t(87,61,'처리 중',13)
     case 'empty':return folder(93,23)+search(113,38)+mid(108,65,'검색 결과가 없습니다',12)+mid(108,87,'조건 초기화',10,blue)
     case 'error':return rect(22,23,172,35,white,6,'#d54750')+t(35,45,'123',12)+t(23,79,'1 ~ 100 사이로 입력하세요',11,'#b52137')
+    case 'errorSummary':return rect(8,11,200,90,white,6,'#d74851')+rect(8,11,5,90,'#bf2542',2)+
+      dot(31,31,8,'#b52137')+mid(31,35,'!',12,white,800)+t(45,35,'수정할 항목 2개',13,ink,700)+
+      ['이름을 입력하세요','수량은 1 이상의 정수로 써 주세요'].map((s,i)=>{
+        const y=59+23*i
+        return dot(30,y-4,1.7,ink)+t(40,y,s,10,blue)+line(40,y+3,i?179:118,y+3,blue)+t(188,y,'↗',12,blue)
+      }).join('')
     case 'log':return rect(6,10,204,92,'#19263c',7)+['09:10   파일 열기','09:11   분석 시작','09:12   결과 12건','09:12   처리 완료'].map((s,i)=>t(21,31+i*19,s,11,i===3?'#78e1c2':'#e0eaff')).join('')
   }
 }
@@ -166,9 +176,36 @@ function graphs(k,value){
     case 'legend':return repeat(3,i=>dot(25+i*65,56,6,[blue,teal,violet][i])+t(37+i*65,60,['기준','측정','결과'][i],11))
   }
 }
+// A small, deterministic grayscale test image. The mask and histogram share the same pixels.
+const samplePixels=Array.from({length:18*15},(_,i)=>{
+  const x=i%18,y=Math.floor(i/18)
+  const light=(cx,cy,r)=>Math.max(0,1-Math.hypot(x-cx,y-cy)/r)
+  return Math.min(255,26+(x*7+y*11)%22+Math.round(227*light(5,5,5)+159*light(13,4,3)+205*light(11,11,4)))
+})
+export function maskCount(min,max){
+  return samplePixels.filter(v=>v>=min&&v<=max).length
+}
+function thresholdArt({min=128,max=255,overlay=true}={}){
+  const groups=new Map(),bins=Array(16).fill(0)
+  for(const [i,v] of samplePixels.entries()){
+    const color=overlay&&v>=min&&v<=max?'#ff545b':'rgb('+v+','+v+','+v+')'
+    const tile='M'+(8+6*(i%18))+' '+(11+6*Math.floor(i/18))+'h6v6h-6Z'
+    groups.set(color,(groups.get(color)||'')+tile)
+    bins[Math.floor(v/16)]++
+  }
+  const image=[...groups].map(([color,d])=>path(d,'none',0,color)).join('')
+  const chart=bins.map((n,i)=>{
+    const h=32*n/Math.max(...bins)
+    return rect(128+i*5,68-h,4,h,overlay&&16*i<=max&&16*i+15>=min?'#d33649':'#8293a9',1)
+  }).join('')
+  return '<g shape-rendering="crispEdges">'+image+'</g>'+mid(168,21,overlay?'선택 밝기':'원본 보기',10,gray)+
+    mid(168,35,min+' – '+max,12,ink,700)+chart+line(126,69,209,69)+
+    rect(127,77,82,22,overlay?'#ffe8eb':soft,5)+mid(168,92,maskCount(min,max)+' px',12,overlay?'#af1936':ink,750)
+}
 function measure(k,value){
   const img=picture(14,5,188,102), nodes=[[62,26],[145,26],[62,82],[145,82]]
   switch(k){
+    case 'threshold':return thresholdArt(value)
     case 'viewer':return img+rect(160,82,37,20,ink,3)+mid(179,96,'100%',10,white)
     case 'thumbs':return repeat(4,i=>rect(2+i*54,30,50,52,white,3,i===1?blue:edge)+picture(5+i*54,33,44,46,['#71c6cd','#7d9cea','#9e87d7','#74a2cf'][i]))
     case 'zoom':return btn(26,39,34,'−',false,34)+panel(66,39,84,34)+mid(108,61,'100%',13)+btn(156,39,34,'+',false,34)

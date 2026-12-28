@@ -2,6 +2,16 @@
 
 편집기와 백과사전에는 직접 그린 벡터 그림과 예시 동작을 넣습니다. 아래 자료는 용어와 사용 방식을 살펴본 공개 문서입니다. 프로그램을 열 때 외부 자료를 불러오지 않습니다.
 
+## 2026-12-28
+
+부품 3종을 더해 전체 126종이 됐습니다. 각 그림을 누르면 **직접 해 보기**에서 예시를 조작할 수 있습니다.
+
+| 부품 | 직접 해 보기 | 참고 |
+| --- | --- | --- |
+| 점프 목록 · Jump List | 예시 앱 버튼을 우클릭하거나 누른 뒤 최근 파일을 고정하고 다시 해제하세요. 실제 Windows 파일 목록에는 접근하지 않습니다. | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/shell/taskbar-extensions#jump-lists) |
+| 오류 요약 · Error Summary | 요약에서 오류를 골라 해당 입력칸으로 이동하세요. 이름과 수량을 고친 후 다시 검사할 수 있습니다. | [GOV.UK Design System](https://design-system.service.gov.uk/components/error-summary/) |
+| 밝기 마스크 · Threshold Mask | 최소·최대 밝기를 조절해 합성 이미지에서 선택한 픽셀 수를 확인하고 원본과 비교하세요. | [ImageJ](https://imagej.net/ij/docs/menus/image.html#threshold) |
+
 ## 2026-12-27
 
 부품 3종을 추가해 전체 123종이 됐습니다. 객체 추가 옆의 **NEW**에서 모아 보고 그림을 캔버스로 끌어 놓을 수 있습니다.

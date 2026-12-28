@@ -1,6 +1,26 @@
-import {partArt} from './part-art.js'
+import {partArt,maskCount} from './part-art.js'
 
 export const extraDemos={
+  jumpList:`<div class="pb-jump">
+    <div id="pb-destinations" hidden></div>
+    <button data-taskbar aria-expanded="false" aria-controls="pb-destinations">작업 표시줄 · 예시 앱</button>
+    <output aria-live="polite">버튼을 우클릭하거나 눌러 보세요.</output>
+  </div>`,
+  errorSummary:`<div class="pb-validation">
+    <div data-summary tabindex="-1"></div>
+    <label>이름<input type="text" maxlength="30" aria-describedby="pb-name-note" required></label>
+    <small id="pb-name-note">이름을 입력하세요</small>
+    <label>수량<input type="number" min="1" step="1" value="0" aria-describedby="pb-count-note" required></label>
+    <small id="pb-count-note">수량은 1 이상의 정수로 써 주세요</small>
+    <div><button data-validate class="pb-action">다시 검사</button> <button data-restart>초기화</button></div>
+  </div>`,
+  threshold:`<div class="pb-mask">
+    <div data-image aria-hidden="true"></div>
+    <label>최소<input type="range" min="0" max="255" value="128" aria-label="최소 밝기"><span></span></label>
+    <label>최대<input type="range" min="0" max="255" value="255" aria-label="최대 밝기"><span></span></label>
+    <label><input type="checkbox" checked>선택 영역 덧칠</label>
+    <output aria-live="polite"></output>
+  </div>`,
   keyTips:'<button data-keytips aria-pressed="true">키 안내 숨기기</button><output aria-live="polite">F · E · V · H 중 하나를 누르세요.</output>',
   transfer:`<div class="pb-transfer">
     <label>사용 가능<select multiple size="4"><option selected>담당자</option><option>우선순위</option><option>수정일</option></select></label>
@@ -13,7 +33,111 @@ export const extraDemos={
     <button data-clear>전체 구간</button>`
 }
 
+function jumpDemo(root){
+  const trigger=root.querySelector('[data-taskbar]'),list=root.querySelector('#pb-destinations')
+  const names=['월간 점검','측정 결과','검사 일지']
+  const pinned=new Set([0])
+  let recent=[1,2,0]
+  const status=root.querySelector('output')
+  function render(){
+    const group=(label,ids)=>ids.length?'<strong>'+label+'</strong>'+ids.map(i=>{
+      const action=pinned.has(i)?'고정 해제':'고정'
+      return `<div><button data-doc="${i}">${names[i]}</button><button data-pin="${i}" aria-label="${names[i]} ${action}">${action}</button></div>`
+    }).join(''):''
+    list.innerHTML=group('고정됨',[...pinned])+group('최근 사용',recent.filter(i=>!pinned.has(i)))
+  }
+  function toggle(open){
+    list.hidden=!open
+    trigger.setAttribute('aria-expanded',open)
+    if(open){
+      render()
+      status.value='파일을 열거나 목록에 고정해 보세요.'
+      list.querySelector('button').focus()
+    }else trigger.focus()
+  }
+  trigger.onclick=()=>toggle(list.hidden)
+  trigger.oncontextmenu=e=>{e.preventDefault();toggle(true)}
+  list.onclick=e=>{
+    const d=e.target.dataset
+    if('pin' in d){
+      const i=Number(d.pin)
+      if(pinned.has(i))pinned.delete(i)
+      else pinned.add(i)
+      render()
+      list.querySelector('[data-pin="'+i+'"]').focus()
+      status.value=names[i]+(pinned.has(i)?' 고정됨':' 고정 해제됨')
+    }
+    if('doc' in d){
+      const i=Number(d.doc)
+      recent=[i,...recent.filter(j=>j!==i)]
+      status.value=names[i]+' 열림 · 예시'
+      toggle(false)
+    }
+  }
+  root.onkeydown=e=>{
+    if(e.key==='Escape'&&!list.hidden){
+      e.preventDefault()
+      e.stopPropagation()
+      toggle(false)
+    }
+  }
+}
+
+function summaryDemo(root){
+  const summary=root.querySelector('[data-summary]')
+  const inputs=[...root.querySelectorAll('input')],hints=root.querySelectorAll('small')
+  function check(focus){
+    const errors=[]
+    inputs.forEach((field,i)=>{
+      const ok=field.value.trim()!==''&&field.validity.valid
+      field.setAttribute('aria-invalid',!ok)
+      hints[i].hidden=ok
+      if(!ok)errors.push(i)
+    })
+    summary.classList.toggle('pb-valid',!errors.length)
+    summary.textContent=errors.length?'수정할 항목 '+errors.length+'개':'모두 올바르게 입력했어요.'
+    for(const i of errors){
+      const link=document.createElement('button')
+      link.textContent=hints[i].textContent
+      link.onclick=()=>inputs[i].focus()
+      summary.append(link)
+    }
+    if(focus)summary.focus()
+  }
+  root.querySelector('[data-validate]').onclick=()=>check(true)
+  root.querySelector('[data-restart]').onclick=()=>{
+    for(const input of inputs)input.value=input.defaultValue
+    check(true)
+  }
+  root.onkeydown=e=>{
+    if(e.key==='Enter'&&!e.isComposing&&inputs.includes(e.target)){e.preventDefault();check(true)}
+  }
+  check(false)
+}
+
+function maskDemo(root){
+  const [lower,upper,show]=root.querySelectorAll('input')
+  function update(event){
+    if(lower.valueAsNumber>upper.valueAsNumber){
+      if(event.target===lower)lower.value=upper.value
+      else upper.value=lower.value
+    }
+    const min=lower.valueAsNumber,max=upper.valueAsNumber
+    lower.nextElementSibling.textContent=min
+    upper.nextElementSibling.textContent=max
+    const image=partArt('threshold','',true,{min,max,overlay:show.checked})
+    root.querySelector('[data-image]').innerHTML=image
+    root.closest('dialog').querySelector('.pb-big').innerHTML=image
+    root.querySelector('output').value='선택 '+maskCount(min,max)+' / '+maskCount(0,255)+' px'
+  }
+  root.oninput=update
+  update()
+}
+
 export function mountExtra(el,id){
+  if(id==='jumpList')return jumpDemo(el.querySelector('.pb-jump'))
+  if(id==='errorSummary')return summaryDemo(el.querySelector('.pb-validation'))
+  if(id==='threshold')return maskDemo(el.querySelector('.pb-mask'))
   const out=el.querySelector('output')
   if(id==='keyTips'){
     const toggle=el.querySelector('button')

@@ -206,6 +206,27 @@
 .pb-demo .pb-brush-row{display:flex;justify-content:center;width:100%}
 .pb-demo:has(.pb-brush) input{width:66px}
 .pb-demo:has(.pb-brush) button{padding:5px 8px}
+.pb-jump,.pb-validation,.pb-mask{width:100%;max-width:350px;min-width:0;font-size:13px;display:grid;gap:8px}
+.pb-jump{justify-items:center}
+.pb-jump [data-taskbar]{color:#fff;background:#263958;border-color:#263958}
+#pb-destinations{width:100%;padding:10px 12px;border:1px solid var(--p-line);border-radius:10px}
+#pb-destinations strong{color:#4d6182;display:block;padding:4px;font-size:12px}
+#pb-destinations div{display:flex;align-items:center;gap:6px}
+#pb-destinations button{padding:4px 8px;min-height:32px}
+#pb-destinations [data-doc]{justify-content:flex-start;flex:1;border:0}
+#pb-destinations [data-pin]{min-height:28px;color:#1e50a4;font-size:12px}
+.pb-validation [data-summary]{padding:10px 14px;border:2px solid #ba3044;border-radius:6px;font-weight:700}
+.pb-validation [data-summary]:focus{outline:2px solid var(--p-blue);outline-offset:2px}
+.pb-validation .pb-valid{border-color:#08745e;color:#08745e}
+.pb-validation [data-summary] button{display:block;font-size:13px;min-height:27px;color:#194bbd;padding:2px 0;border:0;text-decoration:underline;text-underline-offset:3px;white-space:normal;text-align:left}
+.pb-validation input{flex:1}
+.pb-validation input[aria-invalid=true]{border-color:#ba3044}
+.pb-validation small{margin:-5px 0 0 32px;color:#af2439;font-size:12px}
+.pb-mask [data-image]{width:min(100%,266px);justify-self:center;aspect-ratio:216/112}
+.pb-mask [data-image] svg{display:block}
+.pb-mask input[type=range]{flex:1;min-height:24px;margin:0;padding:0}
+.pb-mask label span{min-width:28px;text-align:right;font-variant-numeric:tabular-nums}
+.pb-mask label:last-of-type,.pb-mask output{justify-self:center}
 
 main.part-browser:empty{display:none}
 @media screen{main.part-browser:not(:empty)+.ref{display:none}}
@@ -238,7 +259,7 @@ main.part-browser:empty{display:none}
 }
 </style>
 </head><body><main class="part-browser"></main><div class="ref"><section>
-    <header><small>블루프린트　/　디자인 객체 백과사전</small><small>01　/　15</small></header>
+    <header><small>블루프린트　/　디자인 객체 백과사전</small><small>01　/　17</small></header>
     <h2>버튼과 선택</h2>
     <div class="ref-list"><article>
       <div><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="버튼" width="100%" height="100%" viewBox="0 0 216 112" font-family="Noto Sans KR, Malgun Gothic, sans-serif"><rect x="50" y="34" width="116" height="44" rx="9" fill="#295be7" stroke="none"/><text x="108" y="61" font-size="14" fill="#fff" font-weight="650" text-anchor="middle">저장하기</text></svg></div>
@@ -282,7 +303,7 @@ main.part-browser:empty{display:none}
       <p>별 개수로 평가를 입력해요.</p>
     </article></div>
   </section><section>
-    <header><small>블루프린트　/　디자인 객체 백과사전</small><small>02　/　15</small></header>
+    <header><small>블루프린트　/　디자인 객체 백과사전</small><small>02　/　17</small></header>
     <h2>글자와 값 입력</h2>
     <div class="ref-list"><article>
       <div><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="한 줄 입력란" width="100%" height="100%" viewBox="0 0 216 112" font-family="Noto Sans KR, Malgun Gothic, sans-serif"><rect x="17" y="37" width="182" height="38" rx="7" fill="#fff" stroke="#cad5e5"/><text x="30" y="60" font-size="12" fill="#60718b" font-weight="550" text-anchor="start">이름을 입력하세요</text><path d="M25 47L25 65" stroke="#295be7" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
@@ -326,7 +347,7 @@ main.part-browser:empty{display:none}
       <p>파일을 끌어다 놓는 자리를 표시해요.</p>
     </article></div>
   </section><section>
-    <header><small>블루프린트　/　디자인 객체 백과사전</small><small>03　/　15</small></header>
+    <header><small>블루프린트　/　디자인 객체 백과사전</small><small>03　/　17</small></header>
     <h2>메뉴와 탐색</h2>
     <div class="ref-list"><article>
       <div><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="상단 메뉴 바" width="100%" height="100%" viewBox="0 0 216 112" font-family="Noto Sans KR, Malgun Gothic, sans-serif"><rect x="4" y="39" width="208" height="34" rx="7" fill="#fff" stroke="#cad5e5"/><text x="24" y="60" font-size="11" fill="#25344c" font-weight="550" text-anchor="middle">파일</text><text x="65" y="60" font-size="11" fill="#25344c" font-weight="550" text-anchor="middle">편집</text><text x="106" y="60" font-size="11" fill="#25344c" font-weight="550" text-anchor="middle">보기</text><text x="147" y="60" font-size="11" fill="#25344c" font-weight="550" text-anchor="middle">도구</text><text x="188" y="60" font-size="11" fill="#25344c" font-weight="550" text-anchor="middle">도움말</text></svg></div>
@@ -354,7 +375,7 @@ main.part-browser:empty{display:none}
       <p>같은 자리에서 여러 화면을 전환해요.</p>
     </article></div>
   </section><section>
-    <header><small>블루프린트　/　디자인 객체 백과사전</small><small>04　/　15</small></header>
+    <header><small>블루프린트　/　디자인 객체 백과사전</small><small>04　/　17</small></header>
     <h2>메뉴와 탐색</h2>
     <div class="ref-list"><article>
       <div><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="경로 표시줄" width="100%" height="100%" viewBox="0 0 216 112" font-family="Noto Sans KR, Malgun Gothic, sans-serif"><text x="8" y="60" font-size="12" fill="#60718b" font-weight="550" text-anchor="start">홈</text><path d="M36 51l5 5-5 5M118 51l5 5-5 5" stroke="#60718b" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="54" y="60" font-size="12" fill="#60718b" font-weight="550" text-anchor="start">프로젝트</text><text x="138" y="60" font-size="12" fill="#25344c" font-weight="550" text-anchor="start">검사 기록</text></svg></div>
@@ -373,12 +394,16 @@ main.part-browser:empty{display:none}
       <h3>우클릭 메뉴 <small lang="en">Context Menu</small></h3>
       <p>선택한 대상에 맞는 명령을 보여 줘요.</p>
     </article><article>
+      <div><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="점프 목록" width="100%" height="100%" viewBox="0 0 216 112" font-family="Noto Sans KR, Malgun Gothic, sans-serif"><rect x="32" y="3" width="152" height="88" rx="7" fill="#fff" stroke="#cad5e5"/><text x="45" y="18" font-size="10" fill="#60718b" font-weight="550" text-anchor="start">고정됨</text><g transform="translate(45 24)"><path d="M0 0h6l2 2h8v10H0Z" stroke="none" stroke-width="0" fill="#91b2ff" stroke-linecap="round" stroke-linejoin="round"/></g><text x="69" y="34" font-size="11" fill="#25344c" font-weight="550" text-anchor="start">월간 점검</text><path d="M163 23l6 6-2 1-4 4v3l-8-8h3l4-4Z M159 33l-5 5" stroke="#295be7" stroke-width="1.3" fill="#e3ecff" stroke-linecap="round" stroke-linejoin="round"/><path d="M43 43L172 43" stroke="#cad5e5" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="45" y="58" font-size="10" fill="#60718b" font-weight="550" text-anchor="start">최근 사용</text><rect x="39" y="62" width="138" height="22" rx="4" fill="#e3ecff" stroke="none"/><g transform="translate(45 67)"><path d="M0 0h6l2 2h8v10H0Z" stroke="none" stroke-width="0" fill="#295be7" stroke-linecap="round" stroke-linejoin="round"/></g><text x="69" y="78" font-size="11" fill="#295be7" font-weight="550" text-anchor="start">측정 결과</text><rect x="14" y="94" width="188" height="16" rx="4" fill="#eef3fa" stroke="none"/><rect x="80" y="96" width="12" height="12" rx="3" fill="#60718b" stroke="none"/><rect x="102" y="96" width="12" height="12" rx="3" fill="#295be7" stroke="none"/><rect x="124" y="96" width="12" height="12" rx="3" fill="#18887c" stroke="none"/><path d="M101 110L115 110" stroke="#295be7" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <h3>점프 목록 <small lang="en">Jump List</small></h3>
+      <p>작업 표시줄에서 앱을 우클릭해 최근 파일을 열거나 자주 쓰는 파일을 고정해요.</p>
+    </article><article>
       <div><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="명령 검색창" width="100%" height="100%" viewBox="0 0 216 112" font-family="Noto Sans KR, Malgun Gothic, sans-serif"><rect x="14" y="6" width="188" height="100" rx="7" fill="#fff" stroke="#cad5e5"/><circle cx="32" cy="22" r="5" fill="none" stroke="#60718b"/><path d="M36 26L40 30" stroke="#60718b" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="49" y="26" font-size="11" fill="#60718b" font-weight="550" text-anchor="start">명령 찾기</text><path d="M15 39L201 39" stroke="#cad5e5" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="26" y="45" width="164" height="17" rx="4" fill="#e3ecff" stroke="none"/><text x="38" y="57" font-size="10" fill="#295be7" font-weight="550" text-anchor="start">새 창 열기</text><rect x="26" y="64" width="164" height="17" rx="4" fill="#fff" stroke="none"/><text x="38" y="76" font-size="10" fill="#25344c" font-weight="550" text-anchor="start">파일 저장</text><rect x="26" y="83" width="164" height="17" rx="4" fill="#fff" stroke="none"/><text x="38" y="95" font-size="10" fill="#25344c" font-weight="550" text-anchor="start">창 닫기</text></svg></div>
       <h3>명령 검색창 <small lang="en">Command Palette</small></h3>
       <p>이름으로 명령을 찾아 실행해요.</p>
     </article></div>
   </section><section>
-    <header><small>블루프린트　/　디자인 객체 백과사전</small><small>05　/　15</small></header>
+    <header><small>블루프린트　/　디자인 객체 백과사전</small><small>05　/　17</small></header>
     <h2>창과 패널</h2>
     <div class="ref-list"><article>
       <div><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="창 제목 표시줄" width="100%" height="100%" viewBox="0 0 216 112" font-family="Noto Sans KR, Malgun Gothic, sans-serif"><rect x="4" y="40" width="208" height="32" rx="7" fill="#fff" stroke="#cad5e5"/><rect x="13" y="51" width="11" height="11" rx="3" fill="#295be7" stroke="none"/><text x="31" y="60" font-size="11" fill="#25344c" font-weight="550" text-anchor="start">작업 공간</text><path d="M139 56L148 56" stroke="#60718b" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="165" y="52" width="8" height="8" rx="0" fill="#fff" stroke="#60718b"/><g transform="translate(197 56)"><path d="M-3 -3l6 6m0-6l-6 6" stroke="#60718b" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g></svg></div>
@@ -422,7 +447,7 @@ main.part-browser:empty{display:none}
       <p>가려진 내용을 위아래로 살펴봐요.</p>
     </article></div>
   </section><section>
-    <header><small>블루프린트　/　디자인 객체 백과사전</small><small>06　/　15</small></header>
+    <header><small>블루프린트　/　디자인 객체 백과사전</small><small>06　/　17</small></header>
     <h2>표와 목록</h2>
     <div class="ref-list"><article>
       <div><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="데이터 표" width="100%" height="100%" viewBox="0 0 216 112" font-family="Noto Sans KR, Malgun Gothic, sans-serif"><rect x="5" y="6" width="206" height="100" rx="7" fill="#fff" stroke="#cad5e5"/><rect x="6" y="7" width="204" height="23" rx="4" fill="#eef3fa" stroke="none"/><text x="15" y="23" font-size="10" fill="#60718b" font-weight="680" text-anchor="start">항목</text><text x="70" y="23" font-size="10" fill="#60718b" font-weight="680" text-anchor="start">수량</text><text x="116" y="23" font-size="10" fill="#60718b" font-weight="680" text-anchor="start">상태</text><text x="162" y="23" font-size="10" fill="#60718b" font-weight="680" text-anchor="start">담당</text><path d="M6 30L210 30" stroke="#cad5e5" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="15" y="47" font-size="10" fill="#25344c" font-weight="500" text-anchor="start">검사 A</text><text x="70" y="47" font-size="10" fill="#25344c" font-weight="500" text-anchor="start">12</text><text x="116" y="47" font-size="10" fill="#25344c" font-weight="500" text-anchor="start">완료</text><text x="162" y="47" font-size="10" fill="#25344c" font-weight="500" text-anchor="start">A팀</text><path d="M6 54L210 54" stroke="#cad5e5" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="6" y="55" width="204" height="23" rx="0" fill="#e3ecff" stroke="none"/><text x="15" y="71" font-size="10" fill="#25344c" font-weight="500" text-anchor="start">검사 B</text><text x="70" y="71" font-size="10" fill="#25344c" font-weight="500" text-anchor="start">8</text><text x="116" y="71" font-size="10" fill="#25344c" font-weight="500" text-anchor="start">대기</text><text x="162" y="71" font-size="10" fill="#25344c" font-weight="500" text-anchor="start">B팀</text><path d="M6 78L210 78" stroke="#cad5e5" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="15" y="95" font-size="10" fill="#25344c" font-weight="500" text-anchor="start">검사 C</text><text x="70" y="95" font-size="10" fill="#25344c" font-weight="500" text-anchor="start">4</text><text x="116" y="95" font-size="10" fill="#25344c" font-weight="500" text-anchor="start">완료</text><text x="162" y="95" font-size="10" fill="#25344c" font-weight="500" text-anchor="start">A팀</text></svg></div>
@@ -450,7 +475,7 @@ main.part-browser:empty{display:none}
       <p>한 대상의 이름과 요약을 묶어요.</p>
     </article></div>
   </section><section>
-    <header><small>블루프린트　/　디자인 객체 백과사전</small><small>07　/　15</small></header>
+    <header><small>블루프린트　/　디자인 객체 백과사전</small><small>07　/　17</small></header>
     <h2>표와 목록</h2>
     <div class="ref-list"><article>
       <div><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="칸반 보드" width="100%" height="100%" viewBox="0 0 216 112" font-family="Noto Sans KR, Malgun Gothic, sans-serif"><rect x="3" y="6" width="66" height="100" rx="6" fill="#eef3fa" stroke="none"/><text x="36" y="22" font-size="10" fill="#25344c" font-weight="550" text-anchor="middle">대기</text><rect x="7" y="30" width="58" height="29" rx="4" fill="#fff" stroke="#cad5e5"/><rect x="13" y="37" width="24" height="4" rx="2" fill="#295be7" stroke="none"/><rect x="13" y="47" width="42" height="4" rx="2" fill="#cad5e5" stroke="none"/><rect x="7" y="64" width="58" height="29" rx="4" fill="#fff" stroke="#cad5e5"/><rect x="13" y="71" width="24" height="4" rx="2" fill="#295be7" stroke="none"/><rect x="13" y="81" width="42" height="4" rx="2" fill="#cad5e5" stroke="none"/><rect x="74" y="6" width="66" height="100" rx="6" fill="#eef3fa" stroke="none"/><text x="107" y="22" font-size="10" fill="#25344c" font-weight="550" text-anchor="middle">진행</text><rect x="78" y="30" width="58" height="29" rx="4" fill="#fff" stroke="#cad5e5"/><rect x="84" y="37" width="24" height="4" rx="2" fill="#8769df" stroke="none"/><rect x="84" y="47" width="42" height="4" rx="2" fill="#cad5e5" stroke="none"/><rect x="145" y="6" width="66" height="100" rx="6" fill="#eef3fa" stroke="none"/><text x="178" y="22" font-size="10" fill="#25344c" font-weight="550" text-anchor="middle">완료</text><rect x="149" y="30" width="58" height="29" rx="4" fill="#fff" stroke="#cad5e5"/><rect x="155" y="37" width="24" height="4" rx="2" fill="#18887c" stroke="none"/><rect x="155" y="47" width="42" height="4" rx="2" fill="#cad5e5" stroke="none"/><rect x="149" y="64" width="58" height="29" rx="4" fill="#fff" stroke="#cad5e5"/><rect x="155" y="71" width="24" height="4" rx="2" fill="#18887c" stroke="none"/><rect x="155" y="81" width="42" height="4" rx="2" fill="#cad5e5" stroke="none"/></svg></div>
@@ -474,7 +499,7 @@ main.part-browser:empty{display:none}
       <p>전체 작업 중 완료한 비율을 표시해요.</p>
     </article></div>
   </section><section>
-    <header><small>블루프린트　/　디자인 객체 백과사전</small><small>08　/　15</small></header>
+    <header><small>블루프린트　/　디자인 객체 백과사전</small><small>08　/　17</small></header>
     <h2>알림과 상태</h2>
     <div class="ref-list"><article>
       <div><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="확인 대화상자" width="100%" height="100%" viewBox="0 0 216 112" font-family="Noto Sans KR, Malgun Gothic, sans-serif"><rect x="14" y="6" width="188" height="100" rx="7" fill="#fff" stroke="#cad5e5"/><text x="28" y="31" font-size="12" fill="#25344c" font-weight="650" text-anchor="start">변경 사항을 저장할까요?</text><text x="28" y="51" font-size="10" fill="#60718b" font-weight="550" text-anchor="start">저장한 후 창을 닫습니다.</text><rect x="81" y="70" width="48" height="26" rx="5" fill="#fff" stroke="#cad5e5"/><text x="105" y="87" font-size="11" fill="#25344c" font-weight="630" text-anchor="middle">취소</text><rect x="136" y="70" width="52" height="26" rx="5" fill="#295be7" stroke="#295be7"/><text x="162" y="87" font-size="11" fill="#fff" font-weight="630" text-anchor="middle">저장</text></svg></div>
@@ -500,7 +525,11 @@ main.part-browser:empty{display:none}
       <div><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="로딩 표시" width="100%" height="100%" viewBox="0 0 216 112" font-family="Noto Sans KR, Malgun Gothic, sans-serif"><circle cx="60" cy="56" r="15" fill="none" stroke="#cad5e5"/><path d="M60 41a15 15 0 0115 15" stroke="#295be7" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="87" y="61" font-size="13" fill="#25344c" font-weight="550" text-anchor="start">처리 중</text></svg></div>
       <h3>로딩 표시 <small lang="en">Spinner</small></h3>
       <p>남은 시간을 모를 때 처리 중임을 알려요.</p>
-    </article><article>
+    </article></div>
+  </section><section>
+    <header><small>블루프린트　/　디자인 객체 백과사전</small><small>09　/　17</small></header>
+    <h2>알림과 상태</h2>
+    <div class="ref-list"><article>
       <div><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="기본 스켈레톤" width="100%" height="100%" viewBox="0 0 216 112" font-family="Noto Sans KR, Malgun Gothic, sans-serif"><rect x="12" y="19" width="192" height="74" rx="7" fill="#fff" stroke="#cfdaea"/><circle cx="52" cy="55" r="21" fill="#dbe4f0" stroke="none"/><rect x="84" y="45" width="57" height="8" rx="3" fill="#dbe4f0" stroke="none"/><rect x="84" y="59" width="95" height="6" rx="3" fill="#e8eef8" stroke="none"/></svg></div>
       <h3>기본 스켈레톤 <small lang="en">Skeleton Screen</small></h3>
       <p>내용이 들어올 자리를 먼저 보여 줘요.</p>
@@ -513,12 +542,16 @@ main.part-browser:empty{display:none}
       <h3>입력 오류 <small lang="en">Validation Message</small></h3>
       <p>틀린 값 바로 아래에 수정법을 알려요.</p>
     </article><article>
+      <div><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="오류 요약" width="100%" height="100%" viewBox="0 0 216 112" font-family="Noto Sans KR, Malgun Gothic, sans-serif"><rect x="8" y="11" width="200" height="90" rx="6" fill="#fff" stroke="#d74851"/><rect x="8" y="11" width="5" height="90" rx="2" fill="#bf2542" stroke="none"/><circle cx="31" cy="31" r="8" fill="#b52137" stroke="none"/><text x="31" y="35" font-size="12" fill="#fff" font-weight="800" text-anchor="middle">!</text><text x="45" y="35" font-size="13" fill="#25344c" font-weight="700" text-anchor="start">수정할 항목 2개</text><circle cx="30" cy="55" r="1.7" fill="#25344c" stroke="none"/><text x="40" y="59" font-size="10" fill="#295be7" font-weight="550" text-anchor="start">이름을 입력하세요</text><path d="M40 62L118 62" stroke="#295be7" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="188" y="59" font-size="12" fill="#295be7" font-weight="550" text-anchor="start">↗</text><circle cx="30" cy="78" r="1.7" fill="#25344c" stroke="none"/><text x="40" y="82" font-size="10" fill="#295be7" font-weight="550" text-anchor="start">수량은 1 이상의 정수로 써 주세요</text><path d="M40 85L179 85" stroke="#295be7" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="188" y="82" font-size="12" fill="#295be7" font-weight="550" text-anchor="start">↗</text></svg></div>
+      <h3>오류 요약 <small lang="en">Error Summary</small></h3>
+      <p>양식 위에 잘못 입력한 항목을 모아 보여 주고 누르면 해당 칸으로 이동해요.</p>
+    </article><article>
       <div><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="실행 로그" width="100%" height="100%" viewBox="0 0 216 112" font-family="Noto Sans KR, Malgun Gothic, sans-serif"><rect x="6" y="10" width="204" height="92" rx="7" fill="#19263c" stroke="none"/><text x="21" y="31" font-size="11" fill="#e0eaff" font-weight="550" text-anchor="start">09:10   파일 열기</text><text x="21" y="50" font-size="11" fill="#e0eaff" font-weight="550" text-anchor="start">09:11   분석 시작</text><text x="21" y="69" font-size="11" fill="#e0eaff" font-weight="550" text-anchor="start">09:12   결과 12건</text><text x="21" y="88" font-size="11" fill="#78e1c2" font-weight="550" text-anchor="start">09:12   처리 완료</text></svg></div>
       <h3>실행 로그 <small lang="en">Log Console</small></h3>
       <p>시간순으로 프로그램의 동작을 기록해요.</p>
     </article></div>
   </section><section>
-    <header><small>블루프린트　/　디자인 객체 백과사전</small><small>09　/　15</small></header>
+    <header><small>블루프린트　/　디자인 객체 백과사전</small><small>10　/　17</small></header>
     <h2>날짜와 업무</h2>
     <div class="ref-list"><article>
       <div><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="달력" width="100%" height="100%" viewBox="0 0 216 112" font-family="Noto Sans KR, Malgun Gothic, sans-serif"><rect x="44" y="2" width="128" height="108" rx="7" fill="#fff" stroke="#cad5e5"/><text x="108" y="18" font-size="11" fill="#25344c" font-weight="550" text-anchor="middle">4월</text><path d="M51 26L164 26" stroke="#cad5e5" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="59" y="38" font-size="9" fill="#25344c" font-weight="550" text-anchor="middle">1</text><text x="75" y="38" font-size="9" fill="#25344c" font-weight="550" text-anchor="middle">2</text><text x="91" y="38" font-size="9" fill="#25344c" font-weight="550" text-anchor="middle">3</text><text x="107" y="38" font-size="9" fill="#25344c" font-weight="550" text-anchor="middle">4</text><text x="123" y="38" font-size="9" fill="#25344c" font-weight="550" text-anchor="middle">5</text><text x="139" y="38" font-size="9" fill="#25344c" font-weight="550" text-anchor="middle">6</text><text x="155" y="38" font-size="9" fill="#25344c" font-weight="550" text-anchor="middle">7</text><text x="59" y="53" font-size="9" fill="#25344c" font-weight="550" text-anchor="middle">8</text><text x="75" y="53" font-size="9" fill="#25344c" font-weight="550" text-anchor="middle">9</text><text x="91" y="53" font-size="9" fill="#25344c" font-weight="550" text-anchor="middle">10</text><text x="107" y="53" font-size="9" fill="#25344c" font-weight="550" text-anchor="middle">11</text><text x="123" y="53" font-size="9" fill="#25344c" font-weight="550" text-anchor="middle">12</text><text x="139" y="53" font-size="9" fill="#25344c" font-weight="550" text-anchor="middle">13</text><text x="155" y="53" font-size="9" fill="#25344c" font-weight="550" text-anchor="middle">14</text><text x="59" y="68" font-size="9" fill="#25344c" font-weight="550" text-anchor="middle">15</text><circle cx="75" cy="65" r="7" fill="#295be7" stroke="none"/><text x="75" y="68" font-size="9" fill="#fff" font-weight="550" text-anchor="middle">16</text><text x="91" y="68" font-size="9" fill="#25344c" font-weight="550" text-anchor="middle">17</text><text x="107" y="68" font-size="9" fill="#25344c" font-weight="550" text-anchor="middle">18</text><text x="123" y="68" font-size="9" fill="#25344c" font-weight="550" text-anchor="middle">19</text><text x="139" y="68" font-size="9" fill="#25344c" font-weight="550" text-anchor="middle">20</text><text x="155" y="68" font-size="9" fill="#25344c" font-weight="550" text-anchor="middle">21</text><text x="59" y="83" font-size="9" fill="#25344c" font-weight="550" text-anchor="middle">22</text><text x="75" y="83" font-size="9" fill="#25344c" font-weight="550" text-anchor="middle">23</text><text x="91" y="83" font-size="9" fill="#25344c" font-weight="550" text-anchor="middle">24</text><text x="107" y="83" font-size="9" fill="#25344c" font-weight="550" text-anchor="middle">25</text><text x="123" y="83" font-size="9" fill="#25344c" font-weight="550" text-anchor="middle">26</text><text x="139" y="83" font-size="9" fill="#25344c" font-weight="550" text-anchor="middle">27</text><text x="155" y="83" font-size="9" fill="#25344c" font-weight="550" text-anchor="middle">28</text><text x="59" y="98" font-size="9" fill="#25344c" font-weight="550" text-anchor="middle">29</text><text x="75" y="98" font-size="9" fill="#25344c" font-weight="550" text-anchor="middle">30</text></svg></div>
@@ -562,7 +595,7 @@ main.part-browser:empty{display:none}
       <p>줄 번호와 함께 코드를 편집해요.</p>
     </article></div>
   </section><section>
-    <header><small>블루프린트　/　디자인 객체 백과사전</small><small>10　/　15</small></header>
+    <header><small>블루프린트　/　디자인 객체 백과사전</small><small>11　/　17</small></header>
     <h2>기본 차트</h2>
     <div class="ref-list"><article>
       <div><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="막대 차트" width="100%" height="100%" viewBox="0 0 216 112" font-family="Noto Sans KR, Malgun Gothic, sans-serif"><path d="M18 16L199 16" stroke="#dbe4ef" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 42L199 42" stroke="#dbe4ef" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 68L199 68" stroke="#dbe4ef" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 94L199 94" stroke="#dbe4ef" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="20" y="65" width="18.714285714285715" height="29" rx="2" fill="#89aafa" stroke="none"/><rect x="45.714285714285715" y="44" width="18.714285714285715" height="50" rx="2" fill="#89aafa" stroke="none"/><rect x="71.42857142857143" y="56" width="18.714285714285715" height="38" rx="2" fill="#89aafa" stroke="none"/><rect x="97.14285714285714" y="22" width="18.714285714285715" height="72" rx="2" fill="#89aafa" stroke="none"/><rect x="122.85714285714286" y="47" width="18.714285714285715" height="47" rx="2" fill="#89aafa" stroke="none"/><rect x="148.57142857142858" y="34" width="18.714285714285715" height="60" rx="2" fill="#89aafa" stroke="none"/><rect x="174.28571428571428" y="13" width="18.714285714285715" height="81" rx="2" fill="#295be7" stroke="none"/></svg></div>
@@ -606,7 +639,7 @@ main.part-browser:empty{display:none}
       <p>단계가 지날 때마다 남는 수를 봐요.</p>
     </article></div>
   </section><section>
-    <header><small>블루프린트　/　디자인 객체 백과사전</small><small>11　/　15</small></header>
+    <header><small>블루프린트　/　디자인 객체 백과사전</small><small>12　/　17</small></header>
     <h2>데이터 분석</h2>
     <div class="ref-list"><article>
       <div><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="산점도" width="100%" height="100%" viewBox="0 0 216 112" font-family="Noto Sans KR, Malgun Gothic, sans-serif"><path d="M18 16L199 16" stroke="#dbe4ef" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 42L199 42" stroke="#dbe4ef" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 68L199 68" stroke="#dbe4ef" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 94L199 94" stroke="#dbe4ef" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="34" cy="84" r="3" fill="#20aa91bc" stroke="none"/><circle cx="81" cy="56.099138830731306" r="3" fill="#376debaf" stroke="none"/><circle cx="128" cy="63.91509045353317" r="3" fill="#376debaf" stroke="none"/><circle cx="175" cy="16.114736930607556" r="3" fill="#20aa91bc" stroke="none"/><circle cx="73" cy="75.82029791017514" r="3" fill="#376debaf" stroke="none"/><circle cx="120" cy="55.2853473277273" r="3" fill="#376debaf" stroke="none"/><circle cx="167" cy="20.645075919467395" r="3" fill="#20aa91bc" stroke="none"/><circle cx="65" cy="88.20936509948181" r="3" fill="#376debaf" stroke="none"/><circle cx="112" cy="42.27714236534408" r="3" fill="#376debaf" stroke="none"/><circle cx="159" cy="39.32541272387981" r="3" fill="#20aa91bc" stroke="none"/><circle cx="57" cy="82.94327648701204" r="3" fill="#376debaf" stroke="none"/><circle cx="104" cy="42.61060123659534" r="3" fill="#376debaf" stroke="none"/><circle cx="151" cy="54.88598201194246" r="3" fill="#20aa91bc" stroke="none"/><circle cx="49" cy="69.19345868314873" r="3" fill="#376debaf" stroke="none"/><circle cx="96" cy="59.27423568129516" r="3" fill="#376debaf" stroke="none"/><circle cx="143" cy="53.50180698611847" r="3" fill="#20aa91bc" stroke="none"/><circle cx="41" cy="65.49891229025181" r="3" fill="#376debaf" stroke="none"/><circle cx="88" cy="77.22508513089551" r="3" fill="#376debaf" stroke="none"/><circle cx="135" cy="40.05797838573809" r="3" fill="#20aa91bc" stroke="none"/><circle cx="182" cy="22.675796598019353" r="3" fill="#376debaf" stroke="none"/><circle cx="80" cy="79.99887045163274" r="3" fill="#376debaf" stroke="none"/><circle cx="127" cy="32.75562929762588" r="3" fill="#20aa91bc" stroke="none"/><circle cx="174" cy="42.086562547203684" r="3" fill="#376debaf" stroke="none"/><circle cx="72" cy="67.88954087850547" r="3" fill="#376debaf" stroke="none"/><circle cx="119" cy="43.014586798774225" r="3" fill="#20aa91bc" stroke="none"/><circle cx="166" cy="49.034918701027586" r="3" fill="#376debaf" stroke="none"/><circle cx="64" cy="57.624700806180115" r="3" fill="#376debaf" stroke="none"/><circle cx="111" cy="62.86381397707282" r="3" fill="#20aa91bc" stroke="none"/><circle cx="158" cy="39.20533180377548" r="3" fill="#376debaf" stroke="none"/><circle cx="56" cy="63.8953040613497" r="3" fill="#376debaf" stroke="none"/><circle cx="103" cy="73.74287876446347" r="3" fill="#20aa91bc" stroke="none"/><circle cx="150" cy="26.80815732371117" r="3" fill="#376debaf" stroke="none"/><circle cx="48" cy="83.13417937430614" r="3" fill="#376debaf" stroke="none"/><circle cx="95" cy="66.99603346236552" r="3" fill="#20aa91bc" stroke="none"/><circle cx="142" cy="28.88883258051736" r="3" fill="#376debaf" stroke="none"/><circle cx="40" cy="97.45483371143514" r="3" fill="#376debaf" stroke="none"/><circle cx="87" cy="53.42972832952151" r="3" fill="#20aa91bc" stroke="none"/></svg></div>
@@ -634,7 +667,7 @@ main.part-browser:empty{display:none}
       <p>점의 크기로 세 번째 값을 나타내요.</p>
     </article></div>
   </section><section>
-    <header><small>블루프린트　/　디자인 객체 백과사전</small><small>12　/　15</small></header>
+    <header><small>블루프린트　/　디자인 객체 백과사전</small><small>13　/　17</small></header>
     <h2>데이터 분석</h2>
     <div class="ref-list"><article>
       <div><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="관리도" width="100%" height="100%" viewBox="0 0 216 112" font-family="Noto Sans KR, Malgun Gothic, sans-serif"><path d="M18 16L199 16" stroke="#dbe4ef" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 42L199 42" stroke="#dbe4ef" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 68L199 68" stroke="#dbe4ef" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 94L199 94" stroke="#dbe4ef" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 29L199 29" stroke="#dc7850" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 79L199 79" stroke="#dc7850" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 50L46 40 72 61 106 21 127 37 151 65 174 49 197 56" stroke="#295be7" stroke-width="2.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="106" cy="21" r="4" fill="#db552f" stroke="none"/></svg></div>
@@ -658,12 +691,16 @@ main.part-browser:empty{display:none}
       <p>그래프 위를 쓸어 관심 구간을 표시해요.</p>
     </article></div>
   </section><section>
-    <header><small>블루프린트　/　디자인 객체 백과사전</small><small>13　/　15</small></header>
+    <header><small>블루프린트　/　디자인 객체 백과사전</small><small>14　/　17</small></header>
     <h2>이미지와 측정</h2>
     <div class="ref-list"><article>
       <div><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="이미지 뷰어" width="100%" height="100%" viewBox="0 0 216 112" font-family="Noto Sans KR, Malgun Gothic, sans-serif"><g transform="translate(14 5)"><svg width="188" height="102" viewBox="0 0 180 96" preserveAspectRatio="none"><rect x="0" y="0" width="180" height="96" rx="3" fill="#e6eeff" stroke="none"/><circle cx="132" cy="24" r="11" fill="#ffc461" stroke="none"/><path d="M0 80L54 20L95 57L128 37L180 86V96H0Z" stroke="none" stroke-width="0" fill="#9ab6fa" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 67L31 45L84 82L113 62L180 91V96H0Z" stroke="none" stroke-width="0" fill="#4967af" stroke-linecap="round" stroke-linejoin="round"/></svg></g><rect x="160" y="82" width="37" height="20" rx="3" fill="#25344c" stroke="none"/><text x="179" y="96" font-size="10" fill="#fff" font-weight="550" text-anchor="middle">100%</text></svg></div>
       <h3>이미지 뷰어 <small lang="en">Image Viewer</small></h3>
       <p>원본 이미지를 작업 영역에 표시해요.</p>
+    </article><article>
+      <div><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="밝기 마스크" width="100%" height="100%" viewBox="0 0 216 112" font-family="Noto Sans KR, Malgun Gothic, sans-serif"><g shape-rendering="crispEdges"><path d="M8 11h6v6h-6ZM74 17h6v6h-6ZM8 23h6v6h-6ZM8 35h6v6h-6ZM8 47h6v6h-6ZM74 53h6v6h-6ZM8 59h6v6h-6ZM8 71h6v6h-6ZM8 83h6v6h-6ZM8 95h6v6h-6Z" stroke="none" stroke-width="0" fill="rgb(26,26,26)" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 11h6v6h-6ZM80 17h6v6h-6ZM14 23h6v6h-6ZM80 53h6v6h-6ZM14 59h6v6h-6ZM14 71h6v6h-6ZM14 83h6v6h-6ZM14 95h6v6h-6Z" stroke="none" stroke-width="0" fill="rgb(33,33,33)" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 11h6v6h-6ZM86 17h6v6h-6ZM86 53h6v6h-6ZM20 71h6v6h-6ZM20 83h6v6h-6ZM20 95h6v6h-6Z" stroke="none" stroke-width="0" fill="rgb(40,40,40)" stroke-linecap="round" stroke-linejoin="round"/><path d="M26 11h6v6h-6ZM92 17h6v6h-6ZM92 53h6v6h-6ZM56 65h6v6h-6ZM26 71h6v6h-6ZM26 83h6v6h-6ZM56 89h6v6h-6ZM26 95h6v6h-6Z" stroke="none" stroke-width="0" fill="rgb(47,47,47)" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 11h6v6h-6ZM98 17h6v6h-6ZM98 53h6v6h-6ZM98 65h6v6h-6ZM32 71h6v6h-6ZM98 77h6v6h-6ZM32 83h6v6h-6ZM98 89h6v6h-6ZM32 95h6v6h-6Z" stroke="none" stroke-width="0" fill="rgb(32,32,32)" stroke-linecap="round" stroke-linejoin="round"/><path d="M38 11h6v6h-6ZM104 17h6v6h-6ZM104 29h6v6h-6ZM104 41h6v6h-6ZM104 53h6v6h-6ZM104 65h6v6h-6ZM38 71h6v6h-6ZM104 77h6v6h-6ZM38 83h6v6h-6ZM104 89h6v6h-6ZM38 95h6v6h-6Z" stroke="none" stroke-width="0" fill="rgb(39,39,39)" stroke-linecap="round" stroke-linejoin="round"/><path d="M44 11h6v6h-6ZM110 17h6v6h-6ZM74 23h6v6h-6ZM110 29h6v6h-6ZM110 41h6v6h-6ZM74 47h6v6h-6ZM110 53h6v6h-6ZM110 65h6v6h-6ZM44 71h6v6h-6ZM110 77h6v6h-6ZM44 83h6v6h-6ZM110 89h6v6h-6ZM44 95h6v6h-6Z" stroke="none" stroke-width="0" fill="rgb(46,46,46)" stroke-linecap="round" stroke-linejoin="round"/><path d="M50 11h6v6h-6ZM50 71h6v6h-6ZM50 83h6v6h-6ZM50 95h6v6h-6Z" stroke="none" stroke-width="0" fill="rgb(31,31,31)" stroke-linecap="round" stroke-linejoin="round"/><path d="M56 11h6v6h-6ZM56 95h6v6h-6Z" stroke="none" stroke-width="0" fill="rgb(38,38,38)" stroke-linecap="round" stroke-linejoin="round"/><path d="M62 11h6v6h-6ZM62 23h6v6h-6Z" stroke="none" stroke-width="0" fill="rgb(45,45,45)" stroke-linecap="round" stroke-linejoin="round"/><path d="M68 11h6v6h-6ZM68 23h6v6h-6ZM68 35h6v6h-6ZM68 47h6v6h-6Z" stroke="none" stroke-width="0" fill="rgb(30,30,30)" stroke-linecap="round" stroke-linejoin="round"/><path d="M74 11h6v6h-6ZM8 17h6v6h-6ZM8 29h6v6h-6ZM8 41h6v6h-6ZM8 53h6v6h-6ZM8 65h6v6h-6ZM8 77h6v6h-6ZM8 89h6v6h-6Z" stroke="none" stroke-width="0" fill="rgb(37,37,37)" stroke-linecap="round" stroke-linejoin="round"/><path d="M80 11h6v6h-6ZM14 17h6v6h-6ZM14 65h6v6h-6ZM14 77h6v6h-6ZM14 89h6v6h-6Z" stroke="none" stroke-width="0" fill="rgb(44,44,44)" stroke-linecap="round" stroke-linejoin="round"/><path d="M86 11h6v6h-6ZM20 17h6v6h-6ZM20 65h6v6h-6ZM20 77h6v6h-6ZM20 89h6v6h-6Z" stroke="none" stroke-width="0" fill="rgb(29,29,29)" stroke-linecap="round" stroke-linejoin="round"/><path d="M92 11h6v6h-6ZM92 59h6v6h-6ZM26 77h6v6h-6ZM26 89h6v6h-6ZM92 95h6v6h-6Z" stroke="none" stroke-width="0" fill="rgb(36,36,36)" stroke-linecap="round" stroke-linejoin="round"/><path d="M98 11h6v6h-6ZM98 59h6v6h-6ZM98 71h6v6h-6ZM32 77h6v6h-6ZM98 83h6v6h-6ZM32 89h6v6h-6ZM98 95h6v6h-6Z" stroke="none" stroke-width="0" fill="rgb(43,43,43)" stroke-linecap="round" stroke-linejoin="round"/><path d="M104 11h6v6h-6ZM104 23h6v6h-6ZM104 35h6v6h-6ZM104 47h6v6h-6ZM104 59h6v6h-6ZM104 71h6v6h-6ZM38 77h6v6h-6ZM104 83h6v6h-6ZM38 89h6v6h-6ZM104 95h6v6h-6Z" stroke="none" stroke-width="0" fill="rgb(28,28,28)" stroke-linecap="round" stroke-linejoin="round"/><path d="M110 11h6v6h-6ZM110 23h6v6h-6ZM110 35h6v6h-6ZM110 47h6v6h-6ZM110 59h6v6h-6ZM110 71h6v6h-6ZM44 77h6v6h-6ZM110 83h6v6h-6ZM44 89h6v6h-6ZM110 95h6v6h-6Z" stroke="none" stroke-width="0" fill="rgb(35,35,35)" stroke-linecap="round" stroke-linejoin="round"/><path d="M26 17h6v6h-6ZM26 65h6v6h-6Z" stroke="none" stroke-width="0" fill="rgb(60,60,60)" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 17h6v6h-6ZM32 65h6v6h-6Z" stroke="none" stroke-width="0" fill="rgb(83,83,83)" stroke-linecap="round" stroke-linejoin="round"/><path d="M38 17h6v6h-6ZM14 35h6v6h-6ZM14 47h6v6h-6ZM68 59h6v6h-6ZM38 65h6v6h-6ZM68 95h6v6h-6Z" stroke="none" stroke-width="0" fill="rgb(73,73,73)" stroke-linecap="round" stroke-linejoin="round"/><path d="M44 17h6v6h-6ZM44 65h6v6h-6Z" stroke="none" stroke-width="0" fill="rgb(75,75,75)" stroke-linecap="round" stroke-linejoin="round"/><path d="M50 17h6v6h-6ZM74 29h6v6h-6ZM74 41h6v6h-6ZM50 65h6v6h-6Z" stroke="none" stroke-width="0" fill="rgb(66,66,66)" stroke-linecap="round" stroke-linejoin="round"/><path d="M56 17h6v6h-6Z" stroke="none" stroke-width="0" fill="rgb(27,27,27)" stroke-linecap="round" stroke-linejoin="round"/><path d="M62 17h6v6h-6Z" stroke="none" stroke-width="0" fill="rgb(34,34,34)" stroke-linecap="round" stroke-linejoin="round"/><path d="M68 17h6v6h-6ZM68 29h6v6h-6ZM68 41h6v6h-6ZM68 53h6v6h-6Z" stroke="none" stroke-width="0" fill="rgb(41,41,41)" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 23h6v6h-6ZM20 59h6v6h-6Z" stroke="none" stroke-width="0" fill="rgb(74,74,74)" stroke-linecap="round" stroke-linejoin="round"/><path d="M26 23h6v6h-6ZM26 59h6v6h-6Z" stroke="none" stroke-width="0" fill="rgb(110,110,110)" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 23h6v6h-6ZM32 59h6v6h-6Z" stroke="none" stroke-width="0" fill="rgb(115,115,115)" stroke-linecap="round" stroke-linejoin="round"/><path d="M38 23h6v6h-6ZM44 23h6v6h-6ZM26 29h6v6h-6ZM32 29h6v6h-6ZM38 29h6v6h-6ZM44 29h6v6h-6ZM50 29h6v6h-6ZM86 29h6v6h-6ZM92 29h6v6h-6ZM26 35h6v6h-6ZM32 35h6v6h-6ZM38 35h6v6h-6ZM44 35h6v6h-6ZM50 35h6v6h-6ZM80 35h6v6h-6ZM86 35h6v6h-6ZM92 35h6v6h-6ZM26 41h6v6h-6ZM32 41h6v6h-6ZM38 41h6v6h-6ZM44 41h6v6h-6ZM50 41h6v6h-6ZM86 41h6v6h-6ZM92 41h6v6h-6ZM26 47h6v6h-6ZM32 47h6v6h-6ZM38 47h6v6h-6ZM44 47h6v6h-6ZM50 47h6v6h-6ZM26 53h6v6h-6ZM32 53h6v6h-6ZM38 53h6v6h-6ZM44 53h6v6h-6ZM50 53h6v6h-6ZM38 59h6v6h-6ZM44 59h6v6h-6ZM68 65h6v6h-6ZM74 65h6v6h-6ZM62 71h6v6h-6ZM68 71h6v6h-6ZM74 71h6v6h-6ZM80 71h6v6h-6ZM62 77h6v6h-6ZM68 77h6v6h-6ZM74 77h6v6h-6ZM80 77h6v6h-6ZM86 77h6v6h-6ZM62 83h6v6h-6ZM68 83h6v6h-6ZM74 83h6v6h-6ZM80 83h6v6h-6ZM68 89h6v6h-6ZM74 89h6v6h-6Z" stroke="none" stroke-width="0" fill="#ff545b" stroke-linecap="round" stroke-linejoin="round"/><path d="M50 23h6v6h-6ZM50 59h6v6h-6ZM62 65h6v6h-6ZM62 89h6v6h-6Z" stroke="none" stroke-width="0" fill="rgb(94,94,94)" stroke-linecap="round" stroke-linejoin="round"/><path d="M56 23h6v6h-6ZM98 29h6v6h-6ZM98 41h6v6h-6ZM56 59h6v6h-6Z" stroke="none" stroke-width="0" fill="rgb(72,72,72)" stroke-linecap="round" stroke-linejoin="round"/><path d="M80 23h6v6h-6ZM80 47h6v6h-6Z" stroke="none" stroke-width="0" fill="rgb(84,84,84)" stroke-linecap="round" stroke-linejoin="round"/><path d="M86 23h6v6h-6ZM86 47h6v6h-6Z" stroke="none" stroke-width="0" fill="rgb(82,82,82)" stroke-linecap="round" stroke-linejoin="round"/><path d="M92 23h6v6h-6ZM92 47h6v6h-6Z" stroke="none" stroke-width="0" fill="rgb(76,76,76)" stroke-linecap="round" stroke-linejoin="round"/><path d="M98 23h6v6h-6ZM98 47h6v6h-6Z" stroke="none" stroke-width="0" fill="rgb(52,52,52)" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 29h6v6h-6ZM14 53h6v6h-6Z" stroke="none" stroke-width="0" fill="rgb(68,68,68)" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 29h6v6h-6ZM20 53h6v6h-6Z" stroke="none" stroke-width="0" fill="rgb(92,92,92)" stroke-linecap="round" stroke-linejoin="round"/><path d="M56 29h6v6h-6ZM74 35h6v6h-6ZM56 53h6v6h-6Z" stroke="none" stroke-width="0" fill="rgb(90,90,90)" stroke-linecap="round" stroke-linejoin="round"/><path d="M62 29h6v6h-6ZM62 53h6v6h-6Z" stroke="none" stroke-width="0" fill="rgb(58,58,58)" stroke-linecap="round" stroke-linejoin="round"/><path d="M80 29h6v6h-6ZM80 41h6v6h-6Z" stroke="none" stroke-width="0" fill="rgb(117,117,117)" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 35h6v6h-6ZM20 47h6v6h-6ZM80 65h6v6h-6ZM80 89h6v6h-6Z" stroke="none" stroke-width="0" fill="rgb(123,123,123)" stroke-linecap="round" stroke-linejoin="round"/><path d="M56 35h6v6h-6ZM56 47h6v6h-6Z" stroke="none" stroke-width="0" fill="rgb(121,121,121)" stroke-linecap="round" stroke-linejoin="round"/><path d="M62 35h6v6h-6ZM62 47h6v6h-6Z" stroke="none" stroke-width="0" fill="rgb(85,85,85)" stroke-linecap="round" stroke-linejoin="round"/><path d="M98 35h6v6h-6Z" stroke="none" stroke-width="0" fill="rgb(96,96,96)" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 41h6v6h-6Z" stroke="none" stroke-width="0" fill="rgb(89,89,89)" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 41h6v6h-6Z" stroke="none" stroke-width="0" fill="rgb(120,120,120)" stroke-linecap="round" stroke-linejoin="round"/><path d="M56 41h6v6h-6Z" stroke="none" stroke-width="0" fill="rgb(118,118,118)" stroke-linecap="round" stroke-linejoin="round"/><path d="M62 41h6v6h-6ZM92 71h6v6h-6ZM92 83h6v6h-6Z" stroke="none" stroke-width="0" fill="rgb(79,79,79)" stroke-linecap="round" stroke-linejoin="round"/><path d="M62 59h6v6h-6ZM62 95h6v6h-6Z" stroke="none" stroke-width="0" fill="rgb(65,65,65)" stroke-linecap="round" stroke-linejoin="round"/><path d="M74 59h6v6h-6ZM74 95h6v6h-6Z" stroke="none" stroke-width="0" fill="rgb(88,88,88)" stroke-linecap="round" stroke-linejoin="round"/><path d="M80 59h6v6h-6ZM80 95h6v6h-6Z" stroke="none" stroke-width="0" fill="rgb(87,87,87)" stroke-linecap="round" stroke-linejoin="round"/><path d="M86 59h6v6h-6ZM86 95h6v6h-6Z" stroke="none" stroke-width="0" fill="rgb(49,49,49)" stroke-linecap="round" stroke-linejoin="round"/><path d="M86 65h6v6h-6ZM86 89h6v6h-6Z" stroke="none" stroke-width="0" fill="rgb(100,100,100)" stroke-linecap="round" stroke-linejoin="round"/><path d="M92 65h6v6h-6ZM92 89h6v6h-6Z" stroke="none" stroke-width="0" fill="rgb(67,67,67)" stroke-linecap="round" stroke-linejoin="round"/><path d="M56 71h6v6h-6ZM56 83h6v6h-6Z" stroke="none" stroke-width="0" fill="rgb(81,81,81)" stroke-linecap="round" stroke-linejoin="round"/><path d="M86 71h6v6h-6ZM86 83h6v6h-6Z" stroke="none" stroke-width="0" fill="rgb(119,119,119)" stroke-linecap="round" stroke-linejoin="round"/><path d="M50 77h6v6h-6ZM50 89h6v6h-6Z" stroke="none" stroke-width="0" fill="rgb(42,42,42)" stroke-linecap="round" stroke-linejoin="round"/><path d="M56 77h6v6h-6Z" stroke="none" stroke-width="0" fill="rgb(78,78,78)" stroke-linecap="round" stroke-linejoin="round"/><path d="M92 77h6v6h-6Z" stroke="none" stroke-width="0" fill="rgb(98,98,98)" stroke-linecap="round" stroke-linejoin="round"/></g><text x="168" y="21" font-size="10" fill="#60718b" font-weight="550" text-anchor="middle">선택 밝기</text><text x="168" y="35" font-size="12" fill="#25344c" font-weight="700" text-anchor="middle">128 – 255</text><rect x="128" y="68" width="4" height="0" rx="1" fill="#8293a9" stroke="none"/><rect x="133" y="57.227722772277225" width="4" height="10.772277227722773" rx="1" fill="#8293a9" stroke="none"/><rect x="138" y="36" width="4" height="32" rx="1" fill="#8293a9" stroke="none"/><rect x="143" y="65.46534653465346" width="4" height="2.5346534653465347" rx="1" fill="#8293a9" stroke="none"/><rect x="148" y="58.495049504950494" width="4" height="9.504950495049505" rx="1" fill="#8293a9" stroke="none"/><rect x="153" y="60.396039603960396" width="4" height="7.603960396039604" rx="1" fill="#8293a9" stroke="none"/><rect x="158" y="66.0990099009901" width="4" height="1.900990099009901" rx="1" fill="#8293a9" stroke="none"/><rect x="163" y="63.56435643564356" width="4" height="4.435643564356436" rx="1" fill="#8293a9" stroke="none"/><rect x="168" y="61.98019801980198" width="4" height="6.01980198019802" rx="1" fill="#d33649" stroke="none"/><rect x="173" y="66.41584158415841" width="4" height="1.5841584158415842" rx="1" fill="#d33649" stroke="none"/><rect x="178" y="64.51485148514851" width="4" height="3.485148514851485" rx="1" fill="#d33649" stroke="none"/><rect x="183" y="65.78217821782178" width="4" height="2.217821782178218" rx="1" fill="#d33649" stroke="none"/><rect x="188" y="67.04950495049505" width="4" height="0.9504950495049505" rx="1" fill="#d33649" stroke="none"/><rect x="193" y="66.41584158415841" width="4" height="1.5841584158415842" rx="1" fill="#d33649" stroke="none"/><rect x="198" y="67.36633663366337" width="4" height="0.6336633663366337" rx="1" fill="#d33649" stroke="none"/><rect x="203" y="67.68316831683168" width="4" height="0.31683168316831684" rx="1" fill="#d33649" stroke="none"/><path d="M126 69L209 69" stroke="#cad5e5" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="127" y="77" width="82" height="22" rx="5" fill="#ffe8eb" stroke="none"/><text x="168" y="92" font-size="12" fill="#af1936" font-weight="750" text-anchor="middle">53 px</text></svg></div>
+      <h3>밝기 마스크 <small lang="en">Threshold Mask</small></h3>
+      <p>사진에서 밝기가 지정한 범위에 드는 픽셀만 덧칠해요.</p>
     </article><article>
       <div><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="미리보기 띠" width="100%" height="100%" viewBox="0 0 216 112" font-family="Noto Sans KR, Malgun Gothic, sans-serif"><rect x="2" y="30" width="50" height="52" rx="3" fill="#fff" stroke="#cad5e5"/><g transform="translate(5 33)"><svg width="44" height="46" viewBox="0 0 180 96" preserveAspectRatio="none"><rect x="0" y="0" width="180" height="96" rx="3" fill="#e6eeff" stroke="none"/><circle cx="132" cy="24" r="11" fill="#ffc461" stroke="none"/><path d="M0 80L54 20L95 57L128 37L180 86V96H0Z" stroke="none" stroke-width="0" fill="#71c6cd" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 67L31 45L84 82L113 62L180 91V96H0Z" stroke="none" stroke-width="0" fill="#4967af" stroke-linecap="round" stroke-linejoin="round"/></svg></g><rect x="56" y="30" width="50" height="52" rx="3" fill="#fff" stroke="#295be7"/><g transform="translate(59 33)"><svg width="44" height="46" viewBox="0 0 180 96" preserveAspectRatio="none"><rect x="0" y="0" width="180" height="96" rx="3" fill="#e6eeff" stroke="none"/><circle cx="132" cy="24" r="11" fill="#ffc461" stroke="none"/><path d="M0 80L54 20L95 57L128 37L180 86V96H0Z" stroke="none" stroke-width="0" fill="#7d9cea" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 67L31 45L84 82L113 62L180 91V96H0Z" stroke="none" stroke-width="0" fill="#4967af" stroke-linecap="round" stroke-linejoin="round"/></svg></g><rect x="110" y="30" width="50" height="52" rx="3" fill="#fff" stroke="#cad5e5"/><g transform="translate(113 33)"><svg width="44" height="46" viewBox="0 0 180 96" preserveAspectRatio="none"><rect x="0" y="0" width="180" height="96" rx="3" fill="#e6eeff" stroke="none"/><circle cx="132" cy="24" r="11" fill="#ffc461" stroke="none"/><path d="M0 80L54 20L95 57L128 37L180 86V96H0Z" stroke="none" stroke-width="0" fill="#9e87d7" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 67L31 45L84 82L113 62L180 91V96H0Z" stroke="none" stroke-width="0" fill="#4967af" stroke-linecap="round" stroke-linejoin="round"/></svg></g><rect x="164" y="30" width="50" height="52" rx="3" fill="#fff" stroke="#cad5e5"/><g transform="translate(167 33)"><svg width="44" height="46" viewBox="0 0 180 96" preserveAspectRatio="none"><rect x="0" y="0" width="180" height="96" rx="3" fill="#e6eeff" stroke="none"/><circle cx="132" cy="24" r="11" fill="#ffc461" stroke="none"/><path d="M0 80L54 20L95 57L128 37L180 86V96H0Z" stroke="none" stroke-width="0" fill="#74a2cf" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 67L31 45L84 82L113 62L180 91V96H0Z" stroke="none" stroke-width="0" fill="#4967af" stroke-linecap="round" stroke-linejoin="round"/></svg></g></svg></div>
       <h3>미리보기 띠 <small lang="en">Filmstrip</small></h3>
@@ -680,7 +717,11 @@ main.part-browser:empty{display:none}
       <div><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="관심 영역 선택" width="100%" height="100%" viewBox="0 0 216 112" font-family="Noto Sans KR, Malgun Gothic, sans-serif"><g transform="translate(14 5)"><svg width="188" height="102" viewBox="0 0 180 96" preserveAspectRatio="none"><rect x="0" y="0" width="180" height="96" rx="3" fill="#e6eeff" stroke="none"/><circle cx="132" cy="24" r="11" fill="#ffc461" stroke="none"/><path d="M0 80L54 20L95 57L128 37L180 86V96H0Z" stroke="none" stroke-width="0" fill="#9ab6fa" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 67L31 45L84 82L113 62L180 91V96H0Z" stroke="none" stroke-width="0" fill="#4967af" stroke-linecap="round" stroke-linejoin="round"/></svg></g><rect x="62" y="26" width="83" height="56" rx="0" fill="#1755f033" stroke="#295be7"/><rect x="59" y="23" width="6" height="6" rx="0" fill="#fff" stroke="#295be7"/><rect x="142" y="23" width="6" height="6" rx="0" fill="#fff" stroke="#295be7"/><rect x="59" y="79" width="6" height="6" rx="0" fill="#fff" stroke="#295be7"/><rect x="142" y="79" width="6" height="6" rx="0" fill="#fff" stroke="#295be7"/></svg></div>
       <h3>관심 영역 선택 <small lang="en">Region of Interest</small></h3>
       <p>사각형을 그려 분석할 부분을 지정해요.</p>
-    </article><article>
+    </article></div>
+  </section><section>
+    <header><small>블루프린트　/　디자인 객체 백과사전</small><small>15　/　17</small></header>
+    <h2>이미지와 측정</h2>
+    <div class="ref-list"><article>
       <div><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="전후 비교선" width="100%" height="100%" viewBox="0 0 216 112" font-family="Noto Sans KR, Malgun Gothic, sans-serif"><g transform="translate(14 5)"><svg width="188" height="102" viewBox="0 0 180 96" preserveAspectRatio="none"><rect x="0" y="0" width="180" height="96" rx="3" fill="#e6eeff" stroke="none"/><circle cx="132" cy="24" r="11" fill="#ffc461" stroke="none"/><path d="M0 80L54 20L95 57L128 37L180 86V96H0Z" stroke="none" stroke-width="0" fill="#9ab6fa" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 67L31 45L84 82L113 62L180 91V96H0Z" stroke="none" stroke-width="0" fill="#4967af" stroke-linecap="round" stroke-linejoin="round"/></svg></g><svg x="14" y="5" width="94" height="102" overflow="hidden"><g transform="translate(0 0)"><svg width="188" height="102" viewBox="0 0 180 96" preserveAspectRatio="none"><rect x="0" y="0" width="180" height="96" rx="3" fill="#e6eeff" stroke="none"/><circle cx="132" cy="24" r="11" fill="#ffc461" stroke="none"/><path d="M0 80L54 20L95 57L128 37L180 86V96H0Z" stroke="none" stroke-width="0" fill="#a7c5b8" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 67L31 45L84 82L113 62L180 91V96H0Z" stroke="none" stroke-width="0" fill="#4967af" stroke-linecap="round" stroke-linejoin="round"/></svg></g></svg><g transform="translate(108 0)"><path d="M0 5L0 107" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="0" cy="56" r="13" fill="#fff" stroke="#cad5e5"/><path d="M-4 52l-4 4 4 4m8-8 4 4-4 4" stroke="#295be7" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g></svg></div>
       <h3>전후 비교선 <small lang="en">Comparison Slider</small></h3>
       <p>경계선을 밀어 두 이미지를 비교해요.</p>
@@ -702,7 +743,7 @@ main.part-browser:empty{display:none}
       <p>확대한 부분이 전체 어디인지 확인해요.</p>
     </article></div>
   </section><section>
-    <header><small>블루프린트　/　디자인 객체 백과사전</small><small>14　/　15</small></header>
+    <header><small>블루프린트　/　디자인 객체 백과사전</small><small>16　/　17</small></header>
     <h2>로딩과 전환</h2>
     <div class="ref-list"><article>
       <div><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="표 스켈레톤" width="100%" height="100%" viewBox="0 0 216 112" font-family="Noto Sans KR, Malgun Gothic, sans-serif"><rect x="9" y="5" width="198" height="102" rx="7" fill="#fff" stroke="#cfdaea"/><rect x="12" y="8" width="192" height="22" rx="4" fill="#f4f7fc" stroke="none"/><text x="24" y="23" font-size="10" fill="#596d89" font-weight="600" text-anchor="start">검사명</text><text x="97" y="23" font-size="10" fill="#596d89" font-weight="600" text-anchor="start">수량</text><text x="149" y="23" font-size="10" fill="#596d89" font-weight="600" text-anchor="start">상태</text><g transform="translate(0 0)"><path d="M10 30L206 30" stroke="#e8eef8" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="24" y="37" width="47" height="9" rx="3" fill="#dbe4f0" stroke="none"/><rect x="98" y="37" width="23" height="9" rx="3" fill="#dbe4f0" stroke="none"/><rect x="149" y="37" width="33" height="9" rx="3" fill="#dbe4f0" stroke="none"/></g><g transform="translate(0 24)"><path d="M10 30L206 30" stroke="#e8eef8" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="24" y="37" width="42" height="9" rx="3" fill="#dbe4f0" stroke="none"/><rect x="98" y="37" width="23" height="9" rx="3" fill="#dbe4f0" stroke="none"/><rect x="149" y="37" width="30" height="9" rx="3" fill="#dbe4f0" stroke="none"/></g><g transform="translate(0 48)"><path d="M10 30L206 30" stroke="#e8eef8" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="24" y="37" width="37" height="9" rx="3" fill="#dbe4f0" stroke="none"/><rect x="98" y="37" width="23" height="9" rx="3" fill="#dbe4f0" stroke="none"/><rect x="149" y="37" width="27" height="9" rx="3" fill="#dbe4f0" stroke="none"/></g></svg></div>
@@ -746,7 +787,7 @@ main.part-browser:empty{display:none}
       <p>이전 화면이 옅어지며 새 화면이 나타나요.</p>
     </article></div>
   </section><section>
-    <header><small>블루프린트　/　디자인 객체 백과사전</small><small>15　/　15</small></header>
+    <header><small>블루프린트　/　디자인 객체 백과사전</small><small>17　/　17</small></header>
     <h2>조작과 강조</h2>
     <div class="ref-list"><article>
       <div><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="바뀐 셀 강조" width="100%" height="100%" viewBox="0 0 216 112" font-family="Noto Sans KR, Malgun Gothic, sans-serif"><rect x="9" y="5" width="198" height="102" rx="7" fill="#fff" stroke="#cfdaea"/><rect x="12" y="8" width="192" height="22" rx="4" fill="#f4f7fc" stroke="none"/><text x="24" y="23" font-size="10" fill="#596d89" font-weight="600" text-anchor="start">검사명</text><text x="97" y="23" font-size="10" fill="#596d89" font-weight="600" text-anchor="start">수량</text><text x="149" y="23" font-size="10" fill="#596d89" font-weight="600" text-anchor="start">상태</text><g transform="translate(0 0)"><path d="M10 30L206 30" stroke="#e8eef8" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="24" y="46" font-size="10" fill="#1c3051" font-weight="600" text-anchor="start">검사 A</text><text x="149" y="46" font-size="10" fill="#0f8276" font-weight="600" text-anchor="start">완료</text><text x="100" y="46" font-size="10" fill="#1c3051" font-weight="600" text-anchor="start">24</text></g><g transform="translate(0 24)"><path d="M10 30L206 30" stroke="#e8eef8" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="24" y="46" font-size="10" fill="#1c3051" font-weight="600" text-anchor="start">검사 B</text><text x="149" y="46" font-size="10" fill="#596d89" font-weight="600" text-anchor="start">확인 중</text><rect x="89" y="31" width="50" height="21" rx="4" fill="#c7f2e0" stroke="none"/><text x="113" y="46" font-size="10" fill="#0f8276" font-weight="600" text-anchor="start">↑ 5</text><text x="96" y="46" font-size="10" fill="#0f8276" font-weight="700" text-anchor="start">21</text></g><g transform="translate(0 48)"><path d="M10 30L206 30" stroke="#e8eef8" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="24" y="46" font-size="10" fill="#1c3051" font-weight="600" text-anchor="start">검사 C</text><text x="149" y="46" font-size="10" fill="#0f8276" font-weight="600" text-anchor="start">완료</text><text x="100" y="46" font-size="10" fill="#1c3051" font-weight="600" text-anchor="start">12</text></g></svg></div>
@@ -987,6 +1028,9 @@ frosted|사진 위에 잠깐 나타나는 메뉴의 경계를 보일 때|글자�
 keyTips|명령이 많은 도구 모음에서 마우스 없이 메뉴를 찾을 때|같은 화면의 키가 겹치지 않게 하고 Esc를 누르면 원래 위치로 돌아가게 해요.|ribbon toolbar command
 transfer|내보낼 열이나 표시할 도구를 여러 개 고를 때|이동 방향과 선택된 항목 수를 표시하고 키보드로도 되돌릴 수 있게 해요.|checks list multi
 brush|긴 측정 기록에서 이상이 생긴 구간만 골라 볼 때|선택한 양 끝의 값과 단위를 보여 주고 직접 입력과 선택 해제도 제공해요.|range wave lineplot
+jumpList|프로그램을 먼저 열지 않고 어제 작업한 문서부터 바로 이어서 볼 때|고정한 파일과 최근 파일을 구분하고, 열 수 없는 파일은 이유와 목록에서 지우는 방법을 안내해요.|context path menubar
+errorSummary|입력할 칸이 많아 화면 밖에 있는 오류까지 찾아야 할 때|제출에 실패하면 요약에 키보드 초점을 두고 각 오류 문구를 입력란 옆에도 똑같이 표시해요.|error input banner
+threshold|검사 사진에서 밝은 점이나 어두운 흠집이 차지하는 면적을 확인할 때|원본을 보존하고 양 끝값을 포함한 밝기 범위와 선택 픽셀 수를 표시해요. 덧칠을 끄고 원본과 비교할 수 있어야 해요.|hist roi colorbar
 `;
   var notes = Object.fromEntries(rows.trim().split("\n").map((line2) => {
     const [id, when, caution, related] = line2.split("|");
@@ -995,6 +1039,7 @@ brush|긴 측정 기록에서 이상이 생긴 구간만 골라 볼 때|선택�
 
   // src/updates.js
   var additions = {
+    "2026-12-28": ["jumpList", "errorSummary", "threshold"],
     "2026-12-27": ["keyTips", "transfer", "brush"]
   };
   var addedOn = Object.fromEntries(Object.entries(additions).flatMap(
@@ -1046,6 +1091,7 @@ crumb|경로 표시줄|Breadcrumb|상위 폴더부터 현재 위치까지 보여
 pages|페이지 이동|Pagination|긴 목록에서 앞뒤 페이지로 이동해요.|페이지네이션 번호 다음 이전 페이징|W|288 48
 steps|단계 표시기|Stepper|절차 중 현재 단계를 표시해요.|단계별 진행 마법사 순서 스텝|W|400 72
 context|우클릭 메뉴|Context Menu|선택한 대상에 맞는 명령을 보여 줘요.|오른쪽 클릭 마우스 팝업 컨텍스트|DA|232 184
+jumpList|점프 목록|Jump List|작업 표시줄에서 앱을 우클릭해 최근 파일을 열거나 자주 쓰는 파일을 고정해요.|아이콘 오른쪽 클릭 최근 문서 고정 핀 작업표시줄 바로 가기 다시 열기 시작 메뉴 즐겨찾기 점프 리스트|D|336 192
 command|명령 검색창|Command Palette|이름으로 명령을 찾아 실행해요.|명령어 단축키 검색 팔레트 ctrl k|DW|416 200
 #창과 패널
 window|창 제목 표시줄|Title Bar|창 이름과 최소화·최대화·닫기를 둬요.|윈도우 창 맨 위 닫기 X 타이틀바|D|800 48
@@ -1080,6 +1126,7 @@ spinner|로딩 표시|Spinner|남은 시간을 모를 때 처리 중임을 알�
 skeleton|기본 스켈레톤|Skeleton Screen|내용이 들어올 자리를 먼저 보여 줘요.|뼈대 회색 줄 네모 스켈레톤 불러오기 로딩 자리 표시 틀이 표시 윤곽|DWA|360 128
 empty|빈 화면 안내|Empty State|목록이 비었을 때 다음 행동을 알려요.|결과 없음 데이터 없음 검색 결과|W|336 200
 error|입력 오류|Validation Message|틀린 값 바로 아래에 수정법을 알려요.|경고 빨간 글자 유효성 검사 에러|DW|304 96
+errorSummary|오류 요약|Error Summary|양식 위에 잘못 입력한 항목을 모아 보여 주고 누르면 해당 칸으로 이동해요.|폼 오류 목록 어디가 틀렸는지 빈칸 빠진 항목 한번에 모아 보기 누락 필수 입력 검증 에러 바로 가기|DW|464 216
 log|실행 로그|Log Console|시간순으로 프로그램의 동작을 기록해요.|콘솔 터미널 하단 메시지 디버그 작업 내역|DA|592 208
 #날짜와 업무
 calendar|달력|Calendar|한 달의 날짜를 격자로 골라요.|캘린더 날짜 일자 달력|DW|312 312
@@ -1117,6 +1164,7 @@ range|구간 조절기|Range Slider|손잡이 두 개로 볼 범위를 좁혀요
 brush|차트 구간 선택|Chart Brush|그래프 위를 쓸어 관심 구간을 표시해요.|영역 드래그 차트 범위 기간 선택 브러시 브러싱 확대 추세|AW|440 224
 #이미지와 측정
 viewer|이미지 뷰어|Image Viewer|원본 이미지를 작업 영역에 표시해요.|사진 보기 작업 화면 그림 캔버스|DA|608 400
+threshold|밝기 마스크|Threshold Mask|사진에서 밝기가 지정한 범위에 드는 픽셀만 덧칠해요.|이미지 임계값 밝은 부분만 어두운 부분만 빨갛게 강조 영역 분리 이진화 문턱값 픽셀 추출 검사|DA|432 224
 thumbs|미리보기 띠|Filmstrip|작은 사진을 나열해 원하는 장면을 골라요.|썸네일 필름스트립 이미지 미리보기 목록|DA|528 104
 zoom|확대 도구|Zoom Control|화면 배율을 바꾸거나 원래대로 돌려요.|확대 축소 돋보기 배율 줌 플러스 마이너스|DA|224 48
 layers|레이어 패널|Layer Panel|겹쳐진 그림의 순서와 표시 여부를 정해요.|레이어 눈 보이기 숨기기 목록|DA|264 256
@@ -1363,6 +1411,8 @@ overview|전체 위치 보기|Minimap|확대한 부분이 전체 어디인지 �
   }
   function menus(k, value) {
     switch (k) {
+      case "jumpList":
+        return panel(32, 3, 152, 88) + t(45, 18, "고정됨", 10, gray2) + folder(45, 24) + t(69, 34, "월간 점검") + path("M163 23l6 6-2 1-4 4v3l-8-8h3l4-4Z M159 33l-5 5", blue2, 1.3, cloud) + line(43, 43, 172, 43) + t(45, 58, "최근 사용", 10, gray2) + rect(39, 62, 138, 22, cloud, 4) + folder(45, 67, blue2) + t(69, 78, "측정 결과", 11, blue2) + rect(14, 94, 188, 16, soft, 4) + repeat2(3, (i) => rect(80 + i * 22, 96, 12, 12, [gray2, blue2, teal][i], 3)) + line(101, 110, 115, 110, blue2, 2);
       case "keyTips":
         return panel(7, 29, 202, 47) + ["파일", "편집", "보기", "도움말"].map((s, i) => {
           const x = 34 + i * 49;
@@ -1450,6 +1500,11 @@ overview|전체 위치 보기|Minimap|확대한 부분이 전체 어디인지 �
         return folder(93, 23) + search(113, 38) + mid(108, 65, "검색 결과가 없습니다", 12) + mid(108, 87, "조건 초기화", 10, blue2);
       case "error":
         return rect(22, 23, 172, 35, white2, 6, "#d54750") + t(35, 45, "123", 12) + t(23, 79, "1 ~ 100 사이로 입력하세요", 11, "#b52137");
+      case "errorSummary":
+        return rect(8, 11, 200, 90, white2, 6, "#d74851") + rect(8, 11, 5, 90, "#bf2542", 2) + dot(31, 31, 8, "#b52137") + mid(31, 35, "!", 12, white2, 800) + t(45, 35, "수정할 항목 2개", 13, ink, 700) + ["이름을 입력하세요", "수량은 1 이상의 정수로 써 주세요"].map((s, i) => {
+          const y = 59 + 23 * i;
+          return dot(30, y - 4, 1.7, ink) + t(40, y, s, 10, blue2) + line(40, y + 3, i ? 179 : 118, y + 3, blue2) + t(188, y, "↗", 12, blue2);
+        }).join("");
       case "log":
         return rect(6, 10, 204, 92, "#19263c", 7) + ["09:10   파일 열기", "09:11   분석 시작", "09:12   결과 12건", "09:12   처리 완료"].map((s, i) => t(21, 31 + i * 19, s, 11, i === 3 ? "#78e1c2" : "#e0eaff")).join("");
     }
@@ -1540,9 +1595,34 @@ overview|전체 위치 보기|Minimap|확대한 부분이 전체 어디인지 �
         return repeat2(3, (i) => dot(25 + i * 65, 56, 6, [blue2, teal, violet][i]) + t(37 + i * 65, 60, ["기준", "측정", "결과"][i], 11));
     }
   }
+  var samplePixels = Array.from({ length: 18 * 15 }, (_, i) => {
+    const x = i % 18, y = Math.floor(i / 18);
+    const light2 = (cx, cy, r) => Math.max(0, 1 - Math.hypot(x - cx, y - cy) / r);
+    return Math.min(255, 26 + (x * 7 + y * 11) % 22 + Math.round(227 * light2(5, 5, 5) + 159 * light2(13, 4, 3) + 205 * light2(11, 11, 4)));
+  });
+  function maskCount(min, max) {
+    return samplePixels.filter((v) => v >= min && v <= max).length;
+  }
+  function thresholdArt({ min = 128, max = 255, overlay = true } = {}) {
+    const groups = /* @__PURE__ */ new Map(), bins = Array(16).fill(0);
+    for (const [i, v] of samplePixels.entries()) {
+      const color = overlay && v >= min && v <= max ? "#ff545b" : "rgb(" + v + "," + v + "," + v + ")";
+      const tile = "M" + (8 + 6 * (i % 18)) + " " + (11 + 6 * Math.floor(i / 18)) + "h6v6h-6Z";
+      groups.set(color, (groups.get(color) || "") + tile);
+      bins[Math.floor(v / 16)]++;
+    }
+    const image = [...groups].map(([color, d]) => path(d, "none", 0, color)).join("");
+    const chart = bins.map((n, i) => {
+      const h = 32 * n / Math.max(...bins);
+      return rect(128 + i * 5, 68 - h, 4, h, overlay && 16 * i <= max && 16 * i + 15 >= min ? "#d33649" : "#8293a9", 1);
+    }).join("");
+    return '<g shape-rendering="crispEdges">' + image + "</g>" + mid(168, 21, overlay ? "선택 밝기" : "원본 보기", 10, gray2) + mid(168, 35, min + " – " + max, 12, ink, 700) + chart + line(126, 69, 209, 69) + rect(127, 77, 82, 22, overlay ? "#ffe8eb" : soft, 5) + mid(168, 92, maskCount(min, max) + " px", 12, overlay ? "#af1936" : ink, 750);
+  }
   function measure(k, value) {
     const img = picture(14, 5, 188, 102), nodes = [[62, 26], [145, 26], [62, 82], [145, 82]];
     switch (k) {
+      case "threshold":
+        return thresholdArt(value);
       case "viewer":
         return img + rect(160, 82, 37, 20, ink, 3) + mid(179, 96, "100%", 10, white2);
       case "thumbs":
@@ -1650,6 +1730,26 @@ overview|전체 위치 보기|Minimap|확대한 부분이 전체 어디인지 �
 
   // src/new-demos.js
   var extraDemos = {
+    jumpList: `<div class="pb-jump">
+    <div id="pb-destinations" hidden></div>
+    <button data-taskbar aria-expanded="false" aria-controls="pb-destinations">작업 표시줄 · 예시 앱</button>
+    <output aria-live="polite">버튼을 우클릭하거나 눌러 보세요.</output>
+  </div>`,
+    errorSummary: `<div class="pb-validation">
+    <div data-summary tabindex="-1"></div>
+    <label>이름<input type="text" maxlength="30" aria-describedby="pb-name-note" required></label>
+    <small id="pb-name-note">이름을 입력하세요</small>
+    <label>수량<input type="number" min="1" step="1" value="0" aria-describedby="pb-count-note" required></label>
+    <small id="pb-count-note">수량은 1 이상의 정수로 써 주세요</small>
+    <div><button data-validate class="pb-action">다시 검사</button> <button data-restart>초기화</button></div>
+  </div>`,
+    threshold: `<div class="pb-mask">
+    <div data-image aria-hidden="true"></div>
+    <label>최소<input type="range" min="0" max="255" value="128" aria-label="최소 밝기"><span></span></label>
+    <label>최대<input type="range" min="0" max="255" value="255" aria-label="최대 밝기"><span></span></label>
+    <label><input type="checkbox" checked>선택 영역 덧칠</label>
+    <output aria-live="polite"></output>
+  </div>`,
     keyTips: '<button data-keytips aria-pressed="true">키 안내 숨기기</button><output aria-live="polite">F · E · V · H 중 하나를 누르세요.</output>',
     transfer: `<div class="pb-transfer">
     <label>사용 가능<select multiple size="4"><option selected>담당자</option><option>우선순위</option><option>수정일</option></select></label>
@@ -1661,7 +1761,114 @@ overview|전체 위치 보기|Minimap|확대한 부분이 전체 어디인지 �
     <label>끝(초)<input type="number" min="1" max="100" value="65"></label>
     <button data-clear>전체 구간</button>`
   };
+  function jumpDemo(root) {
+    const trigger = root.querySelector("[data-taskbar]"), list = root.querySelector("#pb-destinations");
+    const names = ["월간 점검", "측정 결과", "검사 일지"];
+    const pinned = /* @__PURE__ */ new Set([0]);
+    let recent = [1, 2, 0];
+    const status = root.querySelector("output");
+    function render() {
+      const group3 = (label, ids) => ids.length ? "<strong>" + label + "</strong>" + ids.map((i) => {
+        const action = pinned.has(i) ? "고정 해제" : "고정";
+        return `<div><button data-doc="${i}">${names[i]}</button><button data-pin="${i}" aria-label="${names[i]} ${action}">${action}</button></div>`;
+      }).join("") : "";
+      list.innerHTML = group3("고정됨", [...pinned]) + group3("최근 사용", recent.filter((i) => !pinned.has(i)));
+    }
+    function toggle(open) {
+      list.hidden = !open;
+      trigger.setAttribute("aria-expanded", open);
+      if (open) {
+        render();
+        status.value = "파일을 열거나 목록에 고정해 보세요.";
+        list.querySelector("button").focus();
+      } else trigger.focus();
+    }
+    trigger.onclick = () => toggle(list.hidden);
+    trigger.oncontextmenu = (e) => {
+      e.preventDefault();
+      toggle(true);
+    };
+    list.onclick = (e) => {
+      const d = e.target.dataset;
+      if ("pin" in d) {
+        const i = Number(d.pin);
+        if (pinned.has(i)) pinned.delete(i);
+        else pinned.add(i);
+        render();
+        list.querySelector('[data-pin="' + i + '"]').focus();
+        status.value = names[i] + (pinned.has(i) ? " 고정됨" : " 고정 해제됨");
+      }
+      if ("doc" in d) {
+        const i = Number(d.doc);
+        recent = [i, ...recent.filter((j) => j !== i)];
+        status.value = names[i] + " 열림 · 예시";
+        toggle(false);
+      }
+    };
+    root.onkeydown = (e) => {
+      if (e.key === "Escape" && !list.hidden) {
+        e.preventDefault();
+        e.stopPropagation();
+        toggle(false);
+      }
+    };
+  }
+  function summaryDemo(root) {
+    const summary = root.querySelector("[data-summary]");
+    const inputs = [...root.querySelectorAll("input")], hints = root.querySelectorAll("small");
+    function check(focus) {
+      const errors = [];
+      inputs.forEach((field, i) => {
+        const ok = field.value.trim() !== "" && field.validity.valid;
+        field.setAttribute("aria-invalid", !ok);
+        hints[i].hidden = ok;
+        if (!ok) errors.push(i);
+      });
+      summary.classList.toggle("pb-valid", !errors.length);
+      summary.textContent = errors.length ? "수정할 항목 " + errors.length + "개" : "모두 올바르게 입력했어요.";
+      for (const i of errors) {
+        const link = document.createElement("button");
+        link.textContent = hints[i].textContent;
+        link.onclick = () => inputs[i].focus();
+        summary.append(link);
+      }
+      if (focus) summary.focus();
+    }
+    root.querySelector("[data-validate]").onclick = () => check(true);
+    root.querySelector("[data-restart]").onclick = () => {
+      for (const input2 of inputs) input2.value = input2.defaultValue;
+      check(true);
+    };
+    root.onkeydown = (e) => {
+      if (e.key === "Enter" && !e.isComposing && inputs.includes(e.target)) {
+        e.preventDefault();
+        check(true);
+      }
+    };
+    check(false);
+  }
+  function maskDemo(root) {
+    const [lower, upper, show] = root.querySelectorAll("input");
+    function update(event) {
+      if (lower.valueAsNumber > upper.valueAsNumber) {
+        if (event.target === lower) lower.value = upper.value;
+        else upper.value = lower.value;
+      }
+      const min = lower.valueAsNumber, max = upper.valueAsNumber;
+      lower.nextElementSibling.textContent = min;
+      upper.nextElementSibling.textContent = max;
+      const image = partArt("threshold", "", true, { min, max, overlay: show.checked });
+      root.querySelector("[data-image]").innerHTML = image;
+      root.closest("dialog").querySelector(".pb-big").innerHTML = image;
+      root.querySelector("output").value = "선택 " + maskCount(min, max) + " / " + maskCount(0, 255) + " px";
+    }
+    root.oninput = update;
+    update();
+  }
   function mountExtra(el, id) {
+    if (id === "jumpList") return jumpDemo(el.querySelector(".pb-jump"));
+    if (id === "errorSummary") return summaryDemo(el.querySelector(".pb-validation"));
+    if (id === "threshold") return maskDemo(el.querySelector(".pb-mask"));
     const out = el.querySelector("output");
     if (id === "keyTips") {
       const toggle = el.querySelector("button");

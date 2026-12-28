@@ -123,6 +123,9 @@ frosted|사진 위에 잠깐 나타나는 메뉴의 경계를 보일 때|글자�
 keyTips|명령이 많은 도구 모음에서 마우스 없이 메뉴를 찾을 때|같은 화면의 키가 겹치지 않게 하고 Esc를 누르면 원래 위치로 돌아가게 해요.|ribbon toolbar command
 transfer|내보낼 열이나 표시할 도구를 여러 개 고를 때|이동 방향과 선택된 항목 수를 표시하고 키보드로도 되돌릴 수 있게 해요.|checks list multi
 brush|긴 측정 기록에서 이상이 생긴 구간만 골라 볼 때|선택한 양 끝의 값과 단위를 보여 주고 직접 입력과 선택 해제도 제공해요.|range wave lineplot
+jumpList|프로그램을 먼저 열지 않고 어제 작업한 문서부터 바로 이어서 볼 때|고정한 파일과 최근 파일을 구분하고, 열 수 없는 파일은 이유와 목록에서 지우는 방법을 안내해요.|context path menubar
+errorSummary|입력할 칸이 많아 화면 밖에 있는 오류까지 찾아야 할 때|제출에 실패하면 요약에 키보드 초점을 두고 각 오류 문구를 입력란 옆에도 똑같이 표시해요.|error input banner
+threshold|검사 사진에서 밝은 점이나 어두운 흠집이 차지하는 면적을 확인할 때|원본을 보존하고 양 끝값을 포함한 밝기 범위와 선택 픽셀 수를 표시해요. 덧칠을 끄고 원본과 비교할 수 있어야 해요.|hist roi colorbar
 `
 export const notes=Object.fromEntries(rows.trim().split('\n').map(line=>{
   const [id,when,caution,related]=line.split('|')
