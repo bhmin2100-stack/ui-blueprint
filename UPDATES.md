@@ -2,6 +2,16 @@
 
 편집기와 백과사전에는 직접 그린 벡터 그림과 예시 동작을 넣습니다. 아래 자료는 용어와 사용 방식을 살펴본 공개 문서입니다. 프로그램을 열 때 외부 자료를 불러오지 않습니다.
 
+## 2026-12-29
+
+부품 3종을 더해 전체 129종이 됐습니다. **NEW**에서 그림을 누르면 예시를 조작할 수 있고, 그림을 캔버스로 끌면 설계도에 추가됩니다.
+
+| 부품 | 직접 해 보기 | 참고 |
+| --- | --- | --- |
+| 창 배치 선택기 · Snap Layouts | 분할 그림의 칸을 골라 예시 창을 옮겨 보세요. 실제 Windows 창은 움직이지 않습니다. | [Microsoft Learn](https://learn.microsoft.com/windows/apps/desktop/modernize/ui/apply-snap-layout-menu) |
+| 검색 조건 만들기 · Filter Builder | ‘모두 일치’와 ‘하나라도 일치’를 바꿔 결과를 비교하고 조건을 추가하거나 삭제하세요. | [DevExtreme](https://js.devexpress.com/Angular/Documentation/ApiReference/UI_Components/dxFilterBuilder/Configuration/) |
+| 밝기 단면도 · Line Profile | 흑백 사진에서 가로선을 옮긴 뒤 그래프의 점을 짚어 해당 위치의 밝기를 확인하세요. | [ImageJ](https://imagej.net/ij/docs/menus/analyze.html) |
+
 ## 2026-12-28
 
 부품 3종을 더해 전체 126종이 됐습니다. 각 그림을 누르면 **직접 해 보기**에서 예시를 조작할 수 있습니다.

@@ -48,8 +48,26 @@ function controls(k,name){
     case 'upload':return `<rect x="15" y="13" width="186" height="86" rx="7" fill="#f4f7ff" stroke="#7f9ceb" stroke-dasharray="4 3"/>`+path('M108 59V31m-10 10 10-10 10 10m-25 12v10h30V53',blue,2)+mid(108,83,name||'파일을 여기에 놓기',11,blue)
   }
 }
+// Zone coordinates use six columns and two rows in both the thumbnail and the demo.
+export const windowLayouts=[
+  {name:'반반',zones:[['왼쪽',0,0,3,2],['오른쪽',3,0,3,2]]},
+  {name:'큰 창과 작은 창',zones:[['왼쪽',0,0,4,2],['오른쪽',4,0,2,2]]},
+  {name:'세 칸',zones:[['왼쪽',0,0,3,2],['오른쪽 위',3,0,3,1],['오른쪽 아래',3,1,3,1]]}
+]
+function layoutArt({layout=2,zone=1}={}){
+  const miniatures=windowLayouts.map(({zones},i)=>group(13+i*65,42,
+    zones.map(([,x,y,w,h],j)=>{
+      const active=i===layout&&j===zone
+      return rect(x*10,y*23,w*10-3,h*23-3,active?blue:soft,3,active?blue:edge)+
+        (active?tick(x*10+w*5-1,y*23+h*11.5-1):'')
+    }).join('')
+  )).join('')
+  return panel(4,9,208,86)+t(15,29,'창 배치',12,ink,700)+
+    rect(176,14,25,20,cloud,4)+rect(184,19,9,9,'none',1,blue)+miniatures
+}
 function menus(k,value){
   switch(k){
+    case 'snapLayouts':return layoutArt(value)
     case 'jumpList':return panel(32,3,152,88)+t(45,18,'고정됨',10,gray)+folder(45,24)+t(69,34,'월간 점검')+
       path('M163 23l6 6-2 1-4 4v3l-8-8h3l4-4Z M159 33l-5 5',blue,1.3,cloud)+
       line(43,43,172,43)+t(45,58,'최근 사용',10,gray)+rect(39,62,138,22,cloud,4)+folder(45,67,blue)+t(69,78,'측정 결과',11,blue)+
@@ -120,6 +138,11 @@ function data(k,name){
 function business(k){
   const dateIcon=rect(174,49,14,14,white,2,gray)+line(174,53,188,53,gray)+path('M178 46v4m6-4v4',gray)
   switch(k){
+    case 'ruleBuilder':return panel(6,4,204,104)+rect(15,12,74,21,cloud,5)+t(23,26,'모두 일치',10,blue,700)+down(78,22)+
+      t(139,26,'＋ 조건 추가',10,blue,650)+path('M24 34V82H34M24 51H34',edge,1.4)+
+      [['상태','같음','진행 중'],['우선순위','같음','높음']].map((fields,i)=>group(34,39+31*i,
+        fields.map((s,j)=>rect(j*53,0,49,24,j===2?cloud:soft,4)+mid(j*53+24,16,s,10,j===2?blue:ink)).join('')+cross(164,12)
+      )).join('')
     case 'calendar':return panel(44,2,128,108)+mid(108,18,'4월',11)+line(51,26,164,26)+repeat(30,i=>{
       const x=59+16*(i%7),y=38+15*Math.floor(i/7)
       return (i===15?dot(x,y-3,7):'')+mid(x,y,i+1,9,i===15?white:ink)
@@ -185,26 +208,45 @@ const samplePixels=Array.from({length:18*15},(_,i)=>{
 export function maskCount(min,max){
   return samplePixels.filter(v=>v>=min&&v<=max).length
 }
-function thresholdArt({min=128,max=255,overlay=true}={}){
-  const groups=new Map(),bins=Array(16).fill(0)
+function sampleImage(left,top,size,highlight){
+  const groups=new Map()
   for(const [i,v] of samplePixels.entries()){
-    const color=overlay&&v>=min&&v<=max?'#ff545b':'rgb('+v+','+v+','+v+')'
-    const tile='M'+(8+6*(i%18))+' '+(11+6*Math.floor(i/18))+'h6v6h-6Z'
+    const color=highlight?.(v)?'#ff545b':'rgb('+v+','+v+','+v+')'
+    const tile=`M${left+size*(i%18)} ${top+size*Math.floor(i/18)}h${size}v${size}h-${size}Z`
     groups.set(color,(groups.get(color)||'')+tile)
-    bins[Math.floor(v/16)]++
   }
   const image=[...groups].map(([color,d])=>path(d,'none',0,color)).join('')
+  return '<g shape-rendering="crispEdges">'+image+'</g>'
+}
+function thresholdArt({min=128,max=255,overlay=true}={}){
+  const image=sampleImage(8,11,6,v=>overlay&&v>=min&&v<=max)
+  const bins=Array(16).fill(0)
+  for(const v of samplePixels)bins[Math.floor(v/16)]++
   const chart=bins.map((n,i)=>{
     const h=32*n/Math.max(...bins)
     return rect(128+i*5,68-h,4,h,overlay&&16*i<=max&&16*i+15>=min?'#d33649':'#8293a9',1)
   }).join('')
-  return '<g shape-rendering="crispEdges">'+image+'</g>'+mid(168,21,overlay?'선택 밝기':'원본 보기',10,gray)+
+  return image+mid(168,21,overlay?'선택 밝기':'원본 보기',10,gray)+
     mid(168,35,min+' – '+max,12,ink,700)+chart+line(126,69,209,69)+
     rect(127,77,82,22,overlay?'#ffe8eb':soft,5)+mid(168,92,maskCount(min,max)+' px',12,overlay?'#af1936':ink,750)
+}
+export const profileRow=y=>samplePixels.slice(y*18,y*18+18)
+const grayscaleSample=sampleImage(5,18,5)
+function profileArt({x=5,y=5}={}){
+  const values=profileRow(y),sy=20.5+y*5
+  const height=v=>90-68*v/255
+  const curve=values.map((v,i)=>(i?'L':'M')+(123+i*5)+' '+height(v).toFixed(2)).join('')
+  return grayscaleSample+line(5,sy,95,sy,'#36f8ec',1.6)+dot(7.5+x*5,sy,3.5,'#23e9dc',ink)+
+    t(5,12,'원본',9,gray)+t(123,12,'밝기',9,gray)+
+    repeat(3,i=>line(123,22+i*34,208,22+i*34,edge))+
+    t(119,25,'255',9,gray,500,'end')+t(119,93,'0',9,gray,500,'end')+
+    line(123+x*5,22,123+x*5,90,'#148e92')+path(curve,blue,2)+dot(123+x*5,height(values[x]),3.5,blue,white)+
+    t(123,104,'0',9,gray)+t(208,104,'17 px',9,gray,500,'end')+t(5,105,'Y = '+y+' px',9,ink)
 }
 function measure(k,value){
   const img=picture(14,5,188,102), nodes=[[62,26],[145,26],[62,82],[145,82]]
   switch(k){
+    case 'lineProfile':return profileArt(value)
     case 'threshold':return thresholdArt(value)
     case 'viewer':return img+rect(160,82,37,20,ink,3)+mid(179,96,'100%',10,white)
     case 'thumbs':return repeat(4,i=>rect(2+i*54,30,50,52,white,3,i===1?blue:edge)+picture(5+i*54,33,44,46,['#71c6cd','#7d9cea','#9e87d7','#74a2cf'][i]))

@@ -126,6 +126,9 @@ brush|긴 측정 기록에서 이상이 생긴 구간만 골라 볼 때|선택�
 jumpList|프로그램을 먼저 열지 않고 어제 작업한 문서부터 바로 이어서 볼 때|고정한 파일과 최근 파일을 구분하고, 열 수 없는 파일은 이유와 목록에서 지우는 방법을 안내해요.|context path menubar
 errorSummary|입력할 칸이 많아 화면 밖에 있는 오류까지 찾아야 할 때|제출에 실패하면 요약에 키보드 초점을 두고 각 오류 문구를 입력란 옆에도 똑같이 표시해요.|error input banner
 threshold|검사 사진에서 밝은 점이나 어두운 흠집이 차지하는 면적을 확인할 때|원본을 보존하고 양 끝값을 포함한 밝기 범위와 선택 픽셀 수를 표시해요. 덧칠을 끄고 원본과 비교할 수 있어야 해요.|hist roi colorbar
+snapLayouts|작업 창과 참고 자료를 한 화면에 나란히 놓을 때|고른 칸에 들어갈 창을 미리 보여 주세요. 창의 최소 크기를 지키고 키보드로도 칸 선택과 복구가 가능하게 해요.|window splitter dock
+ruleBuilder|진행 중이면서 우선순위가 높은 일과 두 조건 중 하나만 맞는 일을 구분할 때|조건마다 항목과 비교 방식, 값을 구분해요. 모두 일치와 하나라도 일치의 차이를 결과 건수로 보여 주고 조건을 다 지우면 전체를 보여 주세요.|filters chips grid
+lineProfile|검사 이미지의 경계를 가로질러 밝기가 급격히 바뀌는 위치를 찾을 때|원본 픽셀을 읽고 가로축은 시작점부터의 거리와 단위, 세로축은 밝기 범위를 표시해요. 사진의 지점과 그래프의 점을 함께 움직여 주세요.|crosshair threshold ruler
 `
 export const notes=Object.fromEntries(rows.trim().split('\n').map(line=>{
   const [id,when,caution,related]=line.split('|')

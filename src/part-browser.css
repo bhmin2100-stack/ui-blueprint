@@ -223,3 +223,30 @@
 .pb-mask input[type=range]{flex:1;min-height:24px;margin:0;padding:0}
 .pb-mask label span{min-width:28px;text-align:right;font-variant-numeric:tabular-nums}
 .pb-mask label:last-of-type,.pb-mask output{justify-self:center}
+.pb-snap-layouts,.pb-builder,.pb-profile{display:grid;gap:10px;width:100%;max-width:372px;min-width:0;font-size:13px;word-break:keep-all}
+.pb-layout-options{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.pb-zones{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:3px;min-width:0;height:64px}
+.pb-zones button{min-height:0;min-width:0;padding:0;border-radius:4px;border-color:#b2c2da;background:#eef3fa}
+.pb-zones button[aria-pressed=true],.pb-zones button[aria-pressed=true]:hover:not(:disabled){background:#2454dc;color:white}
+.pb-zones [aria-pressed=true]::before{content:"✓";font-weight:700;font-size:15px}
+.pb-zones button:focus-visible{outline:2px solid #172541;outline-offset:1px}
+.pb-desktop{height:120px;border-radius:8px;background:#e9eff9;padding:8px;gap:5px}
+.pb-desktop>div{display:grid;place-items:center;border-radius:5px;background:white;border:1px dashed #bac8de;color:#fff}
+.pb-desktop>div:not(:empty){background:#234cab;border:0;font-weight:650}
+.pb-snap-layouts>div:last-child,.pb-builder-tools{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.pb-rules,.pb-rules>div{display:grid;gap:6px}
+.pb-rules:empty{display:none}
+.pb-rules>div{grid-template-columns:1.2fr .9fr 1fr 30px;gap:4px}
+.pb-rules button{padding:0;font-size:16px;min-height:32px}
+.pb-builder select{font-size:12px;min-height:32px;background:white;width:100%;padding:2px}
+.pb-builder-tools select{width:auto;padding-inline:6px}
+.pb-builder button:disabled{color:#53647b;background:#eef3fa}
+.pb-builder table{width:100%;font-size:12px;border-collapse:collapse;text-align:center}
+.pb-builder th,.pb-builder td{padding:5px 2px;border-bottom:1px solid #dce3ed}
+.pb-builder th{background:#f1f5fa;color:#374865}
+.pb-profile [data-profile]{width:100%;aspect-ratio:216/112;cursor:crosshair;user-select:none;touch-action:none}
+.pb-profile [data-profile] svg{display:block;pointer-events:none}
+.pb-profile label{display:grid;grid-template-columns:55px minmax(0,1fr) 38px}
+.pb-profile label span{text-align:right;font-variant-numeric:tabular-nums}
+.pb-profile input[type=range]{margin:0;min-height:24px;padding:0}
+.pb-profile output{justify-self:center;font-weight:650}

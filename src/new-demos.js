@@ -1,6 +1,31 @@
-import {partArt,maskCount} from './part-art.js'
+import {partArt,maskCount,windowLayouts,profileRow} from './part-art.js'
+
+const zoneStyle=([,x,y,w,h])=>`grid-area:${y+1}/${x+1}/span ${h}/span ${w}`
 
 export const extraDemos={
+  snapLayouts:`<div class="pb-snap-layouts">
+    <span>작업 창을 놓을 칸을 고르세요.</span>
+    <div class="pb-layout-options">${windowLayouts.map(({name,zones},i)=>
+      `<div class="pb-zones" role="group" aria-label="${name}">${zones.map((zone,j)=>
+        `<button data-layout="${i}" data-zone="${j}" style="${zoneStyle(zone)}" aria-pressed="false" aria-label="${name} · ${zone[0]}" title="${name} · ${zone[0]}"></button>`
+      ).join('')}</div>`).join('')}</div>
+    <div class="pb-zones pb-desktop" aria-hidden="true"></div>
+    <div><output aria-live="polite"></output><button data-restore>원래 크기</button></div>
+  </div>`,
+  ruleBuilder:`<div class="pb-builder">
+    <div class="pb-builder-tools"><select aria-label="조건 연결 방식"><option value="and">모두 일치</option><option value="or">하나라도 일치</option></select>
+      <button data-add-rule>＋ 조건 추가</button></div>
+    <div class="pb-rules"></div>
+    <output aria-live="polite"></output>
+    <table aria-label="조건에 맞는 예시 작업"><thead><tr><th>작업</th><th>상태</th><th>우선순위</th><th>담당팀</th></tr></thead><tbody></tbody></table>
+  </div>`,
+  lineProfile:`<div class="pb-profile">
+    <span>사진을 끌어 가로선을 옮기거나 그래프를 짚어 보세요.</span>
+    <div data-profile aria-hidden="true"></div>
+    <label>가로선 Y<input type="range" min="0" max="14" value="5"><span></span></label>
+    <label>거리 X<input type="range" min="0" max="17" value="5"><span></span></label>
+    <output aria-live="polite"></output>
+  </div>`,
   jumpList:`<div class="pb-jump">
     <div id="pb-destinations" hidden></div>
     <button data-taskbar aria-expanded="false" aria-controls="pb-destinations">작업 표시줄 · 예시 앱</button>
@@ -31,6 +56,114 @@ export const extraDemos={
     <label>시작(초)<input type="number" min="0" max="99" value="25"></label>
     <label>끝(초)<input type="number" min="1" max="100" value="65"></label>
     <button data-clear>전체 구간</button>`
+}
+
+function layoutDemo(root){
+  const desktop=root.querySelector('.pb-desktop'),restore=root.querySelector('[data-restore]')
+  const buttons=root.querySelectorAll('[data-zone]')
+  function choose(target){
+    const layout=target&&Number(target.dataset.layout),zone=target?Number(target.dataset.zone):0
+    const item=windowLayouts[layout]
+    const areas=item?.zones??[['전체',0,0,6,2]]
+    desktop.innerHTML=areas.map((area,i)=>`<div style="${zoneStyle(area)}">${i===zone?'작업 창':''}</div>`).join('')
+    root.querySelector('output').value=item?item.name+' · '+areas[zone][0]:'전체 화면'
+    for(const b of buttons)b.setAttribute('aria-pressed',b===target)
+    root.closest('dialog').querySelector('.pb-big').innerHTML=partArt('snapLayouts','',true,{layout,zone})
+    restore.disabled=!target
+  }
+  for(const b of buttons)b.onclick=()=>choose(b)
+  restore.onclick=()=>{
+    const previous=root.querySelector('[aria-pressed=true]')
+    choose(null)
+    previous?.focus()
+  }
+  choose(root.querySelector('[data-layout="2"][data-zone="1"]'))
+}
+
+const sampleTasks=[
+  ['검수','진행 중','높음','설계'],['정리','진행 중','보통','개발'],
+  ['배포','대기','높음','개발'],['문서','완료','보통','설계']
+]
+const fields=['상태','우선순위','담당팀']
+const choices=fields.map((_,i)=>[...new Set(sampleTasks.map(row=>row[i+1]))])
+function builderDemo(root){
+  const rules=root.querySelector('.pb-rules'),join=root.querySelector('select'),add=root.querySelector('[data-add-rule]')
+  const setOptions=(select,values)=>select.replaceChildren(...values.map(value=>new Option(value,value)))
+  function refresh(){
+    const conditions=Array.from(rules.children,(el,i)=>{
+      const [field,op,value]=el.querySelectorAll('select')
+      el.setAttribute('aria-label','조건 '+(i+1))
+      el.querySelector('button').setAttribute('aria-label','조건 '+(i+1)+' 삭제')
+      return row=>(row[field.selectedIndex+1]===value.value)===(op.value==='같음')
+    })
+    const matches=sampleTasks.filter(row=>!conditions.length||(join.value==='and'?
+      conditions.every(test=>test(row)):conditions.some(test=>test(row))))
+    join.disabled=conditions.length<2
+    add.disabled=conditions.length>=fields.length
+    root.querySelector('output').value=(conditions.length?'검색 결과 ':'전체 ')+matches.length+'건'
+    root.querySelector('tbody').innerHTML=matches.map(row=>'<tr>'+row.map(s=>'<td>'+s+'</td>').join('')+'</tr>').join('')||
+      '<tr><td colspan="4">조건을 바꾸거나 삭제해 보세요.</td></tr>'
+  }
+  function addRule(index){
+    const el=document.createElement('div')
+    el.setAttribute('role','group')
+    el.innerHTML='<select aria-label="항목"></select><select aria-label="비교"></select><select aria-label="값"></select><button>×</button>'
+    const [field,op,value]=el.querySelectorAll('select')
+    setOptions(field,fields)
+    field.selectedIndex=index
+    setOptions(op,['같음','다름'])
+    const changeField=()=>setOptions(value,choices[field.selectedIndex])
+    changeField()
+    field.onchange=changeField
+    el.querySelector('button').onclick=()=>{
+      const next=el.nextElementSibling||el.previousElementSibling
+      el.remove()
+      refresh()
+      const focusTarget=next?.querySelector('select')||add
+      focusTarget.focus()
+    }
+    rules.append(el)
+    return field
+  }
+  add.onclick=()=>{
+    const used=Array.from(rules.children,el=>el.querySelector('select').selectedIndex)
+    const field=addRule(fields.findIndex((_,i)=>!used.includes(i)))
+    refresh()
+    field.focus()
+  }
+  addRule(0)
+  addRule(1)
+  root.onchange=refresh
+  refresh()
+}
+
+function profileDemo(root){
+  const [row,column]=root.querySelectorAll('input'),chart=root.querySelector('[data-profile]')
+  function paint(){
+    const x=column.valueAsNumber,y=row.valueAsNumber
+    const image=partArt('lineProfile','',true,{x,y})
+    chart.innerHTML=image
+    root.closest('dialog').querySelector('.pb-big').innerHTML=image
+    for(const input of [row,column])input.nextElementSibling.textContent=input.value+' px'
+    root.querySelector('output').value='밝기 '+profileRow(y)[x]+' / 255'
+  }
+  let onImage
+  function point(e){
+    const r=chart.getBoundingClientRect()
+    const x=(e.clientX-r.left)*216/r.width,y=(e.clientY-r.top)*112/r.height
+    if(e.type==='pointerdown')onImage=x<109
+    if(onImage)row.value=Math.floor((y-18)/5)
+    column.value=onImage?Math.floor((x-5)/5):Math.round((x-123)/5)
+    paint()
+  }
+  chart.onpointerdown=e=>{
+    if(!e.isPrimary||e.button!==0)return
+    chart.setPointerCapture(e.pointerId)
+    point(e)
+  }
+  chart.onpointermove=e=>{if(chart.hasPointerCapture(e.pointerId))point(e)}
+  root.oninput=paint
+  paint()
 }
 
 function jumpDemo(root){
@@ -135,6 +268,9 @@ function maskDemo(root){
 }
 
 export function mountExtra(el,id){
+  if(id==='snapLayouts')return layoutDemo(el.querySelector('.pb-snap-layouts'))
+  if(id==='ruleBuilder')return builderDemo(el.querySelector('.pb-builder'))
+  if(id==='lineProfile')return profileDemo(el.querySelector('.pb-profile'))
   if(id==='jumpList')return jumpDemo(el.querySelector('.pb-jump'))
   if(id==='errorSummary')return summaryDemo(el.querySelector('.pb-validation'))
   if(id==='threshold')return maskDemo(el.querySelector('.pb-mask'))
