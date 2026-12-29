@@ -4,7 +4,9 @@
 
 ## 2026-12-29
 
-부품 3종을 더해 전체 129종이 됐습니다. **NEW**에서 그림을 누르면 예시를 조작할 수 있고, 그림을 캔버스로 끌면 설계도에 추가됩니다.
+기존 3종에 반도체 공정 분석 부품 12종을 더해 전체 141종이 됐습니다. **NEW**에서 그림을 누르면 예시를 조작할 수 있고, 그림을 캔버스로 끌면 설계도에 추가됩니다.
+
+반도체 부품은 THK 맵, 날짜별 FDC 산점도, 설비별 WF 두께 추이, LOT별 THK 추이, THK 직경 프로파일, WF별 두께 범위, 전후 THK 차이 맵, STEP별 FDC 파형, RUN 파형 겹치기, 챔버별 THK 분포, FDC와 THK 상관도, 측정점별 THK 추이입니다. 장비 센서 시계열과 챔버 비교는 [PDF Solutions의 FDC 자료](https://www.pdf.com/wp-content/uploads/2026/08/Exensio-process-Control-Datasheet-2026.pdf), 박막 두께 위치별 측정은 [Filmetrics의 계측기 소개](https://www.filmetrics.com/products/instruments/thin-film-reflectometers/filmetrics-f54-xy)를 참고했습니다. 그래프와 수치는 직접 만든 합성 예시입니다.
 
 | 부품 | 직접 해 보기 | 참고 |
 | --- | --- | --- |

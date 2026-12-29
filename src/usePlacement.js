@@ -75,8 +75,9 @@ export function usePlacement(sheet,viewport,{doc,snapOn,hidden,complete}){
       blockClick=false
       if(drag)reset()
       const source=e.target.closest('[data-bp-type]')
-      if(!source)return
-      const tool=paletteItem(source.dataset.bpType,source.dataset.bpVariant)
+      if(!source||e.target.closest('.pb-big [data-site],.pb-big [data-wf]'))return
+      const {bpType,bpVariant,bpSkin,bpProcess}=source.dataset
+      const tool=paletteItem(bpType,bpVariant,bpSkin,bpProcess?JSON.parse(bpProcess):undefined)
       if(!tool)return
       drag={source,tool,pointer:e.pointerId,x:e.clientX,y:e.clientY,active:false}
       source.setPointerCapture(e.pointerId)

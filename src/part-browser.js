@@ -6,6 +6,8 @@ import {notes} from './field-notes.js'
 import {newIds,newGroup,addedOn} from './updates.js'
 import {extraDemos,mountExtra} from './new-demos.js'
 import {initTheme,switchTheme} from './theme.js'
+import {processKinds,demoForm,mountProcess,settingText} from './process-art.js'
+import {looks,skinNote} from './skins.js'
 
 const featured=['button','switch','slider','bars','tree','grid','property','angle','tabs','find','calendar','lineplot','splitter','toast','toolbar','compare']
 const ordered=[...new Set([...newIds,...featured,...parts.map(p=>p.id)])].map(id=>byPart[id])
@@ -23,6 +25,7 @@ const glyphs=[
 'M3 20h18M6 16v-5m6 5V4m6 12V8',
 'M3 19V4m0 15h18M5 15l5-7 4 4 6-8',
 'M3 6h18v14H3zM3 17l7-6 4 4 3-2 4 4M16 9h1',
+'M7 2v4m5-4v4m5-4v4M7 18v4m5-4v4m5-4v4M2 7h4m-4 5h4m-4 5h4M18 7h4m-4 5h4m-4 5h4M6 6h12v12H6zM10 10h4v4h-4z',
 'M4 5h16v14H4zM8 10h8M8 14h5',
 'M4 3l15 9-7 1-3 7zM17 7l3-3M13 2v3'
 ]
@@ -33,6 +36,7 @@ const copyIcon=icon('M8 8h12v13H8zM5 16H3V3h12v2')
 const scopes=[['','전체 환경'],['D','Windows'],['W','업무 웹앱'],['A','분석·이미지']]
 const options=(values)=>values.map(s=>`<option>${s}</option>`).join('')
 const live={
+ ...Object.fromEntries(Object.keys(processKinds).map(id=>[id,demoForm(id)])),
  ...extraDemos,
  button:'<button class="pb-action" data-press>저장하기</button><output></output>',
  icon:'<button class="pb-action" aria-label="즐겨찾기" data-star aria-pressed="false">☆</button>',
@@ -78,7 +82,7 @@ function demo(el,id){
   const input=el.querySelector('input'), out=el.querySelector('output')
   const sync=e=>{
     if(adjust[id]){
-      el.closest('dialog').querySelector('.pb-big').innerHTML=partArt(id,'',true,input.valueAsNumber)
+      el.closest('dialog').querySelector('.pb-big').innerHTML=partArt(id,'',true,input.valueAsNumber,el.closest('.part-browser').dataset.look)
       out.value=input.value+(adjust[id][4]||'')
     }
     if(id==='slider'||id==='color')out.value=input.value
@@ -112,7 +116,11 @@ export function mountParts(host,{choose,close,startEffects=false,startNew=false,
   const themeButton=theme=>theme==='dark'
     ?icon('M12 7a5 5 0 1 1 0 10 5 5 0 1 1 0-10M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4')
     :icon('M20.5 14A9 9 0 1 1 10 3a8 8 0 0 0 10.5 11Z')
-  const dragAttrs=id=>`data-bp-type="control" data-bp-variant="${id}" draggable="${!embedded}"`
+  let look='studio'
+  const lookPicker=()=>`<div class="pb-looks" role="group" aria-label="객체 스타일">${Object.entries(looks).map(([key,[label]])=>`<button data-look-choice="${key}" aria-pressed="${look===key}"><i></i>${label}</button>`).join('')}</div>`
+  let settings
+  const request=p=>partPrompt(p)+'\n스타일 · '+skinNote(look)+(settings&&selected===p?'\n합성 예시 설정 · '+settingText(p.id,settings,look):'')
+  const dragAttrs=id=>`data-bp-type="control" data-bp-variant="${id}" data-bp-skin="${look}" draggable="${!embedded}"`
   const dragHint=embedded?'그림을 캔버스로 끌어 놓으세요':'그림을 블루프린트 창으로 끌어 놓으세요'
   const state={group:startNew&&newIds.size?newGroup:'',scope:'',query:'',interactive:false,fx:startEffects,topic:-1}
   const groups=['전체 객체',...partGroups,...(newIds.size?[newGroup]:[])]
@@ -131,6 +139,7 @@ export function mountParts(host,{choose,close,startEffects=false,startNew=false,
           <label><input type="checkbox" data-demo>직접 해 보기</label>
           <div>${scopes.map(([v,l])=>`<button data-scope="${v}" aria-pressed="${v===''}">${l}</button>`).join('')}</div>
         </div>
+        <div class="pb-style-bar">${lookPicker()}<button data-process>반도체 공정 분석</button></div>
         <div class="pb-topics" aria-label="어떤 상황인가요?">${['모든 상황',...situations.map(s=>s[0])].map((s,i)=>`<button data-topic="${i-1}">${s}</button>`).join('')}</div>
         <section class="pb-scroll"><div class="pb-grid"></div></section>
       </div>
@@ -142,6 +151,9 @@ export function mountParts(host,{choose,close,startEffects=false,startNew=false,
   const history=[]
   dialog.addEventListener('close',()=>{if(!dialog.open)stopPlayer?.()})
   function render(){
+    host.dataset.look=look
+    q('[data-process]').setAttribute('aria-pressed',state.group==='반도체 공정 분석'&&!state.fx)
+    for(const node of host.querySelectorAll('[data-look-choice]'))node.setAttribute('aria-pressed',node.dataset.lookChoice===look)
     const results=findParts(state)
     const source=state.fx?(situations[state.topic]?.[1]||effectIds).map(id=>byPart[id]):ordered
     const list=source.filter(p=>results.includes(p)&&(!state.interactive||live[p.id]||isEffect(p.id)))
@@ -154,9 +166,9 @@ export function mountParts(host,{choose,close,startEffects=false,startNew=false,
     host.querySelectorAll('[data-topic]').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.topic)===state.topic))
     host.querySelectorAll('[data-group]').forEach(b=>b.setAttribute('aria-pressed',category.selectedIndex===Number(b.dataset.group)))
     host.querySelectorAll('[data-scope]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.scope===state.scope))
-    grid.innerHTML=list.map(p=>`<article class="pb-tile">
+    grid.innerHTML=list.map(p=>`<article class="pb-tile${Object.hasOwn(processKinds,p.id)?' process-tile':''}">
       <button class="pb-show" data-show="${p.id}" ${dragAttrs(p.id)} title="${dragHint} · 클릭하면 상세 보기" aria-label="${p.ko} 자세히 보기">
-        <span class="pb-surface" aria-hidden="true">${partArt(p.id,'',true)}</span>
+        <span class="pb-surface" aria-hidden="true">${partArt(p.id,'',true,undefined,look)}</span>
         <span class="pb-label"><strong>${state.fx?questions[p.id]:p.ko}</strong><small>${state.fx?p.ko+' · ':''}${p.en}</small></span>
         ${newIds.has(p.id)?badge:""}${isEffect(p.id)?'<span class="pb-playmark">▶ 재생</span>':''}
       </button>
@@ -174,6 +186,7 @@ export function mountParts(host,{choose,close,startEffects=false,startNew=false,
     const prev=index>0?current[index-1]:current.at(-1)
     const next=current[(index+1)%current.length]
     selected=p
+    settings=undefined
     dialog.classList.toggle('pb-fx-detail',fx)
     dialog.innerHTML=`<div class="pb-detail-inner"><div class="pb-detail-head">
       <div><small>${p.group}${addedOn[id]?'　·　'+addedOn[id]+' 추가':''}</small> ${newIds.has(id)?badge:''}<h2 id="pb-title">${p.ko} <span>${p.en}</span></h2></div>
@@ -181,7 +194,8 @@ export function mountParts(host,{choose,close,startEffects=false,startNew=false,
       <button class="pb-close" aria-label="상세 닫기" data-back>${xicon}</button></div>
       </div>
       ${fx?'<div class="pb-question">'+questions[id]+'</div>':''}
-      <div class="pb-big" ${dragAttrs(id)} title="${dragHint}">${partArt(id,'',true)}</div>
+      ${lookPicker()}
+      <div class="pb-big" ${dragAttrs(id)} title="${dragHint}">${partArt(id,'',true,undefined,look)}</div>
       ${fx?playerControls(id):''}
       <p>${p.use}</p>
       <div class="pb-notes"><b>어울릴 때</b><span>${note.when}</span><b>주의할 점</b><span>${note.caution}</span></div>
@@ -197,8 +211,13 @@ export function mountParts(host,{choose,close,startEffects=false,startNew=false,
       action.textContent='‘'+subject+'’에 '+(applied.includes(id)?'적용됨':'효과 적용')
       action.disabled=applied.includes(id)
     }
-    dialog.querySelector('.pb-prompt').value=partPrompt(p)
-    if(live[id])demo(dialog.querySelector('.pb-demo'),id)
+    dialog.querySelector('.pb-prompt').value=request(p)
+    if(Object.hasOwn(processKinds,id))mountProcess(dialog.querySelector('.pb-demo'),id,value=>{
+      settings=value
+      for(const node of dialog.querySelectorAll('[data-bp-type]'))node.dataset.bpProcess=JSON.stringify(value)
+      dialog.querySelector('.pb-prompt').value=request(p)
+    })
+    else if(live[id])demo(dialog.querySelector('.pb-demo'),id)
     if(!dialog.open)dialog.showModal()
     else dialog.querySelector('[data-back]').focus({preventScroll:true})
     dialog.scrollTop=0
@@ -224,12 +243,30 @@ export function mountParts(host,{choose,close,startEffects=false,startNew=false,
     btn.textContent='복사됨'
     setTimeout(()=>{btn.innerHTML=old;btn.disabled=false},1100)
   }
-  function pick(id){if(dialog.open)dialog.close();choose(id)}
+  function pick(id){const value=dialog.open?settings:undefined;if(dialog.open)dialog.close();choose(id,look,value)}
   function act(e){
     if(e.target===dialog){dialog.close();return}
     const b=e.target.closest('button')
     if(!b)return
     const d=b.dataset
+    if('process'in d){
+      category.selectedIndex=groups.indexOf('반도체 공정 분석')
+      state.scope=''
+      changeCategory()
+    }
+    if('lookChoice'in d){
+      const y=q('.pb-scroll').scrollTop
+      look=d.lookChoice
+      render()
+      q('.pb-scroll').scrollTop=y
+      if(dialog.open){
+        for(const node of dialog.querySelectorAll('[data-bp-skin]'))node.dataset.bpSkin=look
+        dialog.querySelector('.pb-prompt').value=request(selected)
+        const field=dialog.querySelector('.pb-process select')
+        if(field)field.dispatchEvent(new Event('change',{bubbles:true}))
+        else dialog.querySelector('.pb-big').innerHTML=partArt(selected.id,'',true,undefined,look)
+      }
+    }
     if('themeToggle'in d)b.innerHTML=themeButton(switchTheme())
     if('close'in d)close()
     if('back'in d)dialog.close()
@@ -241,12 +278,12 @@ export function mountParts(host,{choose,close,startEffects=false,startNew=false,
     }
     if('quick'in d){
       history.length=0
-      if(!embedded)copy(partPrompt(byPart[d.quick]),b)
+      if(!embedded)copy(request(byPart[d.quick]),b)
       else if(subject&&isEffect(d.quick))detail(d.quick)
       else pick(d.quick)
     }
     if('attach'in d){dialog.close();attach(selected.id)}
-    if('copy'in d)copy(partPrompt(selected),b)
+    if('copy'in d)copy(request(selected),b)
     if('name'in d)copy(selected.ko+' ('+selected.en+')',b)
     if('pick'in d)pick(selected.id)
     if('group'in d){category.selectedIndex=Number(d.group);changeCategory()}
@@ -276,7 +313,8 @@ export function mountParts(host,{choose,close,startEffects=false,startNew=false,
     const id=e.target.closest('[data-bp-variant]')?.dataset.bpVariant
     if(!id||!Object.hasOwn(byPart,id))return
     // Keep the drag payload independent of the local file path and project state.
-    e.dataTransfer.setData('application/x-blueprint',JSON.stringify({type:'control',variant:id}))
+    e.dataTransfer.setData('application/x-blueprint',JSON.stringify({type:'control',variant:id,skin:look,settings:dialog.open?settings:undefined}))
+    e.dataTransfer.setData('application/x-blueprint-look-'+look,look)
     e.dataTransfer.setData('application/x-blueprint-'+id.toLowerCase(),id)
     e.dataTransfer.effectAllowed='copy'
   }

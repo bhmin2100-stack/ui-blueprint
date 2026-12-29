@@ -46,7 +46,8 @@ function grid(target,h){
 
 export function controlArt(b,target,label){
   const id=b.variant, custom=b.name.trim()&&b.name.trim()!==byPart[id].ko?label:''
-  const wrap=(cls,content)=>`<div class="art ui-mock ${cls}">${content}</div>`
+  const skin=b.skin||'studio'
+  const wrap=(cls,content)=>`<div class="art ui-mock ${cls} skin-${skin}">${content}</div>`
   const bar=(cls,content)=>wrap('ui-bar '+cls,content)
   const analysis=target==='analysis'
   switch(id){
@@ -80,5 +81,5 @@ export function controlArt(b,target,label){
     }
     case 'log':return wrap('ui-log','<b>'+(custom||'실행 로그')+'</b>'+spans(['09:12:01　 원본 폴더 열기','09:12:02　 파일 7개 불러오기 완료','09:12:03　 검사 01.png 선택']))
   }
-  return '<div class="art ui-part '+(['viewer','angle','hist','thumbs'].includes(id)?'ui-frame':'')+'">'+partArt(id,b.name.trim())+'</div>'
+  return '<div class="art ui-part skin-'+skin+' '+(['viewer','angle','hist','thumbs'].includes(id)?'ui-frame':'')+'">'+partArt(id,b.name.trim(),false,b.settings,skin)+'</div>'
 }

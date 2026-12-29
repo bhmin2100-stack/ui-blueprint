@@ -7,6 +7,7 @@ import {isProgram,targets} from './model'
 import {programs} from './programs'
 import {mountParts} from './part-browser'
 import artCss from './drawing.css?raw'
+import styles from './control-skins.css?raw'
 
 function download(name,content,type) {
   const uri=URL.createObjectURL(new Blob([content],{type:type+';charset=utf-8'}))
@@ -39,7 +40,7 @@ function Export({doc,openGuide,onSave,guide,format}){
     <p className="help">배치 그림, 객체 {doc.items.length}개의 위치·크기·설명, 디자인 가이드가 한 파일에 담깁니다. 이 파일은 편집기의 ‘열기’로 다시 수정할 수 있습니다.</p>
     <div className="savebox"><strong>{saved==='txt'?txtName:outName(doc)}</strong>
       <button onClick={()=>{download(txtName,'\ufeff'+plainSpec(doc,guide),'text/plain');setSaved('txt');setCopied(false)}}>TXT 저장</button>
-      <button className="primary" onClick={()=>{download(outName(doc),exportHTML(doc,artCss,guide),'text/html');setSaved('html');setCopied(false);onSave()}}><Download/>HTML 저장</button>
+      <button className="primary" onClick={()=>{download(outName(doc),exportHTML(doc,artCss+(doc.items.some(b=>b.type==='control')?styles:''),guide),'text/html');setSaved('html');setCopied(false);onSave()}}><Download/>HTML 저장</button>
     </div>
     {saved&&<p role="status" className="help">다운로드를 요청했습니다. 파일이 다운로드 폴더에 있으면 작업 폴더로 옮겨 주세요.</p>}
     <h3>2. 사내 AI에 요청문을 붙여 넣으세요.</h3>
@@ -78,10 +79,12 @@ export function Dialog({state,doc,close,setModal,replace,onSave,onPart,effectPro
           <button className="primary" onClick={()=>download(isProgram(doc)?'PROGRAM.md':'DESIGN.md',guide,'text/markdown')}><Download/>{isProgram(doc)?'PROGRAM.md':'DESIGN.md'} 저장</button>
         </div></>}
       {type==='help'&&<>
+        <p className="help">빈 곳에서 드래그해 여러 객체를 감싸거나 Shift 또는 Ctrl을 누르고 하나씩 선택하세요. Ctrl을 누르고 끌면 복제됩니다. 객체 클립보드는 현재 편집기 탭에서만 유지됩니다.</p>
+        <p className="help">선택한 객체를 우클릭하면 편집 메뉴가 열립니다. 더블클릭으로 이름을 바꾸고 Enter로 확정하거나 Esc로 취소하세요. 글자를 입력하는 동안에는 문자 편집 단축키를 사용합니다.</p>
         <p className="help">왼쪽에서 검색하거나 P로 백과사전을 열고 원하는 그림을 캔버스로 끌어 놓으세요. 끄는 동안 백과사전이 사라지고 배치할 위치가 표시됩니다. Esc 또는 캔버스 밖에 놓으면 취소됩니다.</p>
         <p className="help">디자인 효과를 기존 객체 위에 놓으면 그 객체에 적용됩니다. 빈 곳에 놓거나 Shift를 누른 채 놓으면 별도 객체로 추가됩니다.</p>
         <p className="help">왼쪽에서 객체를 고른 뒤 종이 위에 드래그해 그리세요. 한 번 클릭하면 기본 크기로 놓입니다. 키보드는 객체를 고른 뒤 Enter를 한 번 더 누르면 보이는 영역 중앙에 놓입니다.</p>
-        <dl>{[['선택 도구 / 화면 이동','V / H'],['선택 도구로 돌아가기','Esc'],['8px 격자 맞춤 전환','G'],['선택한 객체 8px 이동','방향키'],['선택한 객체 1px 이동','Alt + 방향키'],['레이어 순서 변경','Ctrl + ↑ / ↓'],['복제 / 삭제','Ctrl + D / Delete'],['실행 취소 / 다시 실행','Ctrl + Z / Ctrl + Y'],['설계도 내보내기','Ctrl + S']].map(([k,v])=><div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+        <dl>{[['선택 도구 / 화면 이동','V / H'],['선택 도구로 돌아가기','Esc'],['8px 격자 맞춤 전환','G'],['선택한 객체 8px 이동','방향키'],['선택한 객체 1px 이동','Alt + 방향키'],['레이어 순서 변경','Ctrl + ↑ / ↓'],['복사 / 붙여넣기 / 잘라내기','Ctrl + C / V / X'],['전체 선택','Ctrl + A'],['그룹 묶기 / 해제','Ctrl + G / Ctrl + Shift + G'],['이름 수정','더블클릭 / F2'],['복제 / 삭제','Ctrl + D / Delete'],['실행 취소 / 다시 실행','Ctrl + Z / Ctrl + Y'],['설계도 내보내기','Ctrl + S']].map(([k,v])=><div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
         <p className="help">레이어에서 눈 아이콘으로 숨긴 객체도 내보내기에 포함됩니다. 아래쪽 가장자리로 끌거나 ‘아래로 늘리기’를 누르면 종이가 길어집니다. 자동 저장되지 않으니 닫기 전에 HTML을 저장하세요.</p>
       </>}
       {type==='error'&&<p role="alert">{state.message}</p>}

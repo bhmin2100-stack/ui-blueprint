@@ -1,6 +1,7 @@
 import {reportCatalog} from './reports.js'
 import {parts,byPart} from './parts.js'
 import {isEffect} from './effects.js'
+import {validSettings} from './process-art.js'
 
 export const WIDTH = 1200
 export const GRID = 8
@@ -41,7 +42,10 @@ function item(id,type,name,x,y,w,h,note='',variant='plain') {
 export function makeBox(items,tool,x,y,on) {
   const {type,variant='plain'} = tool
   const kind = kindOf(tool)
-  return fit(item(nextId(items),type,tool.name || kind.label,snap(x,on),snap(y,on),kind.w,kind.h,tool.note || '',variant))
+  const b=fit(item(nextId(items),type,tool.name || kind.label,snap(x,on),snap(y,on),kind.w,kind.h,tool.note || '',variant))
+  if(tool.skin)b.skin=tool.skin
+  if(tool.settings)b.settings=tool.settings
+  return b
 }
 export function place(box,start,pos,on) {
   const x1=clamp(snap(start.x,on),0,WIDTH), y1=Math.max(0,snap(start.y,on))
@@ -101,12 +105,15 @@ export function readFile(raw) {
   if(app)check(str(parsed.target,16)&&Object.hasOwn(targets,parsed.target)&&parsed.target!=='report')
   check(str(name,80) && valid(height,app?800:1200,MAX_HEIGHT) && Array.isArray(items) && items.length<=2000)
   const ids = new Set()
-  return {name,height,...(app?{target:parsed.target}:{}),items:items.map(({id,type,name,x,y,w,h,note,variant,effects})=>{
+  return {name,height,...(app?{target:parsed.target}:{}),items:items.map(({id,type,name,x,y,w,h,note,variant,effects,group,skin,settings})=>{
     check(valid(id,1,1000000000)&&!ids.has(id))
     ids.add(id)
     check(str(type,16)&&Object.hasOwn(kinds,type)&&str(variant,20)&&Object.hasOwn(kinds[type].variants,variant))
     check(str(name,80)&&str(note,200)&&valid(x,0,WIDTH-minW)&&valid(y,0,MAX_HEIGHT-minH)&&valid(w,minW,WIDTH-x)&&valid(h,minH,MAX_HEIGHT-y))
     const b=item(id,type,name,x,y,w,h,note,variant)
+    if(group!==undefined){check(valid(group,1,1e9));b.group=group}
+    if(settings!==undefined){check(type==='control'&&validSettings(variant,settings));b.settings=settings}
+    if(skin!==undefined){check(['studio','night','classic'].includes(skin));b.skin=skin}
     if(effects!==undefined){
       check(Array.isArray(effects)&&new Set(effects).size===effects.length&&effects.every(v=>str(v,20)&&isEffect(v)))
       b.effects=effects

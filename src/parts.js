@@ -122,6 +122,19 @@ ruler|거리 측정|Distance Tool|두 점 사이의 길이를 재요.|자 길이
 angle|각도 측정|Angle Tool|세 점을 찍어 두 선 사이의 각을 재요.|각도기 측정 각도 재기 선 기울기|A|360 240
 crosshair|십자선|Crosshair|커서가 가리키는 지점의 좌표를 봐요.|십자 커서 조준선 좌표 픽셀 위치|DA|352 248
 overview|전체 위치 보기|Minimap|확대한 부분이 전체 어디인지 확인해요.|미니맵 내비게이터 네비게이터 전체보기|DA|240 176
+#반도체 공정 분석
+thkMap|THK 맵|Film Thickness Map|웨이퍼의 각 계측 위치에 막 두께를 색과 숫자로 표시해요.|THK map 두께맵 박막 웨이퍼맵 wafer WF 두께 분포 사이트 측정점|DWA|488 256
+fdcTrend|날짜별 FDC 산점도|FDC Parameter Trend|파라미터별로 공정 진행일에 따른 FDC 값을 점으로 봐요.|파라메터 parameter 날짜별 센서 데이터 data 트렌드 트랜드 점 그래프 설비 압력 유량 RF|DWA|512 264
+wfThk|설비별 WF 두께 추이|Wafer THK Trend|선택한 설비를 거친 웨이퍼의 THK 계측값을 날짜별로 봐요.|WF 웨이퍼 wafer 설비별 장비 호기 EQP 진행일 측정일 계측일 점 그래프 두께 트랜드 트렌드|DWA|512 264
+lotThk|LOT별 THK 추이|Lot THK Trend|랏별 웨이퍼 두께의 평균과 최소·최대 범위를 비교해요.|랏 로트 lot thk 트랜드 트렌드 평균 막두께 추세|DWA|488 256
+thkProfile|THK 직경 프로파일|Diameter Profile|웨이퍼 중심을 지나는 한 줄의 두께를 위치별로 읽어요.|THK 웨이퍼 단면 두께 중앙 가장자리 센터 엣지 edge center 편차 가로 세로|DWA|456 240
+thkRange|WF별 두께 범위|Within-Wafer Range|한 장 안에서 두께 최댓값과 최솟값의 차이를 비교해요.|WIW 두께 균일도 불균일 편차 범위 THK range 웨이퍼 산포|DWA|448 232
+thkDelta|전후 THK 차이 맵|Thickness Delta Map|같은 웨이퍼의 같은 위치에서 전후 두께 차이를 봐요.|THK delta map 박막 두께 변화량 제거량 전후 비교 차이맵|DWA|488 256
+fdcTrace|STEP별 FDC 파형|FDC Step Trace|한 RUN의 센서 값이 시간에 따라 변하는 모습과 STEP 경계를 봐요.|FDC trace 센서 트렌드 트랜드 시계열 레시피 구간 스텝 공정 시간 파형|DWA|512 264
+runOverlay|RUN 파형 겹치기|Run Overlay|여러 RUN의 같은 파라미터를 시작 시각에 맞춰 겹쳐 봐요.|FDC trace overlay 오버레이 비교 겹쳐보기 중첩 파형 설비|DWA|512 264
+chamberThk|챔버별 THK 분포|Chamber THK Comparison|챔버마다 측정한 웨이퍼 두께를 개별 점과 평균으로 비교해요.|장비 설비별 챔버 chamber 매칭 산포 차이 호기 ch THK|DWA|456 240
+fdcThk|FDC와 THK 상관도|FDC vs THK|같은 웨이퍼에서 짝지은 센서 값과 두께를 산점도로 봐요.|공정 데이터 분석 상관 관계 correlation 산점도 parameter 산포도 두께|DWA|488 256
+siteTrend|측정점별 THK 추이|Site THK Trend|중심과 가장자리의 지정 위치에서 측정한 두께를 날짜별로 비교해요.|특정 위치 좌표 site 사이트 두께 장비 WF 날짜별 THK 트렌드 트랜드|DWA|488 256
 `
 
 let group=''

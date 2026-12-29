@@ -33,7 +33,7 @@ const programGuide=read('PROGRAM.md')
 const withEffects={...programs[1],name:'표 로딩과 갱신',items:programs[1].items.map(b=>
   b.variant==='grid'?{...b,effects:['tableSk','keepData','cellFlash']}:b)}
 for(const example of [...templates,...programs,withEffects]){
-  writeFileSync('examples/'+outName(example),exportHTML(example,cssArt,example.target?programGuide:guide))
+  writeFileSync('examples/'+outName(example),exportHTML(example,cssArt+(example.target?read('src/control-skins.css'):''),example.target?programGuide:guide))
 }
 writeFileSync('보고서 샘플 모음.html',gallery(cssArt,read('scripts/gallery.css')))
 console.log('블루프린트.html',Buffer.byteLength(html),'bytes')

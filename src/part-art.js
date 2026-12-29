@@ -2,6 +2,8 @@
 import {byPart} from './parts.js'
 import {effectScene} from './effect-art.js'
 import {isEffect} from './effects.js'
+import {processArt,processKinds} from './process-art.js'
+import {tintArt,detailedArt} from './skins.js'
 const ink='#25344c', gray='#60718b', edge='#cad5e5', soft='#eef3fa', cloud='#e3ecff',blue='#295be7',violet='#8769df',teal='#18887c',white='#fff'
 const repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('')
 const rect=(x,y,w,h,fill=white,r=5,stroke='none')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${stroke}"/>`
@@ -272,13 +274,16 @@ function measure(k,value){
 }
 const narrow=new Set(['button','switch','check','radio','slider','segments','icon','split','rating','input','find','number','select','combo','multi','password','color','menubar','toolbar','tabs','crumb','pages','window','status','badge','progress','banner','toast','spinner','date','dateRange','time','filters','chips','path','legend','range','zoom','thumbs'])
 const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
-export function partArt(id,name='',sample=false,value){
+export function partArt(id,name='',sample=false,value,skin='studio'){
   const p=byPart[id]
   if(!p)return ''
+  if(Object.hasOwn(processKinds,id))return processArt(id,value,skin).svg
   const label=name&&name!==p.ko?esc(name.length>10?name.slice(0,9)+'…':name):''
-  const art=isEffect(id)?effectScene(id,value,{rect,dot,t,mid,line,path,tick,picture}):
-    controls(id,label)??menus(id,value)??data(id,label)??business(id)??graphs(id,value)??measure(id,value)
+  const custom=detailedArt(id,skin,label,value,{rect,dot,t,mid,line,path,repeat})
+  const art=custom??tintArt(isEffect(id)?effectScene(id,value,{rect,dot,t,mid,line,path,tick,picture}):
+    controls(id,label)??menus(id,value)??data(id,label)??business(id)??graphs(id,value)??measure(id,value),skin)
   if(!art)throw Error('Missing example '+id)
   const view=sample?'0 0 216 112':id==='icon'?'80 28 56 56':id==='button'?'48 32 120 48':id==='scroll'?'98 4 20 104':narrow.has(id)?'0 28 216 56':'0 0 216 112'
-  return `<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(name||p.ko)}" width="100%" height="100%" viewBox="${view}" font-family="Noto Sans KR, Malgun Gothic, sans-serif">${art}</svg>`
+  const bg=skin==='night'?rect(0,0,216,112,'#111b30',sample?8:0):''
+  return `<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(name||p.ko)}" width="100%" height="100%" viewBox="${view}" font-family="Segoe UI, Malgun Gothic, sans-serif">${bg}${art}</svg>`
 }

@@ -1,4 +1,5 @@
 import {partArt,maskCount,windowLayouts,profileRow} from './part-art.js'
+const look=el=>el.closest('.part-browser')?.dataset.look
 
 const zoneStyle=([,x,y,w,h])=>`grid-area:${y+1}/${x+1}/span ${h}/span ${w}`
 
@@ -68,7 +69,7 @@ function layoutDemo(root){
     desktop.innerHTML=areas.map((area,i)=>`<div style="${zoneStyle(area)}">${i===zone?'작업 창':''}</div>`).join('')
     root.querySelector('output').value=item?item.name+' · '+areas[zone][0]:'전체 화면'
     for(const b of buttons)b.setAttribute('aria-pressed',b===target)
-    root.closest('dialog').querySelector('.pb-big').innerHTML=partArt('snapLayouts','',true,{layout,zone})
+    root.closest('dialog').querySelector('.pb-big').innerHTML=partArt('snapLayouts','',true,{layout,zone},look(root))
     restore.disabled=!target
   }
   for(const b of buttons)b.onclick=()=>choose(b)
@@ -141,7 +142,7 @@ function profileDemo(root){
   const [row,column]=root.querySelectorAll('input'),chart=root.querySelector('[data-profile]')
   function paint(){
     const x=column.valueAsNumber,y=row.valueAsNumber
-    const image=partArt('lineProfile','',true,{x,y})
+    const image=partArt('lineProfile','',true,{x,y},look(root))
     chart.innerHTML=image
     root.closest('dialog').querySelector('.pb-big').innerHTML=image
     for(const input of [row,column])input.nextElementSibling.textContent=input.value+' px'
@@ -258,7 +259,7 @@ function maskDemo(root){
     const min=lower.valueAsNumber,max=upper.valueAsNumber
     lower.nextElementSibling.textContent=min
     upper.nextElementSibling.textContent=max
-    const image=partArt('threshold','',true,{min,max,overlay:show.checked})
+    const image=partArt('threshold','',true,{min,max,overlay:show.checked},look(root))
     root.querySelector('[data-image]').innerHTML=image
     root.closest('dialog').querySelector('.pb-big').innerHTML=image
     root.querySelector('output').value='선택 '+maskCount(min,max)+' / '+maskCount(0,255)+' px'
@@ -280,7 +281,7 @@ export function mountExtra(el,id){
     const draw=(show,message)=>{
       toggle.setAttribute('aria-pressed',show)
       toggle.textContent=show?'키 안내 숨기기':'키 안내 보기'
-      el.closest('dialog').querySelector('.pb-big').innerHTML=partArt(id,'',true,show)
+      el.closest('dialog').querySelector('.pb-big').innerHTML=partArt(id,'',true,show,look(el))
       out.value=message||(show?'F · E · V · H 중 하나를 누르세요.':'키 안내를 다시 켜 보세요.')
     }
     toggle.onclick=()=>draw(toggle.getAttribute('aria-pressed')!=='true')

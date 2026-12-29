@@ -22,7 +22,7 @@ export function startPlayer(el,id){
       buttons.forEach((b,i)=>b.setAttribute('aria-pressed',i===index))
       last=index
     }
-    screen.innerHTML=partArt(id,'',true,v)
+    screen.innerHTML=partArt(id,'',true,v,screen.closest('.part-browser')?.dataset.look)
   }
   function run(){
     if(frame){stop();return}

@@ -2,6 +2,9 @@ import {blockName, variantName, kindOf, WIDTH, pageHeight, tidyName, safeFile, i
 import {controlArt} from './control-art.js'
 import {effectSpec} from './parts.js'
 import {isEffect} from './effects.js'
+import {skinNote} from './skins.js'
+import {settingText,processKinds} from './process-art.js'
+import {notes} from './field-notes.js'
 export const escapeText = value => String(value).replace(/[&<>"']/g, ch => ({
   '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'
 })[ch])
@@ -55,7 +58,8 @@ export const promptFor = (doc,extension) => isProgram(doc)?
 function instructions(b){
   const ids=new Set(b.effects||[])
   if(b.type==='control'&&isEffect(b.variant))ids.add(b.variant)
-  return [b.note,...Array.from(ids,id=>'디자인 효과 · '+effectSpec(id))].filter(Boolean).join('\n')
+  const process=Object.hasOwn(processKinds,b.variant)?'합성 예시 설정 · '+settingText(b.variant,b.settings,b.skin)+'\n'+notes[b.variant].caution:''
+  return [b.note,process,b.type==='control'&&'객체 스타일 · '+skinNote(b.skin||'studio'),b.group&&'편집 그룹 '+b.group,...Array.from(ids,id=>'디자인 효과 · '+effectSpec(id))].filter(Boolean).join('\n')
 }
 export function plainSpec(doc,guide){
   const head=[tidyName(doc.name),targetName(doc)+' · '+WIDTH+' × '+pageHeight(doc)+' px','왼쪽 위 원점 기준 · X, Y, 너비, 높이 순서 · 레이어 1이 가장 앞']

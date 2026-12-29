@@ -6,6 +6,8 @@ import {parts,byPart,partTool,partGroups,findParts} from './parts'
 import {partArt} from './part-art'
 import {preview} from './drawing'
 import {newIds,newGroup} from './updates'
+import {arrange} from './editing'
+import {processFields} from './process-art.js'
 
 const icons={title:Type,text:AlignLeft,table:Table,chart:ChartNoAxesColumn,image:Image,divider:Minus,area:SquareDashed,
   button:SquareMousePointer,switch:ToggleRight,input:TextCursorInput,tree:ListTree,grid:Table,slider:SlidersHorizontal,viewer:Image,bars:ChartNoAxesColumn,find:Search,tabs:PanelsTopLeft,roi:Maximize,property:PanelRight,menubar:Menu,log:Terminal,status:PanelBottom}
@@ -58,7 +60,7 @@ function ObjectShelf({doc,tool,choose,openParts}){
     </div>}
   </>
 }
-export function Library({doc,selected,tool,choose,showLayer,hidden,toggleLayer,close,openParts}){
+export function Library({doc,selectedSet,tool,choose,showLayer,hidden,toggleLayer,close,openParts}){
   return <aside className="library">
     <div className="flex"><h2>객체 추가</h2>
       {newIds.size>0&&<button className="fresh-launch" title="최근 7일 동안 추가한 객체 보기" onClick={()=>openParts('new')}>NEW {newIds.size}</button>}<button className="icon mobile" aria-label="객체 목록 닫기" onClick={close}><X/></button></div>
@@ -67,9 +69,9 @@ export function Library({doc,selected,tool,choose,showLayer,hidden,toggleLayer,c
     {hidden.size>0&&<p className="layer-note">숨긴 객체도 내보내기에 포함됩니다.</p>}
     {!doc.items.length&&<p className="hint">추가한 객체가 여기에 표시됩니다.</p>}
     <div className="layers">{doc.items.map(b=>
-      <div key={b.id} className={'layer'+(selected===b.id?' current':'')+(hidden.has(b.id)?' muted':'')}>
-        <button title={blockName(b)} aria-pressed={selected===b.id} onClick={()=>showLayer(b.id)}>
-          <Glyph type={b.type} variant={b.variant}/><span>{blockName(b)}</span>
+      <div key={b.id} className={'layer'+(selectedSet.has(b.id)?' current':'')+(hidden.has(b.id)?' muted':'')}>
+        <button title={blockName(b)} aria-pressed={selectedSet.has(b.id)} onClick={e=>showLayer(b.id,e.ctrlKey||e.shiftKey||e.metaKey)}>
+          <Glyph type={b.type} variant={b.variant}/><span>{b.group?'▣ ':''}{blockName(b)}</span>
         </button>
         <button className="icon eye" title={blockName(b)+(hidden.has(b.id)?' 다시 표시':' 편집 화면에서만 숨기기')} onClick={()=>toggleLayer(b.id)}>
           {hidden.has(b.id)?<EyeOff/>:<Eye/>}
@@ -100,8 +102,50 @@ function Section({title,children}){
     {children}
   </details>
 }
-function Properties({doc,b,edit,finish,duplicate,remove,reorder,openParts}){
+function Styles({items,updateMany}){
+  const controls=items.filter(b=>b.type==='control')
+  if(!controls.length)return null
+  return <div className="style-picker" aria-label="객체 스타일">
+    {[['studio','스튜디오'],['night','미드나이트'],['classic','기본']].map(([skin,label])=>
+      <button key={skin} data-skin={skin} aria-pressed={controls.every(b=>(b.skin||'studio')===skin)}
+        onClick={()=>updateMany(controls.map(b=>({...b,skin})))}><i/>{label}</button>)}
+  </div>
+}
+function Multi({items,updateMany,groupSelection,duplicate,remove,reorder}){
+  const grouped=items[0].group&&items.every(b=>b.group===items[0].group)
+  return <>
+    <div className="property-title flex">
+      <div className="type-icon"><LayoutGrid/></div>
+      <h2 className="space">{items.length}개 {grouped?'그룹':'선택'}</h2>
+      <button className="icon" title="복제 (Ctrl+D)" onClick={duplicate}><Copy/></button>
+      <button className="icon danger" title="삭제 (Delete)" onClick={remove}><Trash2/></button>
+    </div>
+    <Styles {...{items,updateMany}}/>
+    <div className="batch-tools">
+      <button disabled={!!grouped} onClick={()=>groupSelection(false)}>그룹으로 묶기</button>
+      <button disabled={!items.some(b=>b.group)} onClick={()=>groupSelection(true)}>그룹 해제</button>
+    </div>
+    <Section title="선택한 객체 정렬">
+      <div className="align-buttons">
+        {[[AlignStartVertical,'왼쪽','x0'],[AlignCenterVertical,'가운데','x0.5'],[AlignEndVertical,'오른쪽','x1'],
+          [AlignStartHorizontal,'위','y0'],[AlignCenterHorizontal,'세로 중앙','y0.5'],[AlignEndHorizontal,'아래','y1']].map(([Icon,title,mode])=>
+          <button key={title} title={title+' 정렬'} onClick={()=>updateMany(arrange(items,mode))}><Icon/></button>)}
+      </div>
+      <div className="batch-tools">
+        <button disabled={items.length<3} onClick={()=>updateMany(arrange(items,'xgap'))}>가로 간격 맞춤</button>
+        <button disabled={items.length<3} onClick={()=>updateMany(arrange(items,'ygap'))}>세로 간격 맞춤</button>
+      </div>
+    </Section>
+    <Section title="레이어 순서">
+      <div className="order-buttons">{['맨 앞으로','앞으로','뒤로','맨 뒤로'].map((label,i)=>
+        <button key={i} onClick={()=>reorder(['front','up','down','back'][i])}>{label}</button>)}</div>
+    </Section>
+    <p className="hint">모서리를 끌어 함께 크기를 바꿔요. Ctrl을 누른 채 끌면 복사됩니다.</p>
+  </>
+}
+function Properties({doc,b,items,updateMany,edit,finish,duplicate,remove,reorder,openParts}){
   const index=doc.items.indexOf(b), kind=kindOf(b)
+  const fields=processFields(b.variant,b.settings?.eq)
   const last=doc.items.length-1
   const height=pageHeight(doc)
   const bottom=height-BOTTOM_MARGIN-b.h
@@ -113,10 +157,20 @@ function Properties({doc,b,edit,finish,duplicate,remove,reorder,openParts}){
       <button className="icon danger" title="삭제 (Delete)" onClick={remove}><Trash2/></button>
     </div>
     {kind.en&&<p className="part-usage">{kind.use}</p>}
+    <Styles {...{items,updateMany}}/>
     <div className="field name-field">
       <label htmlFor="item-name">이름</label>
       <input id="item-name" maxLength={80} placeholder={kind.label} value={b.name} onChange={e=>edit({name:e.target.value},'name')} onBlur={finish}/>
     </div>
+    {!!fields.length&&<Section title="공정 데이터 예시">
+      <div className="process-options">{fields.map(([key,label,choices,initial])=>{
+        const fixed=key==='mode'&&b.skin==='classic'
+        return <label key={key}>{label}<select disabled={fixed} value={fixed?1:b.settings?.[key]??initial}
+          onChange={e=>{edit({settings:{...b.settings,[key]:Number(e.target.value)}});e.target.blur()}}>
+          {choices.map((s,i)=><option value={i} key={i}>{s}</option>)}
+        </select></label>
+      })}</div>
+    </Section>}
     <Section title="위치 및 크기">
       <div className="geometry">{['x','y','w','h'].map(key=>
         <NumberField key={key} field={key} b={b} edit={edit} finish={finish}/>)}</div>
@@ -141,10 +195,10 @@ function Properties({doc,b,edit,finish,duplicate,remove,reorder,openParts}){
     </Section>
     <Section title="레이어 순서">
       <div className="order-buttons">
-        <button disabled={!index} onClick={()=>reorder(-index)}><ChevronsUp/>맨 앞으로</button>
-        <button title="위로 올리기" disabled={!index} onClick={()=>reorder(-1)}><ArrowUp/>앞으로</button>
-        <button title="아래로 내리기" disabled={index===last} onClick={()=>reorder(1)}><ArrowDown/>뒤로</button>
-        <button disabled={index===last} onClick={()=>reorder(last-index)}><ChevronsDown/>맨 뒤로</button>
+        <button disabled={!index} onClick={()=>reorder('front')}><ChevronsUp/>맨 앞으로</button>
+        <button title="위로 올리기" disabled={!index} onClick={()=>reorder('up')}><ArrowUp/>앞으로</button>
+        <button title="아래로 내리기" disabled={index===last} onClick={()=>reorder('down')}><ArrowDown/>뒤로</button>
+        <button disabled={index===last} onClick={()=>reorder('back')}><ChevronsDown/>맨 뒤로</button>
       </div>
     </Section>
   </>
@@ -220,7 +274,7 @@ export function Inspector(props) {
       <button className="icon mobile" onClick={close} aria-label="속성 닫기"><X/></button>
     </div>
     <div key={tab} className="panel-body">
-      {tab==='samples'?<SamplePanel {...props}/>:b?<Properties key={b.id} {...props}/>:<div className="no-selection">
+      {tab==='samples'?<SamplePanel {...props}/>:props.items.length>1?<Multi {...props}/>:b?<Properties key={b.id} {...props}/>:<div className="no-selection">
         <MousePointer2/><p>객체를 선택해 위치와 크기를 바꾸고<br/>AI에게 전달할 설명을 적으세요.</p>
         <button onClick={()=>setTab('samples')}>샘플 둘러보기</button>
       </div>}

@@ -142,6 +142,29 @@ h3,.field>summary{font-size:1.04rem;font-weight:650}
 .box{position:absolute;cursor:move;touch-action:none;scroll-margin:40px;border-radius:3px}
 .art-host{position:relative;width:100%;height:100%}
 .box .flag,.box .handle{z-index:2200}
+.group-frame,.marquee,.copy-origin{position:absolute;pointer-events:none}
+.group-frame{z-index:2300;outline:1.5px dashed var(--blue)}
+.group-frame .handle{pointer-events:auto}
+.marquee{z-index:2350;background:#4565ed26;border:1px solid var(--blue)}
+.copy-origin{opacity:.6}
+.inline-name{position:absolute;width:min(236px,100%);z-index:2900;user-select:text;color:#182440;background:#fff;box-shadow:0 4px 16px #00155436;font-size:14px;border:1px solid #4659fa}
+.editor-paper:has(.group-frame) .box.selected{outline:1px solid #4867f3}
+.clip-tools{display:flex;align-items:center;gap:3px}
+.middle{container-type:inline-size}
+@container(max-width:650px){.clip-tools{display:none}}
+.canvas-menu{position:fixed;z-index:3200;display:grid;width:206px;padding:5px;background:var(--panel);border:1px solid var(--edge);border-radius:10px;box-shadow:0 14px 45px #06081342}
+.canvas-menu button{border:0;box-shadow:none;background:none;justify-content:space-between}
+.canvas-menu kbd{font:400 12px var(--ui-font);color:var(--muted)}
+.batch-tools,.style-picker{display:flex;gap:5px;margin:10px 0}
+.process-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 12px}
+.process-options label{font-size:.9rem;color:var(--muted)}
+.process-options select{margin-top:4px;color:var(--ink);padding:6px;min-height:30px}
+.batch-tools button,.style-picker button{flex:1;min-width:0;font-size:.91rem;padding:6px 3px;gap:5px}
+.style-picker button{min-height:29px;font-size:.86rem;padding:4px 2px}
+.style-picker button[aria-pressed=true]{border-color:var(--focus);background:var(--light);color:var(--tint)}
+[data-skin] i{display:inline-block;width:12px;height:12px;border-radius:4px;box-shadow:0 0 0 1px #8795bd80;background:linear-gradient(135deg,#e3ebff 50%,#4c58f9 51%)}
+[data-skin=night] i{background:linear-gradient(135deg,#202443 50%,#48dfd6 51%)}
+[data-skin=classic] i{background:linear-gradient(135deg,#fff 50%,#a6b1c9 51%)}
 .mini-part{aspect-ratio:216/112;background:#f9fbff}
 .mini-part>svg,.shelf-art>svg{display:block;width:100%;height:100%}
 .box:hover:not(.selected){outline:1.5px solid #7191f6}

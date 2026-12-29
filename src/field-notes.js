@@ -129,6 +129,18 @@ threshold|검사 사진에서 밝은 점이나 어두운 흠집이 차지하는 
 snapLayouts|작업 창과 참고 자료를 한 화면에 나란히 놓을 때|고른 칸에 들어갈 창을 미리 보여 주세요. 창의 최소 크기를 지키고 키보드로도 칸 선택과 복구가 가능하게 해요.|window splitter dock
 ruleBuilder|진행 중이면서 우선순위가 높은 일과 두 조건 중 하나만 맞는 일을 구분할 때|조건마다 항목과 비교 방식, 값을 구분해요. 모두 일치와 하나라도 일치의 차이를 결과 건수로 보여 주고 조건을 다 지우면 전체를 보여 주세요.|filters chips grid
 lineProfile|검사 이미지의 경계를 가로질러 밝기가 급격히 바뀌는 위치를 찾을 때|원본 픽셀을 읽고 가로축은 시작점부터의 거리와 단위, 세로축은 밝기 범위를 표시해요. 사진의 지점과 그래프의 점을 함께 움직여 주세요.|crosshair threshold ruler
+thkMap|웨이퍼 한 장의 위치별 두께를 확인할 때|노치 방향, 좌표 원점, 단위와 색 범위를 함께 표시해요. 측정하지 않은 위치는 비워 두고 보간값과 실측값을 구분해요.|thkProfile thkDelta siteTrend
+fdcTrend|장비와 파라미터를 바꿔 가며 날짜별 변동을 살필 때|가로축은 공정 시각, 세로축은 선택한 센서의 단위예요. 레시피·STEP·집계 방식을 밝히고 점마다 LOT, WF와 RUN을 연결해요.|fdcTrace wfThk fdcThk
+wfThk|특정 설비로 진행한 웨이퍼만 추려 날짜별 두께를 볼 때|공정 설비와 계측 설비를 구분해요. 공정 단계와 LOT·WF·RUN을 확인해 이력을 연결하고 공정일과 계측일 중 어느 기준인지 표시해요.|lotThk thkMap fdcTrend
+lotThk|어느 LOT부터 두께가 달라졌는지 찾을 때|LOT의 순서 기준, 포함된 WF 수와 집계 방법을 표시해요. 계측 누락은 0으로 넣지 않아요.|wfThk chamberThk thkRange
+thkProfile|중앙과 양 끝의 두께를 같은 축 위에서 비교할 때|실측점의 좌표와 축 방향을 표시해요. 선택한 선 위에 실측점이 없으면 보간 여부를 알려 주세요.|thkMap siteTrend thkRange
+thkRange|한 장 안의 두께 산포를 웨이퍼 간 비교할 때|범위는 같은 WF의 유효 측정점 중 최댓값에서 최솟값을 뺀 값이에요. 측정점 수와 포함 기준도 표시해요.|thkMap lotThk thkProfile
+thkDelta|공정 전후 어느 위치에서 두께가 바뀌었는지 확인할 때|동일 WF와 동일 좌표만 비교하고 뺄셈 방향을 표시해요. 0을 중심으로 색 범위를 대칭으로 잡고 짝이 없는 점은 제외해요.|thkMap compare thkProfile
+fdcTrace|이상 변화가 발생한 공정 단계를 찾을 때|경과 시간 단위와 실제 STEP 전환 시각을 표시해요. 센서 누락 구간을 임의의 선으로 잇지 않아요.|runOverlay fdcTrend brush
+runOverlay|기준 RUN과 다른 파형을 확인할 때|같은 레시피·센서·단위만 겹치고 시작 시각 또는 STEP 기준을 명확히 해요. 원본 시간과 정렬된 시간을 구분해요.|fdcTrace fdcTrend chamberThk
+chamberThk|같은 설비 안의 챔버별 편차를 비교할 때|제품과 레시피 및 계측 조건을 맞추고 각 챔버의 WF 개수와 평균을 함께 표시해요.|wfThk lotThk boxplot
+fdcThk|공정 파라미터와 두께가 함께 변하는지 탐색할 때|LOT·WF·공정·RUN 기준으로 짝을 확인해요. 중복과 미연결 수를 알리고 상관관계로 원인을 단정하지 않아요.|fdcTrend wfThk scatter
+siteTrend|중심과 가장자리 두께가 서로 다르게 움직이는지 살필 때|같은 맵 방향과 좌표계를 사용해요. 좌표와 단위를 표시하고 누락된 사이트를 다른 지점으로 대체하지 않아요.|thkProfile thkMap wfThk
 `
 export const notes=Object.fromEntries(rows.trim().split('\n').map(line=>{
   const [id,when,caution,related]=line.split('|')

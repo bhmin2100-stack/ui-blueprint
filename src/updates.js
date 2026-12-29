@@ -1,6 +1,6 @@
 // Use the Korean calendar day for both offline copies and the scheduled update.
 export const additions={
-  '2026-12-29':['snapLayouts','ruleBuilder','lineProfile'],
+  '2026-12-29':['thkMap','fdcTrend','wfThk','lotThk','thkProfile','thkRange','thkDelta','fdcTrace','runOverlay','chamberThk','fdcThk','siteTrend','snapLayouts','ruleBuilder','lineProfile'],
   '2026-12-28':['jumpList','errorSummary','threshold'],
   '2026-12-27':['keyTips','transfer','brush']
 }
