@@ -5,6 +5,7 @@ import {startPlayer,playerControls} from './effect-player.js'
 import {notes} from './field-notes.js'
 import {newIds,newGroup,addedOn} from './updates.js'
 import {extraDemos,mountExtra} from './new-demos.js'
+import {initTheme,switchTheme} from './theme.js'
 
 const featured=['button','switch','slider','bars','tree','grid','property','angle','tabs','find','calendar','lineplot','splitter','toast','toolbar','compare']
 const ordered=[...new Set([...newIds,...featured,...parts.map(p=>p.id)])].map(id=>byPart[id])
@@ -108,6 +109,9 @@ function demo(el,id){
 }
 export function mountParts(host,{choose,close,startEffects=false,startNew=false,attach,subject,applied=[],openId}={}){
   const embedded=!!choose
+  const themeButton=theme=>theme==='dark'
+    ?icon('M12 7a5 5 0 1 1 0 10 5 5 0 1 1 0-10M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4')
+    :icon('M20.5 14A9 9 0 1 1 10 3a8 8 0 0 0 10.5 11Z')
   const dragAttrs=id=>`data-bp-type="control" data-bp-variant="${id}" draggable="${!embedded}"`
   const dragHint=embedded?'그림을 캔버스로 끌어 놓으세요':'그림을 블루프린트 창으로 끌어 놓으세요'
   const state={group:startNew&&newIds.size?newGroup:'',scope:'',query:'',interactive:false,fx:startEffects,topic:-1}
@@ -115,7 +119,7 @@ export function mountParts(host,{choose,close,startEffects=false,startNew=false,
   host.innerHTML=`<div class="pb-top"><h2>${icon(glyphs[0])} 디자인 객체 백과사전</h2>
     <div class="pb-search">${search}<input type="search" placeholder="이름이나 용도로 검색  ·  켜고 끄기, 왼쪽 메뉴, 각도기" aria-label="부품 검색"></div>
     <span class="pb-drag-tip">${icon('M9 5v14m6-14v14M3 12h18M18 9l3 3-3 3M6 9l-3 3 3 3')}${dragHint}</span>
-    ${embedded?`<button class="pb-close" data-close aria-label="백과사전 닫기">${xicon}</button>`:'<button data-txt>목록 TXT 저장</button>'}
+    ${embedded?`<button class="pb-close" data-close aria-label="백과사전 닫기">${xicon}</button>`:`<div class="pb-utilities"><button data-theme-toggle title="테마 전환" aria-label="테마 전환">${themeButton(initTheme())}</button><button data-txt>목록 TXT 저장</button></div>`}
     </div><div class="pb-layout">
       <aside class="pb-nav" aria-label="부품 분류">
         ${newIds.size?'<button data-group="'+(groups.length-1)+'">'+badge+newGroup+'<span>'+newIds.size+'</span></button>':''}
@@ -226,6 +230,7 @@ export function mountParts(host,{choose,close,startEffects=false,startNew=false,
     const b=e.target.closest('button')
     if(!b)return
     const d=b.dataset
+    if('themeToggle'in d)b.innerHTML=themeButton(switchTheme())
     if('close'in d)close()
     if('back'in d)dialog.close()
     if('retrace'in d&&history.length)detail(history.pop())

@@ -11,6 +11,7 @@ import {reference,referenceCss} from './part-reference.mjs'
 const read=p=>readFileSync(p,'utf8')
 const {outputFiles}=await build({
   entryPoints:['src/main.jsx'], outfile:'editor.js', bundle:true, write:false,
+  loader:{'.webp':'dataurl'},
   format:'iife', jsx:'automatic', minify:true, target:'es2022', charset:'utf8',
   plugins:[{name:'raw-text',setup(api){
     api.onResolve({filter:/\?raw$/},args=>({path:resolve(args.resolveDir,args.path.slice(0,-4)),namespace:'raw'}))
@@ -48,7 +49,7 @@ const dictionaryHtml=`<!doctype html><html lang="ko"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="${csp}">
 <title>디자인 객체 백과사전 · 블루프린트</title>
-<style>body{margin:0}main.part-browser{height:100vh;height:100dvh}${read('src/part-browser.css')}${referenceCss}</style>
+<style>body{margin:0}main.part-browser{height:100vh;height:100dvh}${read('src/theme.css')}${read('src/part-browser.css')}${referenceCss}</style>
 </head><body><main class="part-browser"></main>${reference()}<script>${dictionary}</script></body></html>`
 writeFileSync('디자인 객체 백과사전.html',dictionaryHtml)
 writeFileSync('UI 부품 도감.html',dictionaryHtml)

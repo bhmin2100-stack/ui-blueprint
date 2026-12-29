@@ -22,7 +22,8 @@ export const isProgram=doc=>!!doc.target&&doc.target!=='report'
 export const targetName=doc=>targets[doc.target||'report']
 export const clamp = (n,min,max) => Math.min(max,Math.max(min,n))
 export const snap = (n,on) => on ? Math.round(n/GRID)*GRID : Math.round(n)
-export const pageHeight = doc => Math.max(doc.height, ...doc.items.map(i=>i.y+i.h+56))
+export const BOTTOM_MARGIN = 56
+export const pageHeight = doc => Math.max(doc.height, ...doc.items.map(i=>i.y+i.h+BOTTOM_MARGIN))
 export const blockName = b => b.name.trim() || kindOf(b).label
 export const variantName = b => b.type==='control'?byPart[b.variant].en:kinds[b.type].variants[b.variant]
 export const tidyName = s => s.trim() || '제목 없는 설계도'

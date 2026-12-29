@@ -6,10 +6,10 @@ const contains=(r,x,y)=>x>=r.left&&x<r.right&&y>=r.top&&y<r.bottom
 
 // Inside the editor pointer capture keeps the original dialog, search and scroll
 // position intact on cancellation. A separate dictionary window uses native DnD.
-export function usePlacement(sheet,viewport,{doc,snapOn,complete}){
+export function usePlacement(sheet,viewport,{doc,snapOn,hidden,complete}){
   const [preview,setPreview]=useState(null)
   const latest=useRef()
-  useLayoutEffect(()=>{latest.current={doc,snapOn,complete}})
+  useLayoutEffect(()=>{latest.current={doc,snapOn,hidden,complete}})
   useLayoutEffect(()=>{
     let drag=null,frame=0,blockClick=false
     const controller=new AbortController()
@@ -31,7 +31,7 @@ export function usePlacement(sheet,viewport,{doc,snapOn,complete}){
       if(!contains(view,x,y)||!contains(paper,x,y))return {kind:'outside',tool}
       const scale=paper.width/WIDTH
       const {doc,snapOn}=latest.current
-      return planPlacement(doc.items,tool,(x-paper.left)/scale,(y-paper.top)/scale,snapOn,shift)
+      return planPlacement(doc.items,tool,(x-paper.left)/scale,(y-paper.top)/scale,snapOn,shift,latest.current.hidden)
     }
     function show(){
       cancelAnimationFrame(frame)

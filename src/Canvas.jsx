@@ -1,17 +1,26 @@
 import React, {useEffect, useLayoutEffect, useRef, useState, memo} from 'react'
-import {Hand,MousePointer2,Minus,Plus,Maximize,Check} from 'lucide-react'
-import {WIDTH,MAX_HEIGHT,pageHeight,kinds,makeBox,move,resize,place,blockName,kindOf,targets} from './model'
+import {Hand,MousePointer2,Minus,Plus,Maximize,Check,Grid3x3,Monitor,ChevronDown} from 'lucide-react'
+import {WIDTH,MAX_HEIGHT,BOTTOM_MARGIN,pageHeight,kinds,makeBox,move,resize,place,blockName,kindOf,targets} from './model'
 import {drawing} from './drawing'
 import {usePlacement} from './usePlacement'
 import {isEffect} from './effects'
 
 const handles=['nw','n','ne','e','se','s','sw','w']
+function Artwork({b,target}){
+  if(b.type==='control'){
+    if(b.variant==='viewer')return <div className="photo-viewer" aria-hidden><i className="landscape"/><span>100%</span></div>
+    if(b.variant==='thumbs')return <div className="filmstrip" aria-hidden>
+      {[2,1,3,4].map(n=><div key={n}><i className={'landscape scene-'+n}/></div>)}
+    </div>
+  }
+  return <div className="sketch" data-photo={b.variant==='property'&&b.w>=168&&b.h>=300||undefined} dangerouslySetInnerHTML={{__html:drawing(b,target)}}/>
+}
 const Box=memo(function Box({b,selected,index,onPick,target}) {
   return <div className={'box'+(selected?' selected':'')} role="button" tabIndex={0}
     aria-label={blockName(b)+' 객체'} aria-pressed={selected} data-id={b.id}
     style={{left:b.x/WIDTH*100+'%',top:b.y/WIDTH*100+'cqw',width:b.w/WIDTH*100+'%',height:b.h/WIDTH*100+'cqw'}}
     onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();onPick(b.id)}}}>
-    <div className="art-host" style={{zIndex:index}} dangerouslySetInnerHTML={{__html:drawing(b,target)}}/>
+    <div className="art-host" style={{zIndex:index}}><Artwork b={b} target={target}/></div>
     {selected&&<>
       <span aria-hidden className={'flag'+(b.y<44?' inside':'')}>{kindOf(b).label}</span>
       {handles.map(dir=><i key={dir} className={'handle '+dir} data-dir={dir}/>)}
@@ -26,17 +35,17 @@ function DropPreview({plan,target}){
     kindOf(b).label+'　'+b.w+' × '+b.h
   return <div aria-hidden className={'drop-preview'+(attach?' drop-effect':'')}
     style={{left:b.x/WIDTH*100+'%',top:b.y/WIDTH*100+'cqw',width:b.w/WIDTH*100+'%',height:b.h/WIDTH*100+'cqw'}}>
-    {!attach&&<div className="drop-art" dangerouslySetInnerHTML={{__html:drawing(b,target)}}/>}
+    {!attach&&<div className="drop-art"><Artwork b={b} target={target}/></div>}
     <span className={'drop-label'+(b.y<48?' lower':'')+(b.x>WIDTH/2?' right':'')}>{text}</span>
   </div>
 }
-export default function Canvas({doc,selected,pick,tool,setTool,snapOn,setSnap,commit,scrollToId,announce,onPlacement}) {
+export default function Canvas({doc,selected,hidden,pick,tool,setTool,snapOn,setSnap,commit,scrollToId,announce,onPlacement}) {
   const viewport=useRef(null), sheet=useRef(null), drag=useRef(null), frame=useRef(0)
   const [available,setAvailable]=useState(860)
   const [zoom,setZoom]=useState(0)
   const [draft,setDraft]=useState(null)
   const [dragging,setDragging]=useState(false)
-  const preview=usePlacement(sheet,viewport,{doc,snapOn,complete:plan=>{
+  const preview=usePlacement(sheet,viewport,{doc,snapOn,hidden,complete:plan=>{
     if(plan.kind==='insert')add(plan.box)
     onPlacement(plan)
   }})
@@ -47,7 +56,7 @@ export default function Canvas({doc,selected,pick,tool,setTool,snapOn,setSnap,co
   const height=pageHeight(doc)
   const inserted=b=>b.type==='area'?[...doc.items,b]:[b,...doc.items]
   const shown=draft?draft.add?inserted(draft.b):doc.items.map(b=>b.id===draft.b.id?draft.b:b):doc.items
-  const actualHeight=Math.max(height,draft?draft.b.y+draft.b.h+56:0)
+  const actualHeight=Math.max(height,draft?draft.b.y+draft.b.h+BOTTOM_MARGIN:0)
   useLayoutEffect(()=>{
     const el=viewport.current
     const watcher=new ResizeObserver(()=>{
@@ -175,29 +184,32 @@ export default function Canvas({doc,selected,pick,tool,setTool,snapOn,setSnap,co
       <button className={'icon '+(pan?'active':'')} title="화면 이동 (H)" aria-pressed={pan} onClick={()=>setTool('hand')}><Hand/></button>
       <span className="separator"/>
       <button className="snap" role="switch" aria-label="격자 맞춤" aria-checked={snapOn} title="8px 격자 맞춤 (G)" onClick={()=>setSnap(!snapOn)}>
-        <span>격자 맞춤</span><i/></button>
+        <Grid3x3/><span>격자 맞춤</span><i/></button>
       <div className="space"/>
+      <div className="zoom-group">
       <button className="icon zoom" title="축소" onClick={()=>setZoom(Math.max(0.15,(pct-10)/100))} disabled={pct<=15}><Minus/></button>
       <span className="percent">{pct}%</span>
       <button className="icon zoom" title="확대" onClick={()=>setZoom(Math.min(2,(pct+10)/100))} disabled={pct>=200}><Plus/></button>
-      <span className="separator"/>
-      <button className="icon" title="너비에 맞추기 (0)" onClick={()=>{setZoom(0);viewport.current.scrollLeft=0}}><Maximize/></button>
+      </div>
+      <button className="icon frame" title="너비에 맞추기 (0)" onClick={()=>{setZoom(0);viewport.current.scrollLeft=0}}><Maximize/></button>
     </div>
     <div ref={viewport} className={'viewport '+(pan?'pan':adding?'adding':'')+(dragging?' dragging':'')}
       tabIndex={0} aria-label="화면 편집 캔버스" onPointerDown={begin} onPointerMove={update} onPointerUp={end}
       onPointerCancel={cancel} onLostPointerCapture={e=>{if(drag.current?.pointer===e.pointerId)cancel()}}
       onKeyDown={canvasKey}>
-      <div className="sheet-wrap" style={{width:WIDTH*scale}}>
+      <div className="sheet-wrap" style={{width:WIDTH*scale,'--fit-h':824*scale+'px'}}>
         <div className="sheet-caption" onPointerDown={e=>e.stopPropagation()}>
+          <label><Monitor/>
           <select aria-label="구현 대상" value={doc.target||'report'} onChange={e=>{
             const {target,...rest}=doc
             const value=e.target.value
             commit(value==='report'?{...rest,height:Math.max(1200,doc.height)}:{...doc,target:value},selected)
           }}>{Object.entries(targets).map(([value,label])=><option key={value} value={value}>{label}</option>)}</select>
-          <span>·</span> 1200 px</div>
-        <div className="report editor-paper" ref={sheet} style={{height:actualHeight*scale,'--grid':8*scale+'px'}}>
+          <ChevronDown/></label>
+          <span>{WIDTH} × {actualHeight} px</span></div>
+        <div className="report editor-paper" ref={sheet} data-target={doc.target} style={{height:actualHeight*scale,'--grid':8*scale+'px'}}>
           {!shown.length&&!adding&&!preview&&<div className="empty-paper">객체를 끌어 놓거나 선택한 뒤 원하는 크기로 그리세요.</div>}
-          {shown.map((b,i)=><Box key={b.id} b={b} target={doc.target} index={shown.length-i} selected={!preview&&b.id===(draft?.b.id??selected)} onPick={pick}/>)}
+          {shown.map((b,i)=>!hidden.has(b.id)&&<Box key={b.id} b={b} target={doc.target} index={shown.length-i} selected={!preview&&b.id===(draft?.b.id??selected)} onPick={pick}/>)}
           {snapOn&&(adding||draft||preview?.kind==='insert')&&<div className="grid-overlay"/>}
           {preview?.box&&<DropPreview plan={preview} target={doc.target}/>}
         </div>

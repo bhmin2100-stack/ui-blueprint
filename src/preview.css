@@ -1,0 +1,51 @@
+/* Rich editor previews. Exported plans keep the lightweight vector sketches. */
+.sketch{width:100%;height:100%}
+.photo-viewer,.filmstrip{display:flex;align-items:center;justify-content:center;width:100%;height:100%;overflow:hidden;border-radius:.7cqw;position:relative}
+.photo-viewer{background:#1e2131;container-type:size}
+.photo-viewer>span{position:absolute;bottom:4%;right:3%;border-radius:.45em;padding:.25em .65em;background:#0a0c22bf;color:white;font:500 min(2.5cqw,5cqh) var(--ui-font)}
+.filmstrip{background:#edf1fa;gap:2%;padding:1cqw}
+.filmstrip>div{flex:1;height:100%;display:grid;place-items:center;container-type:size;overflow:hidden;border-radius:.5cqw}
+.filmstrip>div:nth-child(2){outline:.25cqw solid var(--blue);outline-offset:.25cqw}
+.landscape{display:block;width:min(100cqw,160cqh);aspect-ratio:1.6;background:var(--artwork) var(--column,.5%) var(--row,.2%)/202% 404%}
+.filmstrip .landscape{width:max(100cqw,160cqh);place-self:center}
+.editor-paper .ui-mock{font-family:var(--ui-font);letter-spacing:-.018em;font-size:1.5cqw;color:#202537;border-radius:.7cqw;font-variant-numeric:tabular-nums}
+.editor-paper .ui-soft{background:linear-gradient(#f5f7fc,#edf0f7);border:.1cqw solid #dfe4ee}
+.editor-paper .ui-field{color:#5b647a;box-shadow:inset 0 .14cqw .4cqw #40537c0c}
+.editor-paper .ui-status{font-size:1.23cqw;border:0;color:#46506b;background:#f1f3f8}
+.editor-paper .ui-status i{background:#25ad66;box-shadow:0 0 0 .18cqw #d0f4db}
+.editor-paper .ui-nav{background:linear-gradient(120deg,#fafbfe,#f1f4fa);padding:.6cqw}
+.editor-paper .ui-nav .ui-bar{height:4.05cqw}
+.editor-paper .ui-nav>b,.editor-paper .ui-props>b{font-size:1.52cqw;padding:1.25cqw 1.55cqw}
+.editor-paper .ui-tree svg{fill:#95c5ff;color:#3788ff;stroke-width:1.4}
+.editor-paper .ui-tree .ui-bar:first-of-type:before{content:"";border:solid #566077;border-width:0 .16cqw .16cqw 0;width:.52cqw;height:.52cqw;transform:rotate(45deg) translateY(-25%)}
+.editor-paper .ui-tree .ui-bar:not(:first-of-type){margin-left:0;padding-left:4.8cqw}
+.editor-paper .ui-nav .ui-bar:nth-child(3){background:linear-gradient(90deg,#dce6ff,#d4ddff);color:#1b3fac}
+.editor-paper .ui-grid .ui-row:first-child{background:#edf0f7;color:#33394b}
+.editor-paper .ui-grid .ui-row:first-child span+span{border-left:.11cqw solid #d2d8e4}
+.editor-paper .ui-files .ui-row:nth-child(2){background:linear-gradient(90deg,#dce6ff,#d1dbff);color:#132458}
+.editor-paper .ui-files .ui-row svg{display:none}
+/* Two columns, four rows. Sample just inside each tile to avoid edge bleed. */
+.editor-paper .ui-files .ui-row:not(:first-child) span:first-child:before,
+.editor-paper[data-target=windows] [data-photo] .ui-props:before{
+  content:"";display:inline-block;background:var(--artwork) var(--column,.5%) var(--row,.2%)/202% 404%;
+  width:4.55cqw;aspect-ratio:1.6;vertical-align:middle;margin-right:1cqw;
+  box-shadow:inset 0 0 0 .08cqw #2929591a,0 .14cqw .28cqw #2633571f;border-radius:.35cqw
+}
+.ui-files .ui-row:nth-child(odd),.scene-2,.scene-4{--column:99.5%}
+.ui-files .ui-row:is(:nth-child(4),:nth-child(5)),.scene-3,.scene-4{--row:33.42%}
+.ui-files .ui-row:is(:nth-child(6),:nth-child(7)){--row:66.58%}
+.ui-files .ui-row:nth-child(8){--row:99.8%}
+.editor-paper .ui-props{background:linear-gradient(105deg,#fafbfe,#f2f5fb);font-size:1.36cqw}
+.editor-paper .ui-props>b{background:none;color:#242b3c;order:-1}
+.editor-paper[data-target=windows] [data-photo] .ui-props:before{display:block;width:calc(100% - 2.4cqw);flex:none;max-height:46%;border-radius:.55cqw;margin:0 1.2cqw 1cqw}
+.editor-paper .ui-props .ui-bar{margin-inline:1.3cqw;padding:0 .2cqw}
+.editor-paper .ui-props .ui-bar span:first-child{width:30%}
+.editor-paper .ui-log{background:linear-gradient(105deg,#1b1e29,#262b39);color:#e2e7f6;padding:1cqw 2cqw;font-size:1.36cqw;border-radius:.9cqw}
+.editor-paper .ui-log b{font-size:1.5cqw}
+.editor-paper .ui-log b:before{content:">_";font-family:Consolas,monospace;margin-right:1cqw}
+.editor-paper .ui-log span:nth-child(3){color:#72e5af}
+.editor-paper .ui-switch i{background:linear-gradient(120deg,#5274fb,#384df6);box-shadow:inset 0 .12cqw .18cqw #10278e33}
+.editor-paper .ui-switch i:before{box-shadow:0 .1cqw .3cqw #19234b3d}
+.editor-paper .ui-primary{color:white;background:var(--fill)}
+.editor-paper .ui-slider i{background:linear-gradient(90deg,#465af0 65%,#ccd6e7 65%)}
+.editor-paper .ui-slider i:after{box-shadow:0 .1cqw .4cqw #19234b33;background:white;border:.2cqw solid #465af0}

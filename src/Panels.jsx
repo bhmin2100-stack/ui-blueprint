@@ -1,13 +1,14 @@
 import React,{useState} from 'react'
-import {Type,AlignLeft,Table,ChartNoAxesColumn,Image,Minus,SquareDashed,Copy,Trash2,AlignCenter,AlignRight,ArrowUp,ArrowDown,CircleHelp,X,MousePointer2,BookOpen,LayoutGrid,ToggleRight,SquareMousePointer,TextCursorInput,ListTree,SlidersHorizontal,PanelsTopLeft,Search,Maximize} from 'lucide-react'
-import {basicKinds as kinds,blockName,catalog,groups,WIDTH,MAX_HEIGHT,minW,minH,fit,kindOf,isProgram} from './model'
+import {Type,AlignLeft,Table,ChartNoAxesColumn,Image,Minus,SquareDashed,Copy,Trash2,ArrowUp,ArrowDown,ChevronsUp,ChevronsDown,X,MousePointer2,BookOpen,LayoutGrid,ToggleRight,SquareMousePointer,TextCursorInput,ListTree,SlidersHorizontal,PanelsTopLeft,Search,Maximize,
+  AlignStartVertical,AlignCenterVertical,AlignEndVertical,AlignStartHorizontal,AlignCenterHorizontal,AlignEndHorizontal,Keyboard,ChevronRight,ChevronDown,Sparkles,Eye,EyeOff,Folder,Terminal,PanelRight,Menu,PanelBottom} from 'lucide-react'
+import {basicKinds as kinds,blockName,catalog,groups,WIDTH,MAX_HEIGHT,BOTTOM_MARGIN,pageHeight,minW,minH,fit,kindOf,isProgram} from './model'
 import {parts,byPart,partTool,partGroups,findParts} from './parts'
 import {partArt} from './part-art'
 import {preview} from './drawing'
 import {newIds,newGroup} from './updates'
 
 const icons={title:Type,text:AlignLeft,table:Table,chart:ChartNoAxesColumn,image:Image,divider:Minus,area:SquareDashed,
-  button:SquareMousePointer,switch:ToggleRight,input:TextCursorInput,tree:ListTree,grid:Table,slider:SlidersHorizontal,viewer:Image,bars:ChartNoAxesColumn,find:Search,tabs:PanelsTopLeft,roi:Maximize}
+  button:SquareMousePointer,switch:ToggleRight,input:TextCursorInput,tree:ListTree,grid:Table,slider:SlidersHorizontal,viewer:Image,bars:ChartNoAxesColumn,find:Search,tabs:PanelsTopLeft,roi:Maximize,property:PanelRight,menubar:Menu,log:Terminal,status:PanelBottom}
 function Glyph({type,variant}){
   const Icon=type==='control'?icons[variant]||LayoutGrid:icons[type]
   return Icon?<Icon/>:<span className="num-icon">123</span>
@@ -16,7 +17,13 @@ function draggable(type,variant='plain'){
   return {'data-bp-type':type,'data-bp-variant':variant}
 }
 const quick=['button','switch','input','tree','grid','bars','viewer','slider']
-function ObjectShelf({doc,tool,choose}){
+function Mini({id}){
+  return <span className={'mini mini-'+id} aria-hidden>
+    {id==='button'?<i>확인</i>:id==='tree'?<i><ChevronDown/><Folder/><ChevronRight/><Folder/><Folder/></i>:
+      id==='bars'?[26,45,63,80,100].map(h=><i key={h} style={{height:h+'%'}}/>):<i/>}
+  </span>
+}
+function ObjectShelf({doc,tool,choose,openParts}){
   const [query,setQuery]=useState('')
   const [group,setGroup]=useState('quick')
   const expanded=group!=='quick'||query.trim()!==''
@@ -25,6 +32,10 @@ function ObjectShelf({doc,tool,choose}){
     <div className="shelf-controls">
       <label><Search aria-hidden/><input type="search" aria-label="객체 빠른 검색" placeholder={parts.length+'종에서 검색'}
         value={query} onChange={e=>{setQuery(e.target.value);setGroup('quick')}}/></label>
+      <div className="library-links">
+        <button className="library-all" onClick={openParts}><LayoutGrid/>객체 백과사전 <span>{parts.length}</span><ChevronRight/></button>
+        <button className="effect-launch" onClick={()=>openParts('effects')}><Sparkles/>상황별 효과 보기<ChevronRight/></button>
+      </div>
       <select aria-label="객체 모음" value={query.trim()?'search':group} onChange={e=>{setGroup(e.target.value);setQuery('')}}>
         {query.trim()&&<option value="search" disabled>검색 결과 {matches.length}개</option>}
         <option value="quick">자주 쓰는 객체</option>
@@ -41,26 +52,29 @@ function ObjectShelf({doc,tool,choose}){
       {!matches.length&&<p className="hint">검색 결과가 없어요. 다른 단어를 입력해 보세요.</p>}
     </div>:<div className="palette">
       {isProgram(doc)?quick.map(id=><button key={id} {...draggable('control',id)} aria-pressed={tool?.variant===id}
-        onClick={()=>choose(partTool(id))}><Glyph type="control" variant={id}/>{byPart[id].ko}</button>):
+        title={byPart[id].use+' · 캔버스로 끌어 놓으세요'} onClick={()=>choose(partTool(id))}><Mini id={id}/>{byPart[id].ko}</button>):
       Object.entries(kinds).map(([type,k])=><button key={type} {...draggable(type)} aria-pressed={tool?.type===type}
         onClick={()=>choose({type,variant:'plain'})}><Glyph type={type}/>{k.label}</button>)}
     </div>}
   </>
 }
-export function Library({doc,selected,tool,choose,showLayer,close,openParts}){
+export function Library({doc,selected,tool,choose,showLayer,hidden,toggleLayer,close,openParts}){
   return <aside className="library">
     <div className="flex"><h2>객체 추가</h2>
       {newIds.size>0&&<button className="fresh-launch" title="최근 7일 동안 추가한 객체 보기" onClick={()=>openParts('new')}>NEW {newIds.size}</button>}<button className="icon mobile" aria-label="객체 목록 닫기" onClick={close}><X/></button></div>
-    <p className="hint">캔버스로 끌어 놓으세요</p>
-    <button className="library-all" onClick={openParts}><LayoutGrid/>객체 백과사전 <span>{parts.length}</span></button>
-    <button className="effect-launch" onClick={()=>openParts('effects')}>상황별 효과 보기</button>
-    <ObjectShelf {...{doc,tool,choose}}/>
-    <div className="layer-header"><h2>레이어</h2></div>
+    <ObjectShelf {...{doc,tool,choose,openParts}}/>
+    <div className="layer-header"><h2>레이어</h2><span>{doc.items.length}</span></div>
+    {hidden.size>0&&<p className="layer-note">숨긴 객체도 내보내기에 포함됩니다.</p>}
     {!doc.items.length&&<p className="hint">추가한 객체가 여기에 표시됩니다.</p>}
-    <div className="layers">{doc.items.map((b,i)=>
-      <button key={b.id} title={blockName(b)} aria-pressed={selected===b.id} onClick={()=>showLayer(b.id)}>
-        <Glyph type={b.type} variant={b.variant}/><span>{i+1}. {blockName(b)}</span>
-      </button>)}</div>
+    <div className="layers">{doc.items.map(b=>
+      <div key={b.id} className={'layer'+(selected===b.id?' current':'')+(hidden.has(b.id)?' muted':'')}>
+        <button title={blockName(b)} aria-pressed={selected===b.id} onClick={()=>showLayer(b.id)}>
+          <Glyph type={b.type} variant={b.variant}/><span>{blockName(b)}</span>
+        </button>
+        <button className="icon eye" title={blockName(b)+(hidden.has(b.id)?' 다시 표시':' 편집 화면에서만 숨기기')} onClick={()=>toggleLayer(b.id)}>
+          {hidden.has(b.id)?<EyeOff/>:<Eye/>}
+        </button>
+      </div>)}</div>
   </aside>
 }
 function NumberField({field,b,edit,finish}){
@@ -80,30 +94,37 @@ function NumberField({field,b,edit,finish}){
       value={text??b[field]} onChange={e=>setText(e.target.value)} onBlur={finishNumber}
       onKeyDown={e=>{if(e.key==='Enter')e.target.blur();if(e.key==='Escape')setText(null)}}/></label>
 }
+function Section({title,children}){
+  return <details className="field" open>
+    <summary>{title}<ChevronDown/></summary>
+    {children}
+  </details>
+}
 function Properties({doc,b,edit,finish,duplicate,remove,reorder,openParts}){
   const index=doc.items.indexOf(b), kind=kindOf(b)
+  const last=doc.items.length-1
+  const height=pageHeight(doc)
+  const bottom=height-BOTTOM_MARGIN-b.h
   return <>
     <div className="property-title flex">
-      <Glyph type={b.type} variant={b.variant}/><h2>{kind.label}</h2>
-      <div className="space"/>
+      <div className="type-icon"><Glyph type={b.type} variant={b.variant}/></div>
+      <div className="space"><h2>{kind.label}</h2>{kind.en&&<span>{kind.en}</span>}</div>
       <button className="icon" title="복제 (Ctrl+D)" onClick={duplicate}><Copy/></button>
       <button className="icon danger" title="삭제 (Delete)" onClick={remove}><Trash2/></button>
     </div>
-    {kind.en&&<div className="part-usage"><b>{kind.en}</b><span>{kind.use}</span></div>}
-    <div className="field">
+    {kind.en&&<p className="part-usage">{kind.use}</p>}
+    <div className="field name-field">
       <label htmlFor="item-name">이름</label>
       <input id="item-name" maxLength={80} placeholder={kind.label} value={b.name} onChange={e=>edit({name:e.target.value},'name')} onBlur={finish}/>
     </div>
-    <section className="field">
-      <h3>위치 및 크기</h3>
+    <Section title="위치 및 크기">
       <div className="geometry">{['x','y','w','h'].map(key=>
         <NumberField key={key} field={key} b={b} edit={edit} finish={finish}/>)}</div>
-    </section>
-    <section className="field">
-      <label htmlFor="item-note">AI에게 전달할 설명</label>
-      <textarea id="item-note" rows="4" maxLength={200} placeholder={kind.en?"어떤 동작을 해야 하는지 적어 주세요.":"이 자리에 어떤 내용을 넣을지 적어 주세요."} value={b.note} onChange={e=>edit({note:e.target.value},'note')} onBlur={finish}/>
-      <span className="counter">{b.note.length}/200</span>
-    </section>
+    </Section>
+    <Section title="AI에게 전달할 설명">
+      <textarea id="item-note" aria-label="AI에게 전달할 설명" rows="3" maxLength={200} placeholder={kind.en?"어떤 동작을 해야 하는지 적어 주세요.":"이 자리에 어떤 내용을 넣을지 적어 주세요."} value={b.note} onChange={e=>edit({note:e.target.value},'note')} onBlur={finish}/>
+      <span className="counter">{b.note.length} / 200</span>
+    </Section>
     <section className="field effect-field">
       <div className="flex"><h3>디자인 효과</h3><button onClick={()=>openParts('effects')}>＋ 효과 찾기</button></div>
       {b.effects?.map(id=><div key={id} className="effect-chip">
@@ -111,20 +132,21 @@ function Properties({doc,b,edit,finish,duplicate,remove,reorder,openParts}){
         <button className="icon" aria-label={byPart[id].ko+' 효과 제거'} onClick={()=>edit({effects:b.effects.filter(f=>f!==id)})}><X/></button>
       </div>)}
     </section>
-    <section className="field">
-      <h3>정렬</h3>
+    <Section title="정렬">
       <div className="align-buttons">
-        {[[AlignLeft,'왼쪽 정렬',0],[AlignCenter,'가운데 정렬',(WIDTH-b.w)/2],[AlignRight,'오른쪽 정렬',WIDTH-b.w]].map(([Icon,title,x])=>
-          <button key={title} title={title} onClick={()=>edit(fit({...b,x}))}><Icon/></button>)}
+        {[[AlignStartVertical,'왼쪽 정렬',{x:0}],[AlignCenterVertical,'가운데 정렬',{x:(WIDTH-b.w)/2}],[AlignEndVertical,'오른쪽 정렬',{x:WIDTH-b.w}],
+          [AlignStartHorizontal,'위쪽 정렬',{y:0}],[AlignCenterHorizontal,'세로 가운데 정렬',{y:(height-b.h)/2}],[AlignEndHorizontal,'아래쪽 정렬',{y:bottom}]].map(([Icon,title,pos])=>
+          <button key={title} title={title} onClick={()=>edit(fit({...b,...pos}))}><Icon/></button>)}
       </div>
-    </section>
-    <section className="field">
-      <h3>레이어 순서</h3>
+    </Section>
+    <Section title="레이어 순서">
       <div className="order-buttons">
-        <button disabled={!index} onClick={()=>reorder(-1)}><ArrowUp/>위로 올리기</button>
-        <button disabled={index===doc.items.length-1} onClick={()=>reorder(1)}><ArrowDown/>아래로 내리기</button>
+        <button disabled={!index} onClick={()=>reorder(-index)}><ChevronsUp/>맨 앞으로</button>
+        <button title="위로 올리기" disabled={!index} onClick={()=>reorder(-1)}><ArrowUp/>앞으로</button>
+        <button title="아래로 내리기" disabled={index===last} onClick={()=>reorder(1)}><ArrowDown/>뒤로</button>
+        <button disabled={index===last} onClick={()=>reorder(last-index)}><ChevronsDown/>맨 뒤로</button>
       </div>
-    </section>
+    </Section>
   </>
 }
 function SamplePanel({doc,loadTemplate,choose,openGuide,openParts}){
@@ -202,7 +224,11 @@ export function Inspector(props) {
         <MousePointer2/><p>객체를 선택해 위치와 크기를 바꾸고<br/>AI에게 전달할 설명을 적으세요.</p>
         <button onClick={()=>setTab('samples')}>샘플 둘러보기</button>
       </div>}
+      <div className="shortcut">
+        <button onClick={help} aria-label="단축키"><Keyboard/>단축키 도움말<ChevronRight/></button>
+        {[['Ctrl + D','객체 복제'],['Ctrl + ↑ / ↓','레이어 순서 변경'],['P','객체 백과사전'],['Delete','선택한 객체 삭제']].map(([keys,label])=>
+          <div key={keys}><span>{keys.split(' + ').map(k=><kbd key={k}>{k}</kbd>)}</span>{label}</div>)}
+      </div>
     </div>
-    <button className="shortcut" onClick={help}><CircleHelp/>단축키</button>
   </aside>
 }

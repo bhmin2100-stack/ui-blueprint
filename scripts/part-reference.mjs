@@ -20,6 +20,8 @@ export function reference(){
 }
 export const referenceCss=`
 main.part-browser:empty{display:none}
+body:has(main.part-browser:empty){color-scheme:light;background:white}
+@media print{:root{color-scheme:light}}
 @media screen{main.part-browser:not(:empty)+.ref{display:none}}
 .ref,.ref *{box-sizing:border-box}
 .ref{margin:0 auto;font:14px/1.48 "Noto Sans KR","Malgun Gothic",sans-serif;color:#20314b;max-width:940px;padding:0 22px 24px}

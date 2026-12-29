@@ -22,10 +22,10 @@ export function transferredItem(data,drop=false){
   }catch{return null}
 }
 
-export function planPlacement(items,tool,x,y,snapOn,forceSeparate=false){
+export function planPlacement(items,tool,x,y,snapOn,forceSeparate=false,hidden){
   if(tool.type==='control'&&isEffect(tool.variant)&&!forceSeparate){
     // Layer 1 is frontmost. Use the drawn rectangle even in an empty part of it.
-    const target=items.find(b=>x>=b.x&&x<b.x+b.w&&y>=b.y&&y<b.y+b.h)
+    const target=items.find(b=>!hidden?.has(b.id)&&x>=b.x&&x<b.x+b.w&&y>=b.y&&y<b.y+b.h)
     if(target){
       const same=target.type==='control'&&target.variant===tool.variant
       return {kind:'attach',box:target,effect:tool.variant,already:same||!!target.effects?.includes(tool.variant)}

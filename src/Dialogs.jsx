@@ -81,8 +81,8 @@ export function Dialog({state,doc,close,setModal,replace,onSave,onPart,effectPro
         <p className="help">왼쪽에서 검색하거나 P로 백과사전을 열고 원하는 그림을 캔버스로 끌어 놓으세요. 끄는 동안 백과사전이 사라지고 배치할 위치가 표시됩니다. Esc 또는 캔버스 밖에 놓으면 취소됩니다.</p>
         <p className="help">디자인 효과를 기존 객체 위에 놓으면 그 객체에 적용됩니다. 빈 곳에 놓거나 Shift를 누른 채 놓으면 별도 객체로 추가됩니다.</p>
         <p className="help">왼쪽에서 객체를 고른 뒤 종이 위에 드래그해 그리세요. 한 번 클릭하면 기본 크기로 놓입니다. 키보드는 객체를 고른 뒤 Enter를 한 번 더 누르면 보이는 영역 중앙에 놓입니다.</p>
-        <dl>{[['선택 도구 / 화면 이동','V / H'],['선택 도구로 돌아가기','Esc'],['8px 격자 맞춤 전환','G'],['선택한 객체 8px 이동','방향키'],['선택한 객체 1px 이동','Alt + 방향키'],['복제 / 삭제','Ctrl + D / Delete'],['실행 취소 / 다시 실행','Ctrl + Z / Ctrl + Y'],['설계도 내보내기','Ctrl + S']].map(([k,v])=><div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
-        <p className="help">아래쪽 가장자리로 끌거나 ‘아래로 늘리기’를 누르면 종이가 길어집니다. 자동 저장되지 않으니 닫기 전에 HTML을 저장하세요.</p>
+        <dl>{[['선택 도구 / 화면 이동','V / H'],['선택 도구로 돌아가기','Esc'],['8px 격자 맞춤 전환','G'],['선택한 객체 8px 이동','방향키'],['선택한 객체 1px 이동','Alt + 방향키'],['레이어 순서 변경','Ctrl + ↑ / ↓'],['복제 / 삭제','Ctrl + D / Delete'],['실행 취소 / 다시 실행','Ctrl + Z / Ctrl + Y'],['설계도 내보내기','Ctrl + S']].map(([k,v])=><div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+        <p className="help">레이어에서 눈 아이콘으로 숨긴 객체도 내보내기에 포함됩니다. 아래쪽 가장자리로 끌거나 ‘아래로 늘리기’를 누르면 종이가 길어집니다. 자동 저장되지 않으니 닫기 전에 HTML을 저장하세요.</p>
       </>}
       {type==='error'&&<p role="alert">{state.message}</p>}
       {type==='new'&&<>
