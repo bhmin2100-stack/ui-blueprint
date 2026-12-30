@@ -321,6 +321,53 @@
 .pb-profile label span{text-align:right;font-variant-numeric:tabular-nums}
 .pb-profile input[type=range]{margin:0;min-height:24px;padding:0}
 .pb-profile output{justify-self:center;font-weight:650}
+.pb-details:has(.pb-workbench) .pb-big{height:auto;aspect-ratio:216/112;padding:0;border:0;background:transparent}
+.pb-details:has(.pb-workbench) h2 span{display:block;padding-left:0}
+.pb-details .pb-demo:has(.pb-workbench){
+  color-scheme:inherit;--p-soft:var(--raised);--p-blue:var(--tint);--p-ink:var(--ink);
+  --edge:var(--line);--focus:var(--tint);--hover:var(--light);
+  background:var(--well);color:var(--ink);border-color:var(--line)
+}
+.pb-workbench{display:grid;grid-template-columns:minmax(0,1fr);width:100%;min-width:0;gap:10px;font-size:13px;word-break:keep-all;font-variant-numeric:tabular-nums}
+.pb-workbench small,.pb-lasso [data-selection]{color:var(--muted);font-size:12px}
+.pb-tools{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.pb-tools>:first-child{margin-right:auto;font-weight:650}
+.pb-tools button{padding:5px 9px;font-size:12px}
+.pb-tools button:disabled{color:var(--faint)}
+.pb-workbench table{border-collapse:separate;border-spacing:0;text-align:left;font-size:12px;width:100%;background:var(--panel)}
+.pb-workbench :is(td,th){padding:7px 8px;border-bottom:1px solid var(--line)}
+.pb-workbench th{background:var(--raised);font-weight:600}
+.pb-replace{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.pb-rename label{display:grid;gap:4px}
+.pb-rename table{table-layout:fixed;overflow-wrap:anywhere}
+.pb-rename th:last-child{width:6em}
+.pb-rename tr[data-status=changed] td:not(:first-child){color:var(--tint);font-weight:650}
+.pb-rename tr[data-status=error] td:not(:first-child){color:var(--danger);font-weight:650}
+.pb-sheet{overflow:auto;border-radius:7px;border:1px solid var(--line);overscroll-behavior-inline:contain}
+.pb-sheet:focus-visible{outline:2px solid var(--tint);outline-offset:2px}
+.pb-sheet table{white-space:nowrap;text-align:right;min-width:660px}
+.pb-sheet :is(td,th){padding-inline:12px}
+.pb-sheet tr:last-child td{border-bottom:none}
+.pb-sheet .pb-pinned{position:sticky;background:var(--light);color:var(--tint);font-weight:650}
+.pb-sheet [data-pin=left] .pb-pinned{left:0;box-shadow:1px 0 var(--tint)}
+.pb-sheet [data-pin=right] .pb-pinned{right:0;box-shadow:-1px 0 var(--tint)}
+.pb-pinning [data-scroll]{font-size:16px;min-width:34px;padding:3px}
+.pb-lasso [data-lasso]{width:100%;aspect-ratio:216/112;cursor:crosshair;touch-action:none;user-select:none}
+.pb-lasso svg{display:block;pointer-events:none}
+.pb-lasso [data-selection]{display:flex;flex-wrap:wrap;gap:4px;max-height:86px;overflow:auto}
+.pb-lasso [data-selection] span{background:var(--raised);border-radius:4px;padding:3px 7px;white-space:nowrap}
+.pb-lasso summary{cursor:pointer;line-height:28px;font-weight:600}
+.pb-wafers{max-height:168px;overflow:auto;margin-top:4px}
+.pb-wafers label{display:grid;grid-template-columns:auto 1fr auto auto;gap:6px;padding:6px;font-size:12px;border-radius:4px}
+.pb-wafers label:has(:checked){background:var(--light)}
+.pb-wafers label:focus-within{outline:2px solid var(--tint);outline-offset:-2px}
+.pb-wafers span{color:var(--muted)}
+@media(max-width:450px){
+  .pb-workbench :is(td,th){padding:6px 4px}
+  .pb-wafers label{grid-template-columns:auto 1fr auto;gap:3px 7px}
+  .pb-wafers span:last-child{grid-column:3}
+  .pb-tools button{padding-inline:7px}
+}
 
 main.part-browser:empty{display:none}
 body:has(main.part-browser:empty){color-scheme:light;background:white}
@@ -558,6 +605,10 @@ body:has(main.part-browser:empty){color-scheme:light;background:white}
       <h3>데이터 표 <small lang="en">Data Grid</small></h3>
       <p>행과 열로 데이터를 정렬하고 선택해요.</p>
     </article><article>
+      <div><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="표 열 고정" width="100%" height="100%" viewBox="0 0 216 112" font-family="Segoe UI, Malgun Gothic, sans-serif"><rect x="3" y="3" width="210" height="106" rx="7" fill="#fff" stroke="#cad5e5"/><rect x="5" y="5" width="206" height="20" rx="4" fill="#eef3fa" stroke="none"/><rect x="5" y="5" width="76" height="94" rx="4" fill="#e9edff" stroke="none"/><text x="12" y="18" font-size="9" fill="#4956ef" font-weight="700" text-anchor="start">LOT / WF</text><path d="M66 10h7l-1 2v4l2 2h-9l2-2v-4zM69.5 18v4" stroke="#4956ef" stroke-width="1.2" fill="#e9edff" stroke-linecap="round" stroke-linejoin="round"/><text x="90" y="18" font-size="9" fill="#526582" font-weight="550" text-anchor="start">RUN</text><text x="161" y="18" font-size="8" fill="#526582" font-weight="600" text-anchor="end">RF (W)</text><text x="203" y="18" font-size="8" fill="#526582" font-weight="600" text-anchor="end">THK (nm)</text><path d="M6 43L210 43" stroke="#cad5e5" stroke-width="0.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="12" y="38" font-size="9" fill="#182544" font-weight="650" text-anchor="start">L101 / W01</text><text x="90" y="38" font-size="9" fill="#526582" font-weight="550" text-anchor="start">R101</text><text x="161" y="38" font-size="9" fill="#182544" font-weight="500" text-anchor="end">304.0</text><text x="203" y="38" font-size="9" fill="#182544" font-weight="600" text-anchor="end">100.56</text><path d="M6 61L210 61" stroke="#cad5e5" stroke-width="0.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="12" y="56" font-size="9" fill="#182544" font-weight="650" text-anchor="start">L101 / W02</text><text x="90" y="56" font-size="9" fill="#526582" font-weight="550" text-anchor="start">R102</text><text x="161" y="56" font-size="9" fill="#182544" font-weight="500" text-anchor="end">297.3</text><text x="203" y="56" font-size="9" fill="#182544" font-weight="600" text-anchor="end">99.59</text><path d="M6 79L210 79" stroke="#cad5e5" stroke-width="0.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="12" y="74" font-size="9" fill="#182544" font-weight="650" text-anchor="start">L101 / W03</text><text x="90" y="74" font-size="9" fill="#526582" font-weight="550" text-anchor="start">R103</text><text x="161" y="74" font-size="9" fill="#182544" font-weight="500" text-anchor="end">292.2</text><text x="203" y="74" font-size="9" fill="#182544" font-weight="600" text-anchor="end">101.47</text><path d="M6 97L210 97" stroke="#cad5e5" stroke-width="0.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="12" y="92" font-size="9" fill="#182544" font-weight="650" text-anchor="start">L101 / W04</text><text x="90" y="92" font-size="9" fill="#526582" font-weight="550" text-anchor="start">R104</text><text x="161" y="92" font-size="9" fill="#182544" font-weight="500" text-anchor="end">300.1</text><text x="203" y="92" font-size="9" fill="#182544" font-weight="600" text-anchor="end">100.70</text><path d="M81 6L81 98" stroke="#4956ef" stroke-width="1.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="88" y="101" width="116" height="3" rx="2" fill="#eef3fa" stroke="none"/><rect x="124" y="101" width="48" height="3" rx="2" fill="#526582" stroke="none"/></svg></div>
+      <h3>표 열 고정 <small lang="en">Column Pinning</small></h3>
+      <p>표를 옆으로 밀어도 기준 열을 왼쪽이나 오른쪽에 남겨 둬요.</p>
+    </article><article>
       <div><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="두 목록 간 이동" width="100%" height="100%" viewBox="0 0 216 112" font-family="Segoe UI, Malgun Gothic, sans-serif"><rect x="6" y="8" width="83" height="96" rx="7" fill="#fff" stroke="#cad5e5"/><rect x="127" y="8" width="83" height="96" rx="7" fill="#fff" stroke="#cad5e5"/><text x="16" y="27" font-size="10" fill="#526582" font-weight="550" text-anchor="start">사용 가능</text><text x="137" y="27" font-size="10" fill="#526582" font-weight="550" text-anchor="start">선택됨 · 2</text><rect x="11" y="34" width="73" height="20" rx="3" fill="#e9edff" stroke="none"/><text x="18" y="48" font-size="11" fill="#4956ef" font-weight="550" text-anchor="start">담당자</text><text x="18" y="69" font-size="11" fill="#182544" font-weight="550" text-anchor="start">우선순위</text><text x="18" y="90" font-size="11" fill="#182544" font-weight="550" text-anchor="start">수정일</text><text x="139" y="48" font-size="11" fill="#182544" font-weight="550" text-anchor="start">작업명</text><text x="139" y="69" font-size="11" fill="#182544" font-weight="550" text-anchor="start">상태</text><rect x="96" y="31" width="24" height="22" rx="5" fill="#4956ef" stroke="#4956ef"/><text x="108" y="46" font-size="11" fill="#fff" font-weight="630" text-anchor="middle">→</text><rect x="96" y="60" width="24" height="22" rx="5" fill="#fff" stroke="#cad5e5"/><text x="108" y="75" font-size="11" fill="#182544" font-weight="630" text-anchor="middle">←</text></svg></div>
       <h3>두 목록 간 이동 <small lang="en">Transfer List</small></h3>
       <p>왼쪽에서 필요한 항목을 골라 오른쪽에 모아요.</p>
@@ -573,15 +624,15 @@ body:has(main.part-browser:empty){color-scheme:light;background:white}
       <div><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="목록 상자" width="100%" height="100%" viewBox="0 0 216 112" font-family="Segoe UI, Malgun Gothic, sans-serif"><rect x="14" y="6" width="188" height="100" rx="7" fill="#fff" stroke="#cad5e5"/><rect x="26" y="12" width="164" height="21" rx="4" fill="#fff" stroke="none"/><text x="38" y="28" font-size="10" fill="#182544" font-weight="550" text-anchor="start">원본 파일</text><rect x="26" y="35" width="164" height="21" rx="4" fill="#e9edff" stroke="none"/><text x="38" y="51" font-size="10" fill="#4956ef" font-weight="550" text-anchor="start">분석 결과</text><rect x="26" y="58" width="164" height="21" rx="4" fill="#fff" stroke="none"/><text x="38" y="74" font-size="10" fill="#182544" font-weight="550" text-anchor="start">내보내기</text><rect x="26" y="81" width="164" height="21" rx="4" fill="#fff" stroke="none"/><text x="38" y="97" font-size="10" fill="#182544" font-weight="550" text-anchor="start">보관함</text></svg></div>
       <h3>목록 상자 <small lang="en">List Box</small></h3>
       <p>나열된 항목 중 원하는 행을 선택해요.</p>
-    </article><article>
-      <div><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="정보 카드" width="100%" height="100%" viewBox="0 0 216 112" font-family="Segoe UI, Malgun Gothic, sans-serif"><rect x="14" y="6" width="188" height="100" rx="7" fill="#fff" stroke="#cad5e5"/><rect x="27" y="20" width="30" height="30" rx="6" fill="#e9edff" stroke="none"/><g transform="translate(34 29)"><path d="M0 0h6l2 2h8v10H0Z" stroke="none" stroke-width="0" fill="#4956ef" stroke-linecap="round" stroke-linejoin="round"/></g><text x="67" y="33" font-size="12" fill="#182544" font-weight="550" text-anchor="start">분석 프로젝트</text><text x="67" y="48" font-size="10" fill="#526582" font-weight="550" text-anchor="start">파일 12개</text><rect x="28" y="67" width="152" height="5" rx="2" fill="#cad5e5" stroke="none"/><rect x="28" y="81" width="102" height="5" rx="2" fill="#cad5e5" stroke="none"/></svg></div>
-      <h3>정보 카드 <small lang="en">Card</small></h3>
-      <p>한 대상의 이름과 요약을 묶어요.</p>
     </article></div>
   </section><section>
     <header><small>블루프린트　/　디자인 객체 백과사전</small><small>08　/　21</small></header>
     <h2>표와 목록</h2>
     <div class="ref-list"><article>
+      <div><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="정보 카드" width="100%" height="100%" viewBox="0 0 216 112" font-family="Segoe UI, Malgun Gothic, sans-serif"><rect x="14" y="6" width="188" height="100" rx="7" fill="#fff" stroke="#cad5e5"/><rect x="27" y="20" width="30" height="30" rx="6" fill="#e9edff" stroke="none"/><g transform="translate(34 29)"><path d="M0 0h6l2 2h8v10H0Z" stroke="none" stroke-width="0" fill="#4956ef" stroke-linecap="round" stroke-linejoin="round"/></g><text x="67" y="33" font-size="12" fill="#182544" font-weight="550" text-anchor="start">분석 프로젝트</text><text x="67" y="48" font-size="10" fill="#526582" font-weight="550" text-anchor="start">파일 12개</text><rect x="28" y="67" width="152" height="5" rx="2" fill="#cad5e5" stroke="none"/><rect x="28" y="81" width="102" height="5" rx="2" fill="#cad5e5" stroke="none"/></svg></div>
+      <h3>정보 카드 <small lang="en">Card</small></h3>
+      <p>한 대상의 이름과 요약을 묶어요.</p>
+    </article><article>
       <div><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="칸반 보드" width="100%" height="100%" viewBox="0 0 216 112" font-family="Segoe UI, Malgun Gothic, sans-serif"><rect x="3" y="6" width="66" height="100" rx="6" fill="#eef3fa" stroke="none"/><text x="36" y="22" font-size="10" fill="#182544" font-weight="550" text-anchor="middle">대기</text><rect x="7" y="30" width="58" height="29" rx="4" fill="#fff" stroke="#cad5e5"/><rect x="13" y="37" width="24" height="4" rx="2" fill="#4956ef" stroke="none"/><rect x="13" y="47" width="42" height="4" rx="2" fill="#cad5e5" stroke="none"/><rect x="7" y="64" width="58" height="29" rx="4" fill="#fff" stroke="#cad5e5"/><rect x="13" y="71" width="24" height="4" rx="2" fill="#4956ef" stroke="none"/><rect x="13" y="81" width="42" height="4" rx="2" fill="#cad5e5" stroke="none"/><rect x="74" y="6" width="66" height="100" rx="6" fill="#eef3fa" stroke="none"/><text x="107" y="22" font-size="10" fill="#182544" font-weight="550" text-anchor="middle">진행</text><rect x="78" y="30" width="58" height="29" rx="4" fill="#fff" stroke="#cad5e5"/><rect x="84" y="37" width="24" height="4" rx="2" fill="#8769df" stroke="none"/><rect x="84" y="47" width="42" height="4" rx="2" fill="#cad5e5" stroke="none"/><rect x="145" y="6" width="66" height="100" rx="6" fill="#eef3fa" stroke="none"/><text x="178" y="22" font-size="10" fill="#182544" font-weight="550" text-anchor="middle">완료</text><rect x="149" y="30" width="58" height="29" rx="4" fill="#fff" stroke="#cad5e5"/><rect x="155" y="37" width="24" height="4" rx="2" fill="#008678" stroke="none"/><rect x="155" y="47" width="42" height="4" rx="2" fill="#cad5e5" stroke="none"/><rect x="149" y="64" width="58" height="29" rx="4" fill="#fff" stroke="#cad5e5"/><rect x="155" y="71" width="24" height="4" rx="2" fill="#008678" stroke="none"/><rect x="155" y="81" width="42" height="4" rx="2" fill="#cad5e5" stroke="none"/></svg></div>
       <h3>칸반 보드 <small lang="en">Kanban Board</small></h3>
       <p>작업 카드를 진행 단계별로 분류해요.</p>
@@ -702,6 +753,10 @@ body:has(main.part-browser:empty){color-scheme:light;background:white}
       <h3>파일 경로 선택 <small lang="en">File Picker</small></h3>
       <p>찾아보기로 파일의 위치를 지정해요.</p>
     </article><article>
+      <div><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="파일명 일괄 변경 미리보기" width="100%" height="100%" viewBox="0 0 216 112" font-family="Segoe UI, Malgun Gothic, sans-serif"><rect x="3" y="3" width="210" height="106" rx="7" fill="#fff" stroke="#cad5e5"/><rect x="11" y="11" width="82" height="20" rx="4" fill="#eef3fa" stroke="none"/><circle cx="22" cy="20" r="5" fill="none" stroke="#526582"/><path d="M26 24L30 28" stroke="#526582" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="36" y="24" font-size="10" fill="#182544" font-weight="550" text-anchor="start">RAW</text><path d="M101 21h13m-4-4 4 4-4 4" stroke="#526582" stroke-width="1.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="123" y="11" width="82" height="20" rx="4" fill="#e9edff" stroke="none"/><text x="133" y="24" font-size="10" fill="#4956ef" font-weight="700" text-anchor="start">THK</text><g transform="translate(192 21)"><path d="M-4 0l3 3 5-6" stroke="#4956ef" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g><text x="14" y="45" font-size="8" fill="#526582" font-weight="550" text-anchor="start">원래 이름</text><text x="124" y="45" font-size="8" fill="#526582" font-weight="550" text-anchor="start">미리보기</text><path d="M12 49L204 49" stroke="#eef3fa" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="14" y="62" font-size="10" fill="#182544" font-weight="500" text-anchor="start">RAW_01.csv</text><path d="M101 58h10m-3-3 3 3-3 3" stroke="#526582" stroke-width="1.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="121" y="52" width="24" height="13" rx="3" fill="#e9edff" stroke="none"/><text x="124" y="62" font-size="10" fill="#4956ef" font-weight="700" text-anchor="start">THK_01.csv</text><path d="M12 68L204 68" stroke="#eef3fa" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="14" y="81" font-size="10" fill="#182544" font-weight="500" text-anchor="start">RAW_02.csv</text><path d="M101 77h10m-3-3 3 3-3 3" stroke="#526582" stroke-width="1.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="121" y="71" width="24" height="13" rx="3" fill="#e9edff" stroke="none"/><text x="124" y="81" font-size="10" fill="#4956ef" font-weight="700" text-anchor="start">THK_02.csv</text><path d="M12 87L204 87" stroke="#eef3fa" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="14" y="100" font-size="10" fill="#182544" font-weight="500" text-anchor="start">REF_01.csv</text><text x="124" y="100" font-size="10" fill="#526582" font-weight="500" text-anchor="start">REF_01.csv</text></svg></div>
+      <h3>파일명 일괄 변경 미리보기 <small lang="en">Bulk Rename Preview</small></h3>
+      <p>여러 파일 이름에서 같은 글자를 한 번에 바꾼 결과를 적용 전에 비교해요.</p>
+    </article><article>
       <div><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="코드 편집기" width="100%" height="100%" viewBox="0 0 216 112" font-family="Segoe UI, Malgun Gothic, sans-serif"><rect x="7" y="6" width="202" height="100" rx="7" fill="#1a2133" stroke="none"/><text x="19" y="28" font-size="10" fill="#9facc2" font-weight="550" text-anchor="start">1</text><text x="43" y="28" font-size="12" fill="#a6c6ff" font-weight="550" text-anchor="start">function draw() {</text><text x="19" y="47" font-size="10" fill="#9facc2" font-weight="550" text-anchor="start">2</text><text x="55" y="47" font-size="12" fill="#d8d9fc" font-weight="550" text-anchor="start">    const x = 24</text><text x="19" y="66" font-size="10" fill="#9facc2" font-weight="550" text-anchor="start">3</text><text x="55" y="66" font-size="12" fill="#83e2d6" font-weight="550" text-anchor="start">    return x * 2</text><text x="19" y="85" font-size="10" fill="#9facc2" font-weight="550" text-anchor="start">4</text><text x="43" y="85" font-size="12" fill="#fff" font-weight="550" text-anchor="start">}</text></svg></div>
       <h3>코드 편집기 <small lang="en">Code Editor</small></h3>
       <p>줄 번호와 함께 코드를 편집해요.</p>
@@ -758,6 +813,10 @@ body:has(main.part-browser:empty){color-scheme:light;background:white}
       <h3>산점도 <small lang="en">Scatter Plot</small></h3>
       <p>두 측정값의 관계를 점으로 봐요.</p>
     </article><article>
+      <div><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="산점도 올가미 선택" width="100%" height="100%" viewBox="0 0 216 112" font-family="Segoe UI, Malgun Gothic, sans-serif"><rect x="2" y="2" width="212" height="108" rx="7" fill="#fff" stroke="#cad5e5"/><text x="11" y="16" font-size="9" fill="#182544" font-weight="700" text-anchor="start">THK (nm)</text><rect x="148" y="6" width="58" height="14" rx="7" fill="#e9edff" stroke="none"/><text x="177" y="16" font-size="8" fill="#4956ef" font-weight="700" text-anchor="middle">9 / 32 WF</text><path d="M30 34L201 34" stroke="#cad5e5" stroke-width="0.55" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="25" y="37" font-size="8" fill="#526582" font-weight="500" text-anchor="end">104</text><path d="M30 52L201 52" stroke="#cad5e5" stroke-width="0.55" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="25" y="55" font-size="8" fill="#526582" font-weight="500" text-anchor="end">102</text><path d="M30 70L201 70" stroke="#cad5e5" stroke-width="0.55" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="25" y="73" font-size="8" fill="#526582" font-weight="500" text-anchor="end">100</text><path d="M30 88L201 88" stroke="#cad5e5" stroke-width="0.55" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="25" y="91" font-size="8" fill="#526582" font-weight="500" text-anchor="end">98</text><text x="49" y="102" font-size="8" fill="#526582" font-weight="550" text-anchor="middle">38</text><path d="M49 24L49 90" stroke="#eef3fa" stroke-width="0.65" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="87" y="102" font-size="8" fill="#526582" font-weight="550" text-anchor="middle">40</text><path d="M87 24L87 90" stroke="#eef3fa" stroke-width="0.65" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="125" y="102" font-size="8" fill="#526582" font-weight="550" text-anchor="middle">42</text><path d="M125 24L125 90" stroke="#eef3fa" stroke-width="0.65" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="163" y="102" font-size="8" fill="#526582" font-weight="550" text-anchor="middle">44</text><path d="M163 24L163 90" stroke="#eef3fa" stroke-width="0.65" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="204" y="102" font-size="8" fill="#526582" font-weight="500" text-anchor="end">mTorr</text><polygon points="77,55 78,50 91,44 111,44 128,48 132,53 127,60 111,65 101,62 91,59 81,59" fill="#4956ef" fill-opacity=".10" fill-rule="evenodd" stroke="#4956ef" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="3 1.5"/><circle cx="87" cy="64.92179591836747" r="2.1" fill="#526582" stroke="none"/><circle cx="62.626002560298545" cy="73.67964964448817" r="2.1" fill="#526582" stroke="none"/><circle cx="117.34950160209581" cy="56.79631406841635" r="2.8" fill="#fff" stroke="#4956ef"/><circle cx="117.34950160209581" cy="56.79631406841635" r="1.6" fill="#4956ef" stroke="none"/><circle cx="70.09503316993818" cy="63.70271337507238" r="2.1" fill="#526582" stroke="none"/><circle cx="79.07354380213982" cy="78.5147558538527" r="2.1" fill="#526582" stroke="none"/><circle cx="84.74976133947713" cy="61.889140471912555" r="2.1" fill="#526582" stroke="none"/><circle cx="79.23180596582881" cy="66.83866077863313" r="2.1" fill="#526582" stroke="none"/><circle cx="76.7020454017607" cy="78.87214221133064" r="2.1" fill="#526582" stroke="none"/><circle cx="57.59729067951258" cy="70.45297325720112" r="2.1" fill="#526582" stroke="none"/><circle cx="89.33909708388404" cy="73.37006128669826" r="2.1" fill="#526582" stroke="none"/><circle cx="37.1334544713896" cy="86.7777143107744" r="2.1" fill="#526582" stroke="none"/><circle cx="77.11232644493" cy="71.42108975731801" r="2.1" fill="#526582" stroke="none"/><circle cx="88.267314910826" cy="68.09031905741152" r="2.1" fill="#526582" stroke="none"/><circle cx="41.00785994959842" cy="82.66747896519345" r="2.1" fill="#526582" stroke="none"/><circle cx="99.20019634440985" cy="68.30275419598621" r="2.1" fill="#526582" stroke="none"/><circle cx="65.78574822684428" cy="67.0530959846086" r="2.1" fill="#526582" stroke="none"/><circle cx="89.91940340286169" cy="69.15820955289077" r="2.1" fill="#526582" stroke="none"/><circle cx="103.75499829177183" cy="56.00465875338625" r="2.8" fill="#fff" stroke="#4956ef"/><circle cx="103.75499829177183" cy="56.00465875338625" r="1.6" fill="#4956ef" stroke="none"/><circle cx="96.74468439548849" cy="52.68429099143364" r="2.8" fill="#fff" stroke="#4956ef"/><circle cx="96.74468439548849" cy="52.68429099143364" r="1.6" fill="#4956ef" stroke="none"/><circle cx="98.96801952032396" cy="68.91845821005458" r="2.1" fill="#526582" stroke="none"/><circle cx="92.85267806387883" cy="51.03334698136861" r="2.8" fill="#fff" stroke="#4956ef"/><circle cx="92.85267806387883" cy="51.03334698136861" r="1.6" fill="#4956ef" stroke="none"/><circle cx="166.7405836758061" cy="27.692954311123614" r="2.1" fill="#526582" stroke="none"/><circle cx="87.74248156786345" cy="62.38932812534162" r="2.1" fill="#526582" stroke="none"/><circle cx="104.40505487160011" cy="52.23892971480056" r="2.8" fill="#fff" stroke="#4956ef"/><circle cx="104.40505487160011" cy="52.23892971480056" r="1.6" fill="#4956ef" stroke="none"/><circle cx="123.53064673572243" cy="51.67585910113647" r="2.8" fill="#fff" stroke="#4956ef"/><circle cx="123.53064673572243" cy="51.67585910113647" r="1.6" fill="#4956ef" stroke="none"/><circle cx="63.12318426882466" cy="68.57957324466797" r="2.1" fill="#526582" stroke="none"/><circle cx="113.19043767053768" cy="60.17531083005723" r="2.8" fill="#fff" stroke="#4956ef"/><circle cx="113.19043767053768" cy="60.17531083005723" r="1.6" fill="#4956ef" stroke="none"/><circle cx="99.22363536722767" cy="51.06901873166335" r="2.8" fill="#fff" stroke="#4956ef"/><circle cx="99.22363536722767" cy="51.06901873166335" r="1.6" fill="#4956ef" stroke="none"/><circle cx="73.82878225935978" cy="73.74510177983431" r="2.1" fill="#526582" stroke="none"/><circle cx="91.99098883499522" cy="67.21526447388707" r="2.1" fill="#526582" stroke="none"/><circle cx="84.32680910694133" cy="56.42058343526962" r="2.8" fill="#fff" stroke="#4956ef"/><circle cx="84.32680910694133" cy="56.42058343526962" r="1.6" fill="#4956ef" stroke="none"/><circle cx="92.71507458798668" cy="72.96565821814447" r="2.1" fill="#526582" stroke="none"/></svg></div>
+      <h3>산점도 올가미 선택 <small lang="en">Lasso Selection</small></h3>
+      <p>점 그래프에서 원하는 점들을 손으로 둘러 그 안에 든 측정 기록만 골라요.</p>
+    </article><article>
       <div><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="히스토그램" width="100%" height="100%" viewBox="0 0 216 112" font-family="Segoe UI, Malgun Gothic, sans-serif"><path d="M18 16L199 16" stroke="#dbe4ef" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 42L199 42" stroke="#dbe4ef" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 68L199 68" stroke="#dbe4ef" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 94L199 94" stroke="#dbe4ef" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="20" y="83" width="14" height="11" rx="2" fill="#98a8ff" stroke="none"/><rect x="35" y="78" width="14" height="16" rx="2" fill="#98a8ff" stroke="none"/><rect x="50" y="67" width="14" height="27" rx="2" fill="#98a8ff" stroke="none"/><rect x="65" y="50" width="14" height="44" rx="2" fill="#98a8ff" stroke="none"/><rect x="80" y="27" width="14" height="67" rx="2" fill="#98a8ff" stroke="none"/><rect x="95" y="13" width="14" height="81" rx="2" fill="#98a8ff" stroke="none"/><rect x="110" y="33" width="14" height="61" rx="2" fill="#98a8ff" stroke="none"/><rect x="125" y="46" width="14" height="48" rx="2" fill="#98a8ff" stroke="none"/><rect x="140" y="59" width="14" height="35" rx="2" fill="#98a8ff" stroke="none"/><rect x="155" y="74" width="14" height="20" rx="2" fill="#98a8ff" stroke="none"/><rect x="170" y="82" width="14" height="12" rx="2" fill="#98a8ff" stroke="none"/><rect x="185" y="86" width="14" height="8" rx="2" fill="#4956ef" stroke="none"/></svg></div>
       <h3>히스토그램 <small lang="en">Histogram</small></h3>
       <p>구간마다 측정값이 몇 개인지 봐요.</p>
@@ -773,15 +832,15 @@ body:has(main.part-browser:empty){color-scheme:light;background:white}
       <div><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="파형 보기" width="100%" height="100%" viewBox="0 0 216 112" font-family="Segoe UI, Malgun Gothic, sans-serif"><path d="M18 16L199 16" stroke="#dbe4ef" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 42L199 42" stroke="#dbe4ef" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 68L199 68" stroke="#dbe4ef" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 94L199 94" stroke="#dbe4ef" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 16L18 94" stroke="#eef3fa" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M43 16L43 94" stroke="#eef3fa" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M68 16L68 94" stroke="#eef3fa" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M93 16L93 94" stroke="#eef3fa" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M118 16L118 94" stroke="#eef3fa" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M143 16L143 94" stroke="#eef3fa" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M168 16L168 94" stroke="#eef3fa" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M193 16L193 94" stroke="#eef3fa" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 55L19 55.0L20 55.5L21 56.8L22 58.8L23 61.0L24 62.9L25 64.0L26 64.1L27 62.7L28 59.8L29 55.6L30 50.5L31 45.0L32 39.8L33 35.5L34 32.8L35 32.2L36 34.0L37 38.3L38 44.7L39 52.7L40 61.5L41 70.3L42 78.2L43 84.1L44 87.4L45 87.6L46 84.5L47 78.4L48 69.8L49 59.4L50 48.4L51 37.7L52 28.6L53 22.0L54 18.5L55 18.5L56 22.1L57 28.9L58 38.1L59 48.9L60 60.2L61 70.8L62 79.6L63 85.9L64 89.0L65 88.7L66 85.2L67 79.0L68 70.7L69 61.4L70 51.9L71 43.3L72 36.4L73 31.8L74 29.7L75 30.3L76 33.2L77 37.9L78 43.8L79 50.1L80 56.1L81 61.1L82 64.8L83 66.8L84 67.1L85 66.1L86 64.0L87 61.3L88 58.6L89 56.4L90 54.9L91 54.5L92 54.9L93 56.2L94 57.9L95 59.7L96 60.9L97 61.4L98 60.6L99 58.6L100 55.3L101 51.1L102 46.4L103 41.8L104 38.0L105 35.5L106 34.9L107 36.4L108 40.2L109 46.0L110 53.3L111 61.5L112 69.8L113 77.1L114 82.6L115 85.7L116 85.9L117 83.0L118 77.1L119 68.7L120 58.6L121 47.9L122 37.5L123 28.6L124 22.1L125 18.7L126 18.8L127 22.5L128 29.3L129 38.7L130 49.6L131 61.0L132 71.7L133 80.6L134 87.0L135 90.1L136 89.8L137 86.1L138 79.6L139 71.0L140 61.1L141 51.2L142 42.0L143 34.7L144 29.7L145 27.5L146 28.0L147 31.2L148 36.3L149 42.8L150 49.9L151 56.7L152 62.5L153 66.9L154 69.4L155 70.1L156 69.1L157 66.8L158 63.7L159 60.3L160 57.2L161 54.8L162 53.3L163 52.9L164 53.5L165 54.8L166 56.4L167 57.8L168 58.7L169 58.6L170 57.4L171 55.0L172 51.7L173 47.9L174 44.0L175 40.6L176 38.3L177 37.6L178 38.9L179 42.2L180 47.3L181 53.9L182 61.4L183 69.0L184 75.8L185 81.0L186 83.9L187 84.0L188 81.2L189 75.6L190 67.6L191 57.9L192 47.5L193 37.5L194 28.9L195 22.6L196 19.3L197 19.5L198 23.1" stroke="#4956ef" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
       <h3>파형 보기 <small lang="en">Waveform</small></h3>
       <p>연속 신호의 진폭과 주기를 봐요.</p>
-    </article><article>
-      <div><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="거품 차트" width="100%" height="100%" viewBox="0 0 216 112" font-family="Segoe UI, Malgun Gothic, sans-serif"><path d="M18 16L199 16" stroke="#dbe4ef" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 42L199 42" stroke="#dbe4ef" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 68L199 68" stroke="#dbe4ef" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 94L199 94" stroke="#dbe4ef" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="34" cy="84" r="5" fill="#009e97c9" stroke="none"/><circle cx="81" cy="56.099138830731306" r="12" fill="#4956efbf" stroke="none"/><circle cx="128" cy="63.91509045353317" r="6" fill="#4956efbf" stroke="none"/><circle cx="175" cy="16.114736930607556" r="13" fill="#009e97c9" stroke="none"/><circle cx="73" cy="75.82029791017514" r="7" fill="#4956efbf" stroke="none"/><circle cx="120" cy="55.2853473277273" r="14" fill="#4956efbf" stroke="none"/><circle cx="167" cy="20.645075919467395" r="8" fill="#009e97c9" stroke="none"/><circle cx="65" cy="88.20936509948181" r="15" fill="#4956efbf" stroke="none"/><circle cx="112" cy="42.27714236534408" r="9" fill="#4956efbf" stroke="none"/><circle cx="159" cy="39.32541272387981" r="16" fill="#009e97c9" stroke="none"/></svg></div>
-      <h3>거품 차트 <small lang="en">Bubble Chart</small></h3>
-      <p>점의 크기로 세 번째 값을 나타내요.</p>
     </article></div>
   </section><section>
     <header><small>블루프린트　/　디자인 객체 백과사전</small><small>15　/　21</small></header>
     <h2>데이터 분석</h2>
     <div class="ref-list"><article>
+      <div><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="거품 차트" width="100%" height="100%" viewBox="0 0 216 112" font-family="Segoe UI, Malgun Gothic, sans-serif"><path d="M18 16L199 16" stroke="#dbe4ef" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 42L199 42" stroke="#dbe4ef" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 68L199 68" stroke="#dbe4ef" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 94L199 94" stroke="#dbe4ef" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="34" cy="84" r="5" fill="#009e97c9" stroke="none"/><circle cx="81" cy="56.099138830731306" r="12" fill="#4956efbf" stroke="none"/><circle cx="128" cy="63.91509045353317" r="6" fill="#4956efbf" stroke="none"/><circle cx="175" cy="16.114736930607556" r="13" fill="#009e97c9" stroke="none"/><circle cx="73" cy="75.82029791017514" r="7" fill="#4956efbf" stroke="none"/><circle cx="120" cy="55.2853473277273" r="14" fill="#4956efbf" stroke="none"/><circle cx="167" cy="20.645075919467395" r="8" fill="#009e97c9" stroke="none"/><circle cx="65" cy="88.20936509948181" r="15" fill="#4956efbf" stroke="none"/><circle cx="112" cy="42.27714236534408" r="9" fill="#4956efbf" stroke="none"/><circle cx="159" cy="39.32541272387981" r="16" fill="#009e97c9" stroke="none"/></svg></div>
+      <h3>거품 차트 <small lang="en">Bubble Chart</small></h3>
+      <p>점의 크기로 세 번째 값을 나타내요.</p>
+    </article><article>
       <div><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="관리도" width="100%" height="100%" viewBox="0 0 216 112" font-family="Segoe UI, Malgun Gothic, sans-serif"><path d="M18 16L199 16" stroke="#dbe4ef" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 42L199 42" stroke="#dbe4ef" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 68L199 68" stroke="#dbe4ef" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 94L199 94" stroke="#dbe4ef" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 29L199 29" stroke="#dc7850" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 79L199 79" stroke="#dc7850" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 50L46 40 72 61 106 21 127 37 151 65 174 49 197 56" stroke="#4956ef" stroke-width="2.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="106" cy="21" r="4" fill="#db552f" stroke="none"/></svg></div>
       <h3>관리도 <small lang="en">Control Chart</small></h3>
       <p>측정값이 관리 한계를 벗어났는지 봐요.</p>
@@ -1206,6 +1265,9 @@ threshold|검사 사진에서 밝은 점이나 어두운 흠집이 차지하는 
 snapLayouts|작업 창과 참고 자료를 한 화면에 나란히 놓을 때|고른 칸에 들어갈 창을 미리 보여 주세요. 창의 최소 크기를 지키고 키보드로도 칸 선택과 복구가 가능하게 해요.|window splitter dock
 ruleBuilder|진행 중이면서 우선순위가 높은 일과 두 조건 중 하나만 맞는 일을 구분할 때|조건마다 항목과 비교 방식, 값을 구분해요. 모두 일치와 하나라도 일치의 차이를 결과 건수로 보여 주고 조건을 다 지우면 전체를 보여 주세요.|filters chips grid
 lineProfile|검사 이미지의 경계를 가로질러 밝기가 급격히 바뀌는 위치를 찾을 때|원본 픽셀을 읽고 가로축은 시작점부터의 거리와 단위, 세로축은 밝기 범위를 표시해요. 사진의 지점과 그래프의 점을 함께 움직여 주세요.|crosshair threshold ruler
+renamePreview|폴더에 모인 검사 파일의 접두어를 한꺼번에 바꾸기 전|확장자를 보존하고 원래 이름과 바뀔 이름을 나란히 보여 주세요. 중복되거나 쓸 수 없는 이름을 표시하고 확인 전에는 파일을 바꾸지 않아요.|path batchBar undoToast
+pinColumn|넓은 측정 표에서 오른쪽 수치를 읽으면서 어떤 웨이퍼의 값인지 확인할 때|고정한 열의 경계와 해제 방법을 표시해요. 좁은 화면에서도 다른 열이 보일 공간을 남기고 표 안에서만 가로로 스크롤해요.|grid transfer treegrid
+lasso|압력과 두께가 함께 튀는 점들을 골라 해당 LOT와 WF를 찾을 때|선의 끝을 시작점과 잇고 점의 중심이 안에 있는 기록을 골라요. 선택 수와 식별자를 표시하고 키보드로도 목록에서 개별 선택과 해제를 할 수 있게 해요.|scatter brush fdcThk
 thkMap|웨이퍼 한 장의 위치별 두께를 확인할 때|노치 방향, 좌표 원점, 단위와 색 범위를 함께 표시해요. 측정하지 않은 위치는 비워 두고 보간값과 실측값을 구분해요.|thkProfile thkDelta siteTrend
 fdcTrend|장비와 파라미터를 바꿔 가며 날짜별 변동을 살필 때|가로축은 공정 시각, 세로축은 선택한 센서의 단위예요. 레시피·STEP·집계 방식을 밝히고 점마다 LOT, WF와 RUN을 연결해요.|fdcTrace wfThk fdcThk
 wfThk|특정 설비로 진행한 웨이퍼만 추려 날짜별 두께를 볼 때|공정 설비와 계측 설비를 구분해요. 공정 단계와 LOT·WF·RUN을 확인해 이력을 연결하고 공정일과 계측일 중 어느 기준인지 표시해요.|lotThk thkMap fdcTrend
@@ -1226,6 +1288,7 @@ siteTrend|중심과 가장자리 두께가 서로 다르게 움직이는지 살�
 
   // src/updates.js
   var additions = {
+    "2026-12-30": ["lasso", "pinColumn", "renamePreview"],
     "2026-12-29": ["thkMap", "fdcTrend", "wfThk", "lotThk", "thkProfile", "thkRange", "thkDelta", "fdcTrace", "runOverlay", "chamberThk", "fdcThk", "siteTrend", "snapLayouts", "ruleBuilder", "lineProfile"],
     "2026-12-28": ["jumpList", "errorSummary", "threshold"],
     "2026-12-27": ["keyTips", "transfer", "brush"]
@@ -1295,6 +1358,7 @@ ribbon|리본 메뉴|Ribbon|탭 아래에 관련 도구를 묶어 놓아요.|엑
 scroll|스크롤 막대|Scrollbar|가려진 내용을 위아래로 살펴봐요.|스크롤바 세로 이동 손잡이|DWA|40 296
 #표와 목록
 grid|데이터 표|Data Grid|행과 열로 데이터를 정렬하고 선택해요.|그리드 표 엑셀 정렬 테이블 리스트 조회|DWA|648 328
+pinColumn|표 열 고정|Column Pinning|표를 옆으로 밀어도 기준 열을 왼쪽이나 오른쪽에 남겨 둬요.|엑셀 틀 고정 첫 열 고정 가로 스크롤 옆으로 넘겨도 이름 보이게 붙이기 열 잠금 고정 열 sticky frozen column|DWA|496 256
 transfer|두 목록 간 이동|Transfer List|왼쪽에서 필요한 항목을 골라 오른쪽에 모아요.|좌우 화살표 목록 옮기기 열 선택 양쪽 리스트 추가 빼기 선택 해제|DW|496 256
 pivot|피벗 테이블|Pivot Table|행과 열의 교차 기준으로 집계해요.|교차표 합계 요약표 피봇 집계|WA|504 248
 treegrid|계층형 표|Tree Grid|표의 행을 펼쳐 하위 항목을 봐요.|트리 그리드 계층표 부모 자식 접기|D|552 272
@@ -1328,6 +1392,7 @@ filters|필터 모음|Filter Bar|여러 조건을 조합해 결과를 좁혀요.
 ruleBuilder|검색 조건 만들기|Filter Builder|조건을 한 줄씩 추가하고 모두 맞아야 할지 하나만 맞아도 될지 정해요.|고급 검색 필터 빌더 조건 추가 조합 그리고 또는 AND OR 맞춤 여러 조건 동시에 하나라도 일치|DWA|448 240
 chips|적용된 조건|Filter Chips|선택된 조건을 보고 하나씩 해제해요.|태그 지우기 필터 칩 삭제 조건|W|352 48
 path|파일 경로 선택|File Picker|찾아보기로 파일의 위치를 지정해요.|폴더 열기 불러오기 파일 선택 경로|DA|456 48
+renamePreview|파일명 일괄 변경 미리보기|Bulk Rename Preview|여러 파일 이름에서 같은 글자를 한 번에 바꾼 결과를 적용 전에 비교해요.|파일명 한번에 바꾸기 파일 이름 여러 개 동시에 변경 찾기 바꾸기 일괄 치환 전후 비교 중복 이름 윈도우 PowerRename|D|448 232
 code|코드 편집기|Code Editor|줄 번호와 함께 코드를 편집해요.|에디터 소스 텍스트 편집 코드창|DWA|512 288
 #기본 차트
 bars|막대 차트|Bar Chart|항목마다 값의 크기를 비교해요.|그래프 세로 막대 바 차트 컬럼|WA|432 280
@@ -1342,6 +1407,7 @@ radar|방사형 차트|Radar Chart|여러 특성을 중심에서 뻗는 축으�
 funnelPlot|깔때기 차트|Funnel Chart|단계가 지날 때마다 남는 수를 봐요.|퍼널 그래프 단계 전환|W|352 264
 #데이터 분석
 scatter|산점도|Scatter Plot|두 측정값의 관계를 점으로 봐요.|점 그래프 분포 상관관계 산포도|A|464 296
+lasso|산점도 올가미 선택|Lasso Selection|점 그래프에서 원하는 점들을 손으로 둘러 그 안에 든 측정 기록만 골라요.|자유 선택 마우스로 동그라미 그려 점 묶기 드래그 감싸기 여러 점 선택 이상치 산포도 웨이퍼 WF LOT FDC THK 라쏘|DWA|496 256
 hist|히스토그램|Histogram|구간마다 측정값이 몇 개인지 봐요.|분포 빈도 그래프 도수 막대|A|464 288
 heat|열지도|Heatmap|값의 크기를 칸마다 색의 진하기로 봐요.|히트맵 색상 행렬 밀도 분포|A|456 296
 boxplot|상자 수염 그림|Box Plot|중앙값과 퍼진 정도를 비교해요.|박스플롯 이상치 사분위수 분포|A|440 288
@@ -1831,6 +1897,44 @@ siteTrend|측정점별 THK 추이|Site THK Trend|중심과 가장자리의 지�
     draw();
   }
 
+  // src/workbench.js
+  var analysisRows = sampleWafers(0).map(({ key: key2, lot, wf, run, chamber, metrics, avg }) => ({
+    key: key2,
+    label: lot + " / " + wf,
+    run,
+    chamber,
+    pressure: metrics[0],
+    power: metrics[1],
+    flow: metrics[2],
+    thk: avg,
+    x: 30 + (metrics[0] - 37) * 19,
+    y: 88 - (avg - 98) * 9
+  }));
+  var exampleLoop = [[77, 55], [78, 50], [91, 44], [111, 44], [128, 48], [132, 53], [127, 60], [111, 65], [101, 62], [91, 59], [81, 59]];
+  function insideLoop({ x, y }, loop) {
+    if (loop.length < 3) return false;
+    let inside = false;
+    for (let i = 0, j = loop.length - 1; i < loop.length; j = i++) {
+      const [ax, ay] = loop[j], [bx, by] = loop[i];
+      if ((x - ax) * (by - ay) === (y - ay) * (bx - ax) && (x - ax) * (x - bx) <= 0 && (y - ay) * (y - by) <= 0) return true;
+      if (ay > y !== by > y && x < ax + (y - ay) * (bx - ax) / (by - ay)) inside = !inside;
+    }
+    return inside;
+  }
+  var fileNames = ["RAW_01.csv", "RAW_02.csv", "REF_01.csv"];
+  function renameRows(search3, replacement) {
+    const rows2 = fileNames.map((before) => {
+      const pos = before.lastIndexOf("."), stem = before.slice(0, pos);
+      const next = search3 ? stem.split(search3).join(replacement) : stem;
+      const invalid = !next || /[<>:"/\\|?*\u0000-\u001f]/.test(next) || /^(con|prn|aux|nul|com[1-9]|lpt[1-9])(?:\.|$)/i.test(next);
+      return { before, after: next + before.slice(pos), issue: invalid ? "이름 확인" : "" };
+    });
+    for (const row2 of rows2) {
+      if (!row2.issue && rows2.some((other) => other !== row2 && other.after.toUpperCase() === row2.after.toUpperCase())) row2.issue = "중복";
+    }
+    return rows2;
+  }
+
   // src/skins.js
   var looks = {
     studio: ["스튜디오", "밝은 바탕과 인디고 강조색, 얇은 경계와 부드러운 모서리"],
@@ -2017,6 +2121,27 @@ siteTrend|측정점별 THK 추이|Site THK Trend|중심과 가장자리의 지�
   var folder = (x, y, c = "#91b2ff") => group2(x, y, path("M0 0h6l2 2h8v10H0Z", "none", 0, c));
   var picture = (x, y, w, h, c = "#9ab6fa") => group2(x, y, `<svg width="${w}" height="${h}" viewBox="0 0 180 96" preserveAspectRatio="none">${rect(0, 0, 180, 96, "#e6eeff", 3)}${dot(132, 24, 11, "#ffc461")}${path("M0 80L54 20L95 57L128 37L180 86V96H0Z", "none", 0, c)}${path("M0 67L31 45L84 82L113 62L180 91V96H0Z", "none", 0, "#4967af")}</svg>`);
   var listRows = (x, y, n, step, labels, marked = 0) => repeat2(n, (i) => rect(x, y + i * step, 164, step - 2, i === marked ? cloud : white2, 4) + t(x + 12, y + step - 7 + i * step, labels[i], 10, i === marked ? blue2 : ink));
+  function workbenchArt(id, state) {
+    if (id === "renamePreview") {
+      const files = renameRows("RAW", "THK");
+      return panel(3, 3, 210, 106) + rect(11, 11, 82, 20, soft, 4) + search(22, 20) + t(36, 24, "RAW", 10) + path("M101 21h13m-4-4 4 4-4 4", gray2, 1.3) + rect(123, 11, 82, 20, cloud, 4) + t(133, 24, "THK", 10, blue2, 700) + tick(192, 21, blue2) + t(14, 45, "원래 이름", 8, gray2) + t(124, 45, "미리보기", 8, gray2) + files.map(({ before, after }, i) => {
+        const y = 62 + 19 * i, changed = before !== after;
+        return line(12, y - 13, 204, y - 13, soft) + t(14, y, before, 10, ink, 500) + (changed ? path(`M101 ${y - 4}h10m-3-3 3 3-3 3`, gray2, 1.2) : "") + (changed ? rect(121, y - 10, 24, 13, cloud, 3) : "") + t(124, y, after, 10, changed ? blue2 : gray2, changed ? 700 : 500);
+      }).join("");
+    }
+    if (id === "pinColumn") {
+      const pin = path("M66 10h7l-1 2v4l2 2h-9l2-2v-4zM69.5 18v4", blue2, 1.2, cloud);
+      return panel(3, 3, 210, 106) + rect(5, 5, 206, 20, soft, 4) + rect(5, 5, 76, 94, cloud, 4) + t(12, 18, "LOT / WF", 9, blue2, 700) + pin + t(90, 18, "RUN", 9, gray2) + t(161, 18, "RF (W)", 8, gray2, 600, "end") + t(203, 18, "THK (nm)", 8, gray2, 600, "end") + analysisRows.slice(0, 4).map(({ label, run, power, thk }, i) => {
+        const y = 38 + 18 * i;
+        return line(6, y + 5, 210, y + 5, edge2, 0.5) + t(12, y, label, 9, ink, 650) + t(90, y, run, 9, gray2) + t(161, y, power.toFixed(1), 9, ink, 500, "end") + t(203, y, thk.toFixed(2), 9, ink, 600, "end");
+      }).join("") + line(81, 6, 81, 98, blue2, 1.3) + row(88, 101, 116, soft, 3) + row(124, 101, 48, gray2, 3);
+    }
+    if (id === "lasso") {
+      const loop = state?.loop ?? exampleLoop;
+      const ids = state?.ids ?? new Set(analysisRows.filter((p) => insideLoop(p, loop)).map((p) => p.key));
+      return panel(2, 2, 212, 108) + t(11, 16, "THK (nm)", 9, ink, 700) + rect(148, 6, 58, 14, cloud, 7) + mid(177, 16, ids.size + " / " + analysisRows.length + " WF", 8, blue2, 700) + repeat2(4, (i) => line(30, 34 + 18 * i, 201, 34 + 18 * i, edge2, 0.55) + t(25, 37 + 18 * i, 104 - 2 * i, 8, gray2, 500, "end")) + repeat2(4, (i) => mid(49 + 38 * i, 102, 38 + i * 2, 8, gray2) + line(49 + 38 * i, 24, 49 + 38 * i, 90, soft, 0.65)) + t(204, 102, "mTorr", 8, gray2, 500, "end") + (loop.length ? `<polygon points="${loop.join(" ")}" fill="${blue2}" fill-opacity=".10" fill-rule="evenodd" stroke="${blue2}" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="3 1.5"/>` : "") + analysisRows.map(({ x, y, key: key2 }) => ids.has(key2) ? dot(x, y, 2.8, white2, blue2) + dot(x, y, 1.6, blue2) : dot(x, y, 2.1, ids.size ? gray2 : teal)).join("");
+    }
+  }
   function controls(k, name) {
     switch (k) {
       case "button":
@@ -2352,7 +2477,7 @@ siteTrend|측정점별 THK 추이|Site THK Trend|중심과 가장자리의 지�
     if (Object.hasOwn(processKinds, id)) return processArt(id, value, skin).svg;
     const label = name && name !== p.ko ? esc(name.length > 10 ? name.slice(0, 9) + "…" : name) : "";
     const custom = detailedArt(id, skin, label, value, { rect, dot, t, mid, line, path, repeat: repeat2 });
-    const art = custom ?? tintArt(isEffect(id) ? effectScene(id, value, { rect, dot, t, mid, line, path, tick, picture }) : controls(id, label) ?? menus(id, value) ?? data(id, label) ?? business(id) ?? graphs(id, value) ?? measure(id, value), skin);
+    const art = custom ?? tintArt(isEffect(id) ? effectScene(id, value, { rect, dot, t, mid, line, path, tick, picture }) : workbenchArt(id, value) ?? controls(id, label) ?? menus(id, value) ?? data(id, label) ?? business(id) ?? graphs(id, value) ?? measure(id, value), skin);
     if (!art) throw Error("Missing example " + id);
     const view = sample ? "0 0 216 112" : id === "icon" ? "80 28 56 56" : id === "button" ? "48 32 120 48" : id === "scroll" ? "98 4 20 104" : narrow.has(id) ? "0 28 216 56" : "0 0 216 112";
     const bg = skin === "night" ? rect(0, 0, 216, 112, "#111b30", sample ? 8 : 0) : "";
@@ -2423,10 +2548,174 @@ siteTrend|측정점별 THK 추이|Site THK Trend|중심과 가장자리의 지�
     return stop;
   }
 
+  // src/workbench-demos.js
+  var workbenchDemos = {
+    renamePreview: `<div class="pb-workbench pb-rename">
+    <div class="pb-replace">
+      <label>찾을 글자<input type="text" maxlength="32" value="RAW" autocomplete="off"></label>
+      <label>바꿀 글자<input type="text" maxlength="32" value="THK" autocomplete="off"></label>
+    </div>
+    <table aria-label="예시 파일명 비교"><thead><tr><th>원래 이름</th><th>바뀔 이름</th><th>상태</th></tr></thead><tbody></tbody></table>
+    <div class="pb-tools"><output aria-live="polite"></output><button data-conflict>중복 예시</button><button data-original>초기화</button></div>
+    <small>확장자를 제외한 문자열만 바꿔 봅니다. 실제 파일에는 접근하지 않아요.</small>
+  </div>`,
+    pinColumn: `<div class="pb-workbench pb-pinning">
+    <div class="pb-tools"><label>LOT / WF<select aria-label="LOT와 WF 열 위치">
+      <option value="left">왼쪽 고정</option><option value="right">오른쪽 고정</option><option value="none">고정 해제</option>
+    </select></label><button data-scroll="-1" aria-label="표 왼쪽으로">←</button><button data-scroll="1" aria-label="표 오른쪽으로">→</button></div>
+    <div class="pb-sheet" tabindex="0" role="region" aria-label="합성 계측 기록 가로 스크롤"><table aria-label="웨이퍼 계측 예시"></table></div>
+    <small>화살표 버튼으로 옆 열을 보세요. 표에 초점을 두고 방향키를 눌러도 돼요.</small>
+  </div>`,
+    lasso: `<div class="pb-workbench pb-lasso">
+    <span>아래 그래프에서 점을 둘러 보세요. 선을 놓으면 양 끝이 이어집니다.</span>
+    <div data-lasso aria-hidden="true"></div>
+    <div class="pb-tools"><output aria-live="polite"></output><button data-loop>예시 선택</button><button data-unselect>선택 해제</button></div>
+    <div data-selection></div>
+    <details><summary>목록에서 직접 선택</summary>
+      <div class="pb-wafers">${analysisRows.map((p) => `<label><input type="checkbox" value="${p.key}">${p.label}<span>${p.pressure.toFixed(2)} mTorr</span><span>${p.thk.toFixed(2)} nm</span></label>`).join("")}</div>
+    </details>
+    <small>합성 예시 · 가로축은 압력, 세로축은 평균 막 두께입니다.</small>
+  </div>`
+  };
+  function renameDemo(root) {
+    const [search3, replacement] = root.querySelectorAll("input");
+    const body = root.querySelector("tbody");
+    function render() {
+      const rows2 = renameRows(search3.value, replacement.value);
+      body.replaceChildren();
+      let errors = 0, changes = 0;
+      for (const { before, after, issue } of rows2) {
+        const row2 = body.insertRow();
+        const changed = before !== after;
+        if (issue) errors++;
+        else if (changed) changes++;
+        row2.dataset.status = issue ? "error" : changed ? "changed" : "same";
+        for (const text of [before, after, issue || (changed ? "변경" : "유지")]) row2.insertCell().textContent = text;
+      }
+      root.querySelector("output").value = errors ? "확인 필요 " + errors + "건" : "변경 예정 " + changes + "건";
+    }
+    function preset(value) {
+      search3.value = "RAW";
+      replacement.value = value;
+      render();
+    }
+    root.oninput = render;
+    root.querySelector("[data-conflict]").onclick = () => preset("REF");
+    root.querySelector("[data-original]").onclick = () => preset("THK");
+    render();
+  }
+  function pinDemo(root) {
+    const position = root.querySelector("select"), sheet = root.querySelector(".pb-sheet");
+    const table = sheet.querySelector("table");
+    const [left, right] = root.querySelectorAll("[data-scroll]");
+    const header = table.createTHead().insertRow(), body = table.createTBody();
+    for (const label of ["LOT / WF", "RUN", "챔버", "압력 (mTorr)", "유량 (sccm)", "RF (W)", "THK (nm)"]) {
+      const cell = document.createElement("th");
+      cell.scope = "col";
+      cell.textContent = label;
+      header.append(cell);
+    }
+    for (const p of analysisRows.slice(0, 4)) {
+      const row2 = body.insertRow();
+      for (const text of [p.label, p.run, p.chamber, p.pressure.toFixed(2), p.flow.toFixed(1), p.power.toFixed(1), p.thk.toFixed(2)]) row2.insertCell().textContent = text;
+    }
+    const labels = Array.from(table.rows, (r) => r.cells[0]);
+    function update() {
+      left.disabled = sheet.scrollLeft <= 1;
+      right.disabled = sheet.scrollLeft + sheet.clientWidth >= sheet.scrollWidth - 1;
+    }
+    function pin() {
+      table.dataset.pin = position.value;
+      for (const cell of labels) {
+        cell.className = position.value === "none" ? "" : "pb-pinned";
+        if (position.value === "right") cell.parentNode.append(cell);
+        else cell.parentNode.prepend(cell);
+      }
+      update();
+    }
+    for (const b of [left, right]) b.onclick = () => {
+      sheet.scrollLeft += Number(b.dataset.scroll) * Math.max(64, sheet.clientWidth - 120);
+    };
+    sheet.onscroll = update;
+    position.onchange = pin;
+    pin();
+  }
+  function lassoDemo(root) {
+    const chart = root.querySelector("[data-lasso]"), boxes = root.querySelectorAll("input");
+    const selection = root.querySelector("[data-selection]");
+    let loop, ids, drag;
+    function render() {
+      chart.innerHTML = partArt("lasso", "", true, { loop, ids }, root.closest(".part-browser").dataset.look);
+      root.querySelector("output").value = "선택 " + ids.size + " / " + analysisRows.length + "개";
+      selection.replaceChildren(...analysisRows.filter((p) => ids.has(p.key)).map((p) => {
+        const name = document.createElement("span");
+        name.textContent = p.label;
+        return name;
+      }));
+      if (!ids.size) selection.textContent = "선택한 웨이퍼가 없어요.";
+      for (const box2 of boxes) box2.checked = ids.has(Number(box2.value));
+    }
+    function choose(points) {
+      loop = points;
+      ids = new Set(analysisRows.filter((p) => insideLoop(p, loop)).map((p) => p.key));
+      render();
+    }
+    root.querySelector("[data-unselect]").onclick = () => choose([]);
+    root.querySelector("[data-loop]").onclick = () => choose(exampleLoop);
+    root.onchange = () => {
+      loop = [];
+      ids = new Set([...boxes].filter((b) => b.checked).map((b) => Number(b.value)));
+      render();
+    };
+    root.closest(".pb-demo").addEventListener("stylechange", render);
+    function extend(e) {
+      const { x, y } = new DOMPoint(e.clientX, e.clientY).matrixTransform(drag.inverse);
+      const last = drag.points.at(-1);
+      if (!last || Math.hypot(x - last[0], y - last[1]) >= 0.8) drag.points.push([x, y]);
+    }
+    chart.onpointerdown = (e) => {
+      if (!e.isPrimary || e.button !== 0 || drag) return;
+      chart.setPointerCapture(e.pointerId);
+      drag = { id: e.pointerId, inverse: chart.firstElementChild.getScreenCTM().inverse(), points: [] };
+      extend(e);
+    };
+    chart.onpointermove = (e) => {
+      if (drag?.id !== e.pointerId) return;
+      extend(e);
+      let trace = chart.querySelector("polyline");
+      if (!trace) {
+        trace = document.createElementNS("http://www.w3.org/2000/svg", "polyline");
+        trace.setAttribute("fill", "none");
+        trace.setAttribute("stroke", "#e67917");
+        trace.setAttribute("stroke-width", "1.4");
+        chart.firstElementChild.append(trace);
+        chart.querySelector("polygon")?.remove();
+      }
+      trace.setAttribute("points", drag.points.join(" "));
+    };
+    chart.onpointerup = (e) => {
+      if (drag?.id !== e.pointerId) return;
+      extend(e);
+      const points = drag.points;
+      drag = void 0;
+      if (points.length >= 3) choose(points);
+      else render();
+    };
+    chart.onlostpointercapture = (e) => {
+      if (drag?.id === e.pointerId) {
+        drag = void 0;
+        render();
+      }
+    };
+    choose(exampleLoop);
+  }
+  var mountWorkbench = { renamePreview: renameDemo, pinColumn: pinDemo, lasso: lassoDemo };
+
   // src/new-demos.js
   var look = (el) => el.closest(".part-browser")?.dataset.look;
   var zoneStyle = ([, x, y, w, h]) => `grid-area:${y + 1}/${x + 1}/span ${h}/span ${w}`;
   var extraDemos = {
+    ...workbenchDemos,
     snapLayouts: `<div class="pb-snap-layouts">
     <span>작업 창을 놓을 칸을 고르세요.</span>
     <div class="pb-layout-options">${windowLayouts.map(({ name, zones }, i) => `<div class="pb-zones" role="group" aria-label="${name}">${zones.map(
@@ -2692,6 +2981,7 @@ siteTrend|측정점별 THK 추이|Site THK Trend|중심과 가장자리의 지�
     update();
   }
   function mountExtra(el, id) {
+    if (Object.hasOwn(mountWorkbench, id)) return mountWorkbench[id](el.querySelector(".pb-workbench"));
     if (id === "snapLayouts") return layoutDemo(el.querySelector(".pb-snap-layouts"));
     if (id === "ruleBuilder") return builderDemo(el.querySelector(".pb-builder"));
     if (id === "lineProfile") return profileDemo(el.querySelector(".pb-profile"));
@@ -3086,6 +3376,7 @@ siteTrend|측정점별 THK 추이|Site THK Trend|중심과 가장자리의 지�
           const field = dialog.querySelector(".pb-process select");
           if (field) field.dispatchEvent(new Event("change", { bubbles: true }));
           else dialog.querySelector(".pb-big").innerHTML = partArt(selected.id, "", true, void 0, look2);
+          dialog.querySelector(".pb-demo")?.dispatchEvent(new Event("stylechange"));
         }
       }
       if ("themeToggle" in d) b.innerHTML = themeButton(switchTheme());

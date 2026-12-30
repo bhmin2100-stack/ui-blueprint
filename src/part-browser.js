@@ -265,6 +265,7 @@ export function mountParts(host,{choose,close,startEffects=false,startNew=false,
         const field=dialog.querySelector('.pb-process select')
         if(field)field.dispatchEvent(new Event('change',{bubbles:true}))
         else dialog.querySelector('.pb-big').innerHTML=partArt(selected.id,'',true,undefined,look)
+        dialog.querySelector('.pb-demo')?.dispatchEvent(new Event('stylechange'))
       }
     }
     if('themeToggle'in d)b.innerHTML=themeButton(switchTheme())

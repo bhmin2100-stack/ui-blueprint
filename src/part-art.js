@@ -3,6 +3,7 @@ import {byPart} from './parts.js'
 import {effectScene} from './effect-art.js'
 import {isEffect} from './effects.js'
 import {processArt,processKinds} from './process-art.js'
+import {analysisRows,exampleLoop,insideLoop,renameRows} from './workbench.js'
 import {tintArt,detailedArt} from './skins.js'
 const ink='#25344c', gray='#60718b', edge='#cad5e5', soft='#eef3fa', cloud='#e3ecff',blue='#295be7',violet='#8769df',teal='#18887c',white='#fff'
 const repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('')
@@ -26,6 +27,45 @@ const chip=(x,y,s,w=53)=>rect(x,y,w,22,cloud,6)+t(x+7,y+15,s,10,blue)+cross(x+w-
 const folder=(x,y,c='#91b2ff')=>group(x,y,path('M0 0h6l2 2h8v10H0Z','none',0,c))
 const picture=(x,y,w,h,c='#9ab6fa')=>group(x,y,`<svg width="${w}" height="${h}" viewBox="0 0 180 96" preserveAspectRatio="none">${rect(0,0,180,96,'#e6eeff',3)}${dot(132,24,11,'#ffc461')}${path('M0 80L54 20L95 57L128 37L180 86V96H0Z','none',0,c)}${path('M0 67L31 45L84 82L113 62L180 91V96H0Z','none',0,'#4967af')}</svg>`)
 const listRows=(x,y,n,step,labels,marked=0)=>repeat(n,i=>rect(x,y+i*step,164,step-2,i===marked?cloud:white,4)+t(x+12,y+step-7+i*step,labels[i],10,i===marked?blue:ink))
+function workbenchArt(id,state){
+  if(id==='renamePreview'){
+    const files=renameRows('RAW','THK')
+    return panel(3,3,210,106)+rect(11,11,82,20,soft,4)+search(22,20)+t(36,24,'RAW',10)+
+      path('M101 21h13m-4-4 4 4-4 4',gray,1.3)+rect(123,11,82,20,cloud,4)+
+      t(133,24,'THK',10,blue,700)+tick(192,21,blue)+
+      t(14,45,'원래 이름',8,gray)+t(124,45,'미리보기',8,gray)+
+      files.map(({before,after},i)=>{
+        const y=62+19*i,changed=before!==after
+        return line(12,y-13,204,y-13,soft)+t(14,y,before,10,ink,500)+
+          (changed?path(`M101 ${y-4}h10m-3-3 3 3-3 3`,gray,1.2):'')+
+          (changed?rect(121,y-10,24,13,cloud,3):'')+t(124,y,after,10,changed?blue:gray,changed?700:500)
+      }).join('')
+  }
+  if(id==='pinColumn'){
+    const pin=path('M66 10h7l-1 2v4l2 2h-9l2-2v-4zM69.5 18v4',blue,1.2,cloud)
+    return panel(3,3,210,106)+rect(5,5,206,20,soft,4)+rect(5,5,76,94,cloud,4)+
+      t(12,18,'LOT / WF',9,blue,700)+pin+t(90,18,'RUN',9,gray)+
+      t(161,18,'RF (W)',8,gray,600,'end')+t(203,18,'THK (nm)',8,gray,600,'end')+
+      analysisRows.slice(0,4).map(({label,run,power,thk},i)=>{
+        const y=38+18*i
+        return line(6,y+5,210,y+5,edge,.5)+t(12,y,label,9,ink,650)+t(90,y,run,9,gray)+
+          t(161,y,power.toFixed(1),9,ink,500,'end')+t(203,y,thk.toFixed(2),9,ink,600,'end')
+      }).join('')+line(81,6,81,98,blue,1.3)+row(88,101,116,soft,3)+row(124,101,48,gray,3)
+  }
+  if(id==='lasso'){
+    const loop=state?.loop??exampleLoop
+    const ids=state?.ids??new Set(analysisRows.filter(p=>insideLoop(p,loop)).map(p=>p.key))
+    return panel(2,2,212,108)+t(11,16,'THK (nm)',9,ink,700)+
+      rect(148,6,58,14,cloud,7)+mid(177,16,ids.size+' / '+analysisRows.length+' WF',8,blue,700)+
+      repeat(4,i=>line(30,34+18*i,201,34+18*i,edge,.55)+t(25,37+18*i,104-2*i,8,gray,500,'end'))+
+      repeat(4,i=>mid(49+38*i,102,38+i*2,8,gray)+line(49+38*i,24,49+38*i,90,soft,.65))+
+      t(204,102,'mTorr',8,gray,500,'end')+
+      (loop.length?`<polygon points="${loop.join(' ')}" fill="${blue}" fill-opacity=".10" fill-rule="evenodd" stroke="${blue}" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="3 1.5"/>`:'')+
+      analysisRows.map(({x,y,key})=>ids.has(key)
+        ?dot(x,y,2.8,white,blue)+dot(x,y,1.6,blue)
+        :dot(x,y,2.1,ids.size?gray:teal)).join('')
+  }
+}
 function controls(k,name){
   switch(k){
     case 'button':return rect(50,34,116,44,blue,9)+mid(108,61,name||'저장하기',14,white,650)
@@ -281,7 +321,7 @@ export function partArt(id,name='',sample=false,value,skin='studio'){
   const label=name&&name!==p.ko?esc(name.length>10?name.slice(0,9)+'…':name):''
   const custom=detailedArt(id,skin,label,value,{rect,dot,t,mid,line,path,repeat})
   const art=custom??tintArt(isEffect(id)?effectScene(id,value,{rect,dot,t,mid,line,path,tick,picture}):
-    controls(id,label)??menus(id,value)??data(id,label)??business(id)??graphs(id,value)??measure(id,value),skin)
+    workbenchArt(id,value)??controls(id,label)??menus(id,value)??data(id,label)??business(id)??graphs(id,value)??measure(id,value),skin)
   if(!art)throw Error('Missing example '+id)
   const view=sample?'0 0 216 112':id==='icon'?'80 28 56 56':id==='button'?'48 32 120 48':id==='scroll'?'98 4 20 104':narrow.has(id)?'0 28 216 56':'0 0 216 112'
   const bg=skin==='night'?rect(0,0,216,112,'#111b30',sample?8:0):''

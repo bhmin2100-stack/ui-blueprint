@@ -2,6 +2,16 @@
 
 편집기와 백과사전에는 직접 그린 벡터 그림과 예시 동작을 넣습니다. 아래 자료는 용어와 사용 방식을 살펴본 공개 문서입니다. 프로그램을 열 때 외부 자료를 불러오지 않습니다.
 
+## 2026-12-30
+
+개별 부품 3종을 추가해 전체 144종이 됐습니다. **새로 추가**에서 그림을 눌러 조작해 보거나 필요한 부품만 캔버스로 끌어 놓으세요. 표와 산점도는 같은 합성 웨이퍼 기록을 사용합니다.
+
+| 부품 | 직접 해 보기 | 참고 |
+| --- | --- | --- |
+| 산점도 올가미 선택 · Lasso Selection | 압력과 THK를 나타낸 점들을 둘러 선택하고 LOT·WF 목록을 확인하세요. 목록에서 키보드로 선택을 바꿀 수도 있습니다. | [Matplotlib Lasso Selector](https://matplotlib.org/stable/gallery/widgets/lasso_selector_demo_sgskip.html) |
+| 표 열 고정 · Column Pinning | LOT·WF 열을 왼쪽이나 오른쪽에 고정한 뒤 표를 좌우로 스크롤해 보세요. 고정을 풀고 비교할 수 있습니다. | [MUI X Data Grid](https://mui.com/x/react-data-grid/column-pinning/) |
+| 파일명 일괄 변경 미리보기 · Bulk Rename Preview | 찾을 글자와 바꿀 글자를 입력해 바뀔 이름을 확인하세요. ‘중복 예시’로 이름이 겹치는 경우도 살펴보세요. 실제 파일을 읽거나 바꾸지 않습니다. | [Microsoft PowerToys PowerRename](https://learn.microsoft.com/en-us/windows/powertoys/powerrename) |
+
 ## 2026-12-29
 
 기존 3종에 반도체 공정 분석 부품 12종을 더해 전체 141종이 됐습니다. **NEW**에서 그림을 누르면 예시를 조작할 수 있고, 그림을 캔버스로 끌면 설계도에 추가됩니다.

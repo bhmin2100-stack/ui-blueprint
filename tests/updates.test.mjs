@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import {parts,findParts,byPart} from '../src/parts.js'
 import {recentIds,newIds,newGroup,additions,addedOn} from '../src/updates.js'
 import {maskCount,partArt,windowLayouts,profileRow} from '../src/part-art.js'
+import {analysisRows,exampleLoop,insideLoop,renameRows} from '../src/workbench.js'
 
 test('every addition is dated once and references a real part',()=>{
   const ids=Object.values(additions).flat()
@@ -28,9 +29,32 @@ test('NEW includes seven Korean calendar days, excluding future and expired addi
 test('new examples can be found without knowing their names',()=>{
   for(const [query,id] of [['마우스 없이','keyTips'],['양쪽 리스트','transfer'],['그래프 구간','brush'],
     ['최근 파일 고정','jumpList'],['빠진 항목','errorSummary'],['밝은 부분만','threshold'],
-    ['두 창 나란히','snapLayouts'],['조건 하나라도','ruleBuilder'],['한 줄 밝기','lineProfile']]){
+    ['두 창 나란히','snapLayouts'],['조건 하나라도','ruleBuilder'],['한 줄 밝기','lineProfile'],
+    ['점 동그라미','lasso'],['엑셀 틀 고정','pinColumn'],['파일명 한번에','renamePreview']]){
     assert.ok(findParts({query}).includes(byPart[id]))
   }
+})
+test('freehand selection closes concave loops, includes boundaries and preserves wafer IDs',()=>{
+  const poly=[[0,0],[6,0],[6,6],[3,3],[0,6]]
+  for(const loop of [poly,[...poly].reverse(),[...poly,poly[0]]]){
+    for(const [x,y,result] of [[3,5,false],[1,4,true],[4,4,true],[3,0,true],[6,6,true],[0,3,true],[7,3,false]]){
+      assert.equal(insideLoop({x,y},loop),result)
+    }
+  }
+  assert.equal(insideLoop({x:1,y:0},[[0,0],[2,0]]),false)
+  const selected=analysisRows.filter(p=>insideLoop(p,exampleLoop))
+  assert.equal(selected.length,9)
+  assert.equal(selected[0].label,'L101 / W03')
+  assert.match(partArt('lasso'),/9 \/ 32 WF/)
+  assert.match(partArt('lasso','',true,{loop:[]}),/0 \/ 32 WF/)
+})
+test('filename preview keeps extensions, treats input literally and flags collisions with unchanged files',()=>{
+  const preview=renameRows('RAW','ref')
+  assert.deepEqual(preview.map(p=>p.issue),['중복','','중복'])
+  assert.equal(preview[2].before,preview[2].after)
+  assert.equal(renameRows('RAW','$&')[0].after,'$&_01.csv')
+  for(const search of ['','csv','.*'])assert.ok(renameRows(search,'x').every(p=>p.before===p.after&&!p.issue))
+  for(const replacement of ['','NUL','file?','a/b'])assert.equal(renameRows('RAW_01',replacement)[0].issue,'이름 확인')
 })
 test('snap zones cover the full desktop exactly once in every layout',()=>{
   for(const {zones} of windowLayouts){
