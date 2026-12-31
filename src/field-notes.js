@@ -11,6 +11,7 @@ split|바로 저장과 다른 이름으로 저장을 묶을 때|화살표를 눌
 checks|폴더 아래 파일의 전체 선택과 일부 선택을 구분할 때|일부 선택 상태와 선택 해제를 서로 다르게 보여 줘요.|check tree batchBar
 rating|만족도를 1점부터 5점까지 받을 때|점수를 숫자로도 읽고 선택을 취소할 수 있게 해요.|slider radio segments
 input|프로젝트명처럼 짧은 값을 받을 때|입력 후에도 어떤 칸인지 알 수 있게 이름을 남겨요.|memo combo error
+shortcutEditor|자주 쓰는 명령을 한 손으로 실행하도록 키 조합을 바꿀 때|지정할 때만 키 입력을 받고 기존 명령과 겹치면 명령 이름을 알려 주세요. 적용 전에는 원래 조합을 유지하고 취소와 기본값 복구를 제공해요.|keyTips command toolbar
 find|파일명 일부로 목록을 좁힐 때|검색어를 한 번에 지우고 전체 목록으로 돌아갈 수 있게 해요.|filters combo empty
 number|두께를 0.1mm 단위로 맞출 때|최솟값과 최댓값, 단위와 증감 폭을 밝혀요.|slider input error
 select|정해진 품목이나 부서 중 하나를 고를 때|자주 쓰는 항목 몇 개라면 전부 보이는 선택지가 빨라요.|combo radio multi
@@ -67,6 +68,7 @@ time|작업 시작 시각을 지정할 때|오전·오후 또는 24시간 표기
 gantt|여러 공정의 기간과 겹치는 구간을 볼 때|작업 간 선후 관계와 실제 지연을 구분해요.|timeline schedule steps
 schedule|회의실과 장비 예약 시간을 맞출 때|겹치는 예약과 빈 시간을 분명히 표시해요.|calendar gantt time
 filters|날짜, 상태, 담당자로 조회 범위를 좁힐 때|적용된 조건과 초기화 방법을 함께 보여 줘요.|chips dateRange find
+savedFilters|매일 같은 팀과 상태를 골라 작업 목록을 확인할 때|결과 대신 조건을 저장하고 불러올 때 최신 결과를 보여 줘요. 같은 이름으로 덮어쓰지 않도록 하고 임시 변경과 저장 범위를 알려 주세요.|filters ruleBuilder chips
 chips|필터를 닫아도 적용된 조건을 확인하고 싶을 때|개별 조건 해제와 전체 초기화를 구분해요.|filters multi badge
 path|폴더나 파일 하나를 골라 분석을 시작할 때|긴 경로에서도 파일명과 확장자를 확인할 수 있게 해요.|upload crumb tree
 code|수식이나 설정 파일을 여러 줄로 수정할 때|오류가 발생한 줄과 위치를 알려 줘요.|memo error log
@@ -91,6 +93,7 @@ colorbar|열지도나 이미지의 색을 수치로 읽을 때|단위와 실제 
 legend|여러 선이나 막대가 가리키는 대상을 구분할 때|색 이외에 기호나 선 모양도 함께 써요.|colorbar lineplot stack
 range|긴 파형 중 일부 시간 구간만 살펴볼 때|양쪽 끝의 정확한 숫자와 전체 범위 복원을 제공해요.|slider wave zoom
 viewer|한 장의 사진을 이동하며 원본을 확인할 때|표시 배율이 바뀌어도 원본 비율을 유지해요.|blurUp connected lens
+zProjection|여러 단면에 흩어진 밝은 점이나 어두운 자국을 한 장에서 찾을 때|좌표와 배율이 같은 단면만 겹치고 시작과 끝 번호, 투영 방식을 표시해요. 투영하면 깊이 구분이 사라지므로 원본 단면과 비교할 수 있게 해요.|viewer threshold lineProfile
 thumbs|여러 이미지에서 이전과 다음 장면을 빠르게 고를 때|선택한 장면이 화면 안에 남도록 스크롤해요.|viewer connected overview
 zoom|전체 보기와 원본 크기를 오갈 때|확대의 중심과 현재 배율을 표시해요.|lens overview viewer
 layers|원본, 검출 결과, 주석을 따로 켜고 끌 때|선택 중인 레이어와 보이는 레이어를 구분해요.|switch viewer dropLine

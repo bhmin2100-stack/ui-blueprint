@@ -3,7 +3,8 @@ import {byPart} from './parts.js'
 import {effectScene} from './effect-art.js'
 import {isEffect} from './effects.js'
 import {processArt,processKinds} from './process-art.js'
-import {analysisRows,exampleLoop,insideLoop,renameRows} from './workbench.js'
+import {analysisRows,exampleLoop,insideLoop,renameRows,defaultFilters,taskMatches} from './workbench.js'
+import {slices,methods,projectionValues,projectSlices,planeArt} from './projection.js'
 import {tintArt,detailedArt} from './skins.js'
 const ink='#25344c', gray='#60718b', edge='#cad5e5', soft='#eef3fa', cloud='#e3ecff',blue='#295be7',violet='#8769df',teal='#18887c',white='#fff'
 const repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('')
@@ -28,6 +29,33 @@ const folder=(x,y,c='#91b2ff')=>group(x,y,path('M0 0h6l2 2h8v10H0Z','none',0,c))
 const picture=(x,y,w,h,c='#9ab6fa')=>group(x,y,`<svg width="${w}" height="${h}" viewBox="0 0 180 96" preserveAspectRatio="none">${rect(0,0,180,96,'#e6eeff',3)}${dot(132,24,11,'#ffc461')}${path('M0 80L54 20L95 57L128 37L180 86V96H0Z','none',0,c)}${path('M0 67L31 45L84 82L113 62L180 91V96H0Z','none',0,'#4967af')}</svg>`)
 const listRows=(x,y,n,step,labels,marked=0)=>repeat(n,i=>rect(x,y+i*step,164,step-2,i===marked?cloud:white,4)+t(x+12,y+step-7+i*step,labels[i],10,i===marked?blue:ink))
 function workbenchArt(id,state){
+  if(id==='shortcutEditor'){
+    const cap=(x,w,key)=>rect(x,40,w,31,edge,6)+rect(x,38,w,30,white,6,edge)+mid(x+w/2,57,key,12,ink,650)
+    return panel(5,5,206,102)+t(16,24,'측정 시작',11,ink,700)+t(199,24,'단축키 변경',8,gray,550,'end')+
+      rect(15,31,186,47,soft,7)+cap(27,46,'Ctrl')+mid(82,57,'+',12,gray)+cap(91,47,'Shift')+
+      mid(147,57,'+',12,gray)+cap(156,32,'M')+
+      dot(21,92,6,teal)+tick(21,92)+t(32,95,'사용 가능',9,ink)+
+      rect(155,83,45,18,blue,5)+mid(177.5,95,'적용',9,white,650)
+  }
+  if(id==='savedFilters'){
+    return panel(4,3,208,106)+path('M17 12h9v13l-4.5-3-4.5 3Z',blue,1.4,cloud)+
+      t(33,22,'저장한 조건',11,ink,700)+t(200,22,'＋ 새로 저장',9,blue,650,'end')+
+      line(14,31,202,31)+defaultFilters.map((filter,i)=>{
+        const y=46+i*24,on=i===1
+        return (on?rect(11,y-13,194,22,cloud,5)+tick(23,y-2,blue):'')+
+          t(36,y+1,filter.name,10,on?blue:ink,on?700:500)+
+          t(192,y+1,taskMatches(filter).length+'건',9,on?blue:gray,600,'end')
+      }).join('')
+  }
+  if(id==='zProjection'){
+    const {start,end,method}=projectionValues(state)
+    const result=projectSlices(start,end,method)
+    return panel(2,2,212,108)+t(12,18,'원본  ·  Z'+start,9,ink,650)+
+      rect(124,7,81,15,cloud,5)+mid(164,18,methods[method]+'  ·  Z'+start+'–'+end,9,blue,700)+
+      rect(10,24,84,80,ink,4)+rect(122,24,84,80,ink,4)+
+      planeArt(slices[start-1],14,26,76)+planeArt(result,126,26,76)+
+      path('M100 58l8-4 8 4-8 4Z M100 63l8 4 8-4 M100 68l8 4 8-4',blue,1.3,cloud)
+  }
   if(id==='renamePreview'){
     const files=renameRows('RAW','THK')
     return panel(3,3,210,106)+rect(11,11,82,20,soft,4)+search(22,20)+t(36,24,'RAW',10)+

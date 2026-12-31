@@ -212,16 +212,17 @@ export function mountParts(host,{choose,close,startEffects=false,startNew=false,
       action.disabled=applied.includes(id)
     }
     dialog.querySelector('.pb-prompt').value=request(p)
-    if(Object.hasOwn(processKinds,id))mountProcess(dialog.querySelector('.pb-demo'),id,value=>{
+    function updateSettings(value){
       settings=value
       for(const node of dialog.querySelectorAll('[data-bp-type]'))node.dataset.bpProcess=JSON.stringify(value)
       dialog.querySelector('.pb-prompt').value=request(p)
-    })
+    }
+    if(Object.hasOwn(processKinds,id))mountProcess(dialog.querySelector('.pb-demo'),id,updateSettings)
     else if(live[id])demo(dialog.querySelector('.pb-demo'),id)
     if(!dialog.open)dialog.showModal()
     else dialog.querySelector('[data-back]').focus({preventScroll:true})
     dialog.scrollTop=0
-    if(extraDemos[id])mountExtra(dialog.querySelector('.pb-demo'),id)
+    if(extraDemos[id])mountExtra(dialog.querySelector('.pb-demo'),id,updateSettings)
     if(fx)stopPlayer=startPlayer(dialog,id)
   }
   async function copy(text,btn){

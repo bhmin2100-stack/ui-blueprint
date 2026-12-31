@@ -1,4 +1,5 @@
 // Deterministic example measurements. No file or live equipment connection.
+import {projectionFields} from './projection.js'
 const seq=(n,f)=>Array.from({length:n},(_,i)=>f(i))
 const mean=a=>a.reduce((sum,n)=>sum+n,0)/a.length
 const span=a=>Math.max(...a)-Math.min(...a)
@@ -231,13 +232,16 @@ export function processFields(id,eq=0){
     isMap(id)&&['mode','표현 방식',['실측점 + 보간','실측점만'],0]
   ].filter(Boolean)
 }
+export const settingFields=(id,eq)=>id==='zProjection'?projectionFields:processFields(id,eq)
 export function validSettings(id,value){
-  if(!value||typeof value!=='object'||Array.isArray(value)||!Object.hasOwn(processKinds,id))return false
-  const fields=processFields(id)
-  return Object.entries(value).every(([key,v])=>fields.some(([k,,choices])=>key===k&&Number.isInteger(v)&&v>=0&&v<choices.length))
+  if(!value||typeof value!=='object'||Array.isArray(value))return false
+  const fields=settingFields(id)
+  if(!fields.length)return false
+  const valid=Object.entries(value).every(([key,v])=>fields.some(([k,,choices])=>key===k&&Number.isInteger(v)&&v>=0&&v<choices.length))
+  return valid&&!(id==='zProjection'&&value.first>value.last)
 }
 export function settingText(id,value={},skin){
-  return processFields(id,value.eq).map(([k,label,choices,initial])=>
+  return settingFields(id,value.eq).map(([k,label,choices,initial])=>
     label+' '+choices[k==='mode'&&skin==='classic'?1:value[k]??initial]).join(' · ')
 }
 export function demoForm(id){

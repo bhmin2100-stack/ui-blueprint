@@ -1,5 +1,23 @@
 import {sampleWafers} from './process-art.js'
 
+export const sampleTasks=[
+  ['검수','진행 중','높음','설계'],['정리','진행 중','보통','개발'],
+  ['배포','대기','높음','개발'],['문서','완료','보통','설계']
+]
+export const defaultFilters=[
+  {name:'전체 작업',team:'',status:''},
+  {name:'진행 중인 작업',team:'',status:'진행 중'},
+  {name:'개발팀 대기',team:'개발',status:'대기'}
+]
+export const taskMatches=({team,status})=>sampleTasks.filter(row=>
+  (!team||row[3]===team)&&(!status||row[1]===status))
+
+export const assignedKeys={'Ctrl+F':'찾기','Ctrl+S':'저장','Ctrl+Z':'실행 취소','Ctrl+Shift+S':'다른 이름으로 저장'}
+export function readShortcut(e){
+  if(!e.ctrlKey||e.altKey||e.metaKey||e.isComposing||!/^Key[A-Z]$/.test(e.code))return ''
+  return (e.shiftKey?'Ctrl+Shift+':'Ctrl+')+e.code.at(-1)
+}
+
 // Coordinates in the catalog's 216 by 112 viewBox. Keep the full precision
 // until display so selecting a point doesn't change its measured values.
 export const analysisRows=sampleWafers(0).map(({key,lot,wf,run,chamber,metrics,avg})=>({

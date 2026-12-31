@@ -3,7 +3,7 @@ import {controlArt} from './control-art.js'
 import {effectSpec} from './parts.js'
 import {isEffect} from './effects.js'
 import {skinNote} from './skins.js'
-import {settingText,processKinds} from './process-art.js'
+import {settingText} from './process-art.js'
 import {notes} from './field-notes.js'
 export const escapeText = value => String(value).replace(/[&<>"']/g, ch => ({
   '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'
@@ -58,7 +58,8 @@ export const promptFor = (doc,extension) => isProgram(doc)?
 function instructions(b){
   const ids=new Set(b.effects||[])
   if(b.type==='control'&&isEffect(b.variant))ids.add(b.variant)
-  const process=Object.hasOwn(processKinds,b.variant)?'합성 예시 설정 · '+settingText(b.variant,b.settings,b.skin)+'\n'+notes[b.variant].caution:''
+  const config=b.type==='control'&&settingText(b.variant,b.settings,b.skin)
+  const process=config?'합성 예시 설정 · '+config+'\n'+notes[b.variant].caution:''
   return [b.note,process,b.type==='control'&&'객체 스타일 · '+skinNote(b.skin||'studio'),b.group&&'편집 그룹 '+b.group,...Array.from(ids,id=>'디자인 효과 · '+effectSpec(id))].filter(Boolean).join('\n')
 }
 export function plainSpec(doc,guide){

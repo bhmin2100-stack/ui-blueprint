@@ -304,6 +304,27 @@
 }
 .pb-workbench{display:grid;grid-template-columns:minmax(0,1fr);width:100%;min-width:0;gap:10px;font-size:13px;word-break:keep-all;font-variant-numeric:tabular-nums}
 .pb-workbench small,.pb-lasso [data-selection]{color:var(--muted);font-size:12px}
+.pb-workbench .pb-invalid{color:var(--danger)}
+.pb-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.pb-fields label{display:grid;gap:4px;min-width:0;font-size:12px;color:var(--muted)}
+.pb-fields select{width:100%;font-size:13px;color:var(--ink)}
+.pb-projection .pb-fields{grid-template-columns:repeat(3,minmax(0,1fr))}
+.pb-detail-inner:has(.pb-projection){display:flex;flex-direction:column}
+.pb-detail-inner:has(.pb-projection) :is(.pb-detail-head,.pb-looks,.pb-big){order:-2}
+.pb-detail-inner:has(.pb-projection) :is(h3,.pb-demo){order:-1;margin-top:0}
+.pb-detail-inner:has(.pb-projection) .pb-demo{margin-bottom:14px}
+.pb-detail-inner:has(.pb-projection) .pb-big{flex:none}
+.pb-shortcuts [data-assigned]{padding:3px 10px;border-radius:5px;border:1px solid var(--edge);border-bottom-width:3px;font-weight:650}
+.pb-shortcuts select{flex:1}
+.pb-shortcuts [data-listen][aria-pressed=true]{color:var(--tint);background:var(--light);border-color:var(--tint)}
+.pb-shortcuts [data-apply-keys]:disabled{background:var(--raised);border-color:var(--edge);color:var(--muted)}
+.pb-favorites .pb-tools{display:grid;grid-template-columns:minmax(0,1fr) auto}
+.pb-favorites .pb-tools label{min-width:0;width:100%;white-space:nowrap}
+.pb-favorites select{flex:1;min-width:0;width:100%}
+.pb-favorites [data-matches]{padding:8px 10px;border-radius:6px;color:var(--ink);background:var(--raised);font-size:13px}
+.pb-favorites .pb-save-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px}
+.pb-favorites [aria-invalid=true]{border-color:var(--danger)}
+.pb-favorites input::placeholder{color:var(--muted)}
 .pb-tools{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
 .pb-tools>:first-child{margin-right:auto;font-weight:650}
 .pb-tools button{padding:5px 9px;font-size:12px}

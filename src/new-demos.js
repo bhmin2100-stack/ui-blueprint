@@ -1,5 +1,6 @@
 import {partArt,maskCount,windowLayouts,profileRow} from './part-art.js'
 import {workbenchDemos,mountWorkbench} from './workbench-demos.js'
+import {sampleTasks} from './workbench.js'
 const look=el=>el.closest('.part-browser')?.dataset.look
 
 const zoneStyle=([,x,y,w,h])=>`grid-area:${y+1}/${x+1}/span ${h}/span ${w}`
@@ -83,10 +84,6 @@ function layoutDemo(root){
   choose(root.querySelector('[data-layout="2"][data-zone="1"]'))
 }
 
-const sampleTasks=[
-  ['검수','진행 중','높음','설계'],['정리','진행 중','보통','개발'],
-  ['배포','대기','높음','개발'],['문서','완료','보통','설계']
-]
 const fields=['상태','우선순위','담당팀']
 const choices=fields.map((_,i)=>[...new Set(sampleTasks.map(row=>row[i+1]))])
 function builderDemo(root){
@@ -270,8 +267,8 @@ function maskDemo(root){
   update()
 }
 
-export function mountExtra(el,id){
-  if(Object.hasOwn(mountWorkbench,id))return mountWorkbench[id](el.querySelector('.pb-workbench'))
+export function mountExtra(el,id,updateSettings){
+  if(Object.hasOwn(mountWorkbench,id))return mountWorkbench[id](el.querySelector('.pb-workbench'),updateSettings)
   if(id==='snapLayouts')return layoutDemo(el.querySelector('.pb-snap-layouts'))
   if(id==='ruleBuilder')return builderDemo(el.querySelector('.pb-builder'))
   if(id==='lineProfile')return profileDemo(el.querySelector('.pb-profile'))

@@ -2,6 +2,16 @@
 
 편집기와 백과사전에는 직접 그린 벡터 그림과 예시 동작을 넣습니다. 아래 자료는 용어와 사용 방식을 살펴본 공개 문서입니다. 프로그램을 열 때 외부 자료를 불러오지 않습니다.
 
+## 2026-12-31
+
+개별 부품 3종을 더해 전체 147종이 됐습니다. 백과사전에서 **새로 추가**를 열고 그림을 누르면 조작 예시를 볼 수 있습니다. 조회 조건과 단축키는 예시에서만 사용합니다.
+
+| 부품 | 직접 해 보기 | 참고 |
+| --- | --- | --- |
+| 이미지 Z축 투영 · Z Projection | 합성 검사 이미지 5장에서 단면 범위를 정하고 최대·평균·최소 밝기로 합친 결과를 원본과 비교하세요. 큰 그림을 끌어 놓으면 해당 설정이 설계도와 AI 요청문에 반영됩니다. | [ImageJ Z-functions](https://imagej.net/imaging/z-functions) |
+| 조회 조건 즐겨찾기 · Saved Filter Sets | 팀과 상태를 골라 이름을 붙여 저장하세요. 다른 조건으로 바꾼 뒤 저장한 이름을 선택하면 처음 조건으로 다시 조회합니다. | [Cloudscape Design System](https://cloudscape.design/patterns/general/filter-patterns/saved-filter-sets/) |
+| 단축키 지정기 · Keyboard Shortcut Editor | 키 조합을 입력하거나 목록에서 골라 보세요. 다른 명령과 겹치면 해당 명령을 표시합니다. Windows 설정은 바뀌지 않습니다. | [Microsoft PowerToys](https://learn.microsoft.com/en-us/windows/powertoys/keyboard-manager) · [VS Code](https://code.visualstudio.com/docs/configure/keybindings) |
+
 ## 2026-12-30
 
 개별 부품 3종을 추가해 전체 144종이 됐습니다. **새로 추가**에서 그림을 눌러 조작해 보거나 필요한 부품만 캔버스로 끌어 놓으세요. 표와 산점도는 같은 합성 웨이퍼 기록을 사용합니다.

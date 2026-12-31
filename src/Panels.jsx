@@ -7,7 +7,8 @@ import {partArt} from './part-art'
 import {preview} from './drawing'
 import {newIds,newGroup} from './updates'
 import {arrange} from './editing'
-import {processFields} from './process-art.js'
+import {settingFields} from './process-art.js'
+import {updateProjection} from './projection.js'
 
 const icons={title:Type,text:AlignLeft,table:Table,chart:ChartNoAxesColumn,image:Image,divider:Minus,area:SquareDashed,
   button:SquareMousePointer,switch:ToggleRight,input:TextCursorInput,tree:ListTree,grid:Table,slider:SlidersHorizontal,viewer:Image,bars:ChartNoAxesColumn,find:Search,tabs:PanelsTopLeft,roi:Maximize,property:PanelRight,menubar:Menu,log:Terminal,status:PanelBottom}
@@ -145,7 +146,8 @@ function Multi({items,updateMany,groupSelection,duplicate,remove,reorder}){
 }
 function Properties({doc,b,items,updateMany,edit,finish,duplicate,remove,reorder,openParts}){
   const index=doc.items.indexOf(b), kind=kindOf(b)
-  const fields=processFields(b.variant,b.settings?.eq)
+  const fields=settingFields(b.variant,b.settings?.eq)
+  const projection=b.variant==='zProjection'
   const last=doc.items.length-1
   const height=pageHeight(doc)
   const bottom=height-BOTTOM_MARGIN-b.h
@@ -162,11 +164,15 @@ function Properties({doc,b,items,updateMany,edit,finish,duplicate,remove,reorder
       <label htmlFor="item-name">이름</label>
       <input id="item-name" maxLength={80} placeholder={kind.label} value={b.name} onChange={e=>edit({name:e.target.value},'name')} onBlur={finish}/>
     </div>
-    {!!fields.length&&<Section title="공정 데이터 예시">
+    {!!fields.length&&<Section title={projection?'이미지 투영 예시':'공정 데이터 예시'}>
       <div className="process-options">{fields.map(([key,label,choices,initial])=>{
         const fixed=key==='mode'&&b.skin==='classic'
         return <label key={key}>{label}<select disabled={fixed} value={fixed?1:b.settings?.[key]??initial}
-          onChange={e=>{edit({settings:{...b.settings,[key]:Number(e.target.value)}});e.target.blur()}}>
+          onChange={e=>{
+            const value=Number(e.target.value)
+            edit({settings:projection?updateProjection(b.settings,key,value):{...b.settings,[key]:value}})
+            e.target.blur()
+          }}>
           {choices.map((s,i)=><option value={i} key={i}>{s}</option>)}
         </select></label>
       })}</div>

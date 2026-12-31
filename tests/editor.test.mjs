@@ -48,6 +48,19 @@ test('process settings and styles survive save, reopen, drag and agent handoff',
   assert.throws(()=>readFile(html.replace('"skin":"night"','"skin":"__proto__"')))
   assert.throws(()=>readFile(html.replace('"group":1','"group":-1')))
 })
+test('image projection settings survive placement, HTML round trip and text handoff',()=>{
+  const settings={first:1,last:3,method:1}
+  const tool=paletteItem('control','zProjection','night',settings)
+  const doc={...emptyDoc(),items:[makeBox([],tool,8,8,true)]}
+  const html=exportHTML(doc,'','')
+  assert.deepEqual(readFile(html),doc)
+  for(const text of [html,plainSpec(doc,'')])assert.ok(text.includes('시작 단면 Z2 · 끝 단면 Z4 · 밝기 기준 평균'))
+  for(const bad of [{first:3,last:2},{first:-1},{last:5},{method:3},{method:'max'},{eq:0},{last:1.5}]){
+    assert.equal(paletteItem('control','zProjection','night',bad),null)
+    assert.throws(()=>readFile(html.replace(JSON.stringify(settings),JSON.stringify(bad))))
+  }
+  assert.equal(paletteItem('control','savedFilters','night',settings),null)
+})
 test('independent process parts render synthetic data with consistent values, settings and axes',()=>{
   for(const eq of [0,1]){
     const data=sampleWafers(eq)
