@@ -1,11 +1,13 @@
 import {partArt,maskCount,windowLayouts,profileRow} from './part-art.js'
 import {workbenchDemos,mountWorkbench} from './workbench-demos.js'
 import {sampleTasks} from './workbench.js'
+import {inspectionDemos,mountInspectionDemo} from './inspection-demos.js'
 const look=el=>el.closest('.part-browser')?.dataset.look
 
 const zoneStyle=([,x,y,w,h])=>`grid-area:${y+1}/${x+1}/span ${h}/span ${w}`
 
 export const extraDemos={
+  ...inspectionDemos,
   ...workbenchDemos,
   snapLayouts:`<div class="pb-snap-layouts">
     <span>작업 창을 놓을 칸을 고르세요.</span>
@@ -268,6 +270,7 @@ function maskDemo(root){
 }
 
 export function mountExtra(el,id,updateSettings){
+  if(Object.hasOwn(inspectionDemos,id))return mountInspectionDemo(el.querySelector('.pb-inspect'),id,updateSettings)
   if(Object.hasOwn(mountWorkbench,id))return mountWorkbench[id](el.querySelector('.pb-workbench'),updateSettings)
   if(id==='snapLayouts')return layoutDemo(el.querySelector('.pb-snap-layouts'))
   if(id==='ruleBuilder')return builderDemo(el.querySelector('.pb-builder'))

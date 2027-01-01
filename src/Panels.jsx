@@ -9,6 +9,7 @@ import {newIds,newGroup} from './updates'
 import {arrange} from './editing'
 import {settingFields} from './process-art.js'
 import {updateProjection} from './projection.js'
+import {inspectionFields} from './inspection.js'
 
 const icons={title:Type,text:AlignLeft,table:Table,chart:ChartNoAxesColumn,image:Image,divider:Minus,area:SquareDashed,
   button:SquareMousePointer,switch:ToggleRight,input:TextCursorInput,tree:ListTree,grid:Table,slider:SlidersHorizontal,viewer:Image,bars:ChartNoAxesColumn,find:Search,tabs:PanelsTopLeft,roi:Maximize,property:PanelRight,menubar:Menu,log:Terminal,status:PanelBottom}
@@ -164,7 +165,7 @@ function Properties({doc,b,items,updateMany,edit,finish,duplicate,remove,reorder
       <label htmlFor="item-name">이름</label>
       <input id="item-name" maxLength={80} placeholder={kind.label} value={b.name} onChange={e=>edit({name:e.target.value},'name')} onBlur={finish}/>
     </div>
-    {!!fields.length&&<Section title={projection?'이미지 투영 예시':'공정 데이터 예시'}>
+    {!!fields.length&&<Section title={projection?'이미지 투영 예시':Object.hasOwn(inspectionFields,b.variant)?'예시 설정':'공정 데이터 예시'}>
       <div className="process-options">{fields.map(([key,label,choices,initial])=>{
         const fixed=key==='mode'&&b.skin==='classic'
         return <label key={key}>{label}<select disabled={fixed} value={fixed?1:b.settings?.[key]??initial}

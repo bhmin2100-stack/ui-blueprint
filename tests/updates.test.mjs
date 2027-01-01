@@ -5,6 +5,7 @@ import {recentIds,newIds,newGroup,additions,addedOn} from '../src/updates.js'
 import {maskCount,partArt,windowLayouts,profileRow} from '../src/part-art.js'
 import {analysisRows,exampleLoop,insideLoop,renameRows,readShortcut,defaultFilters,taskMatches} from '../src/workbench.js'
 import {slices,projectSlices,updateProjection} from '../src/projection.js'
+import {paretoData,rangeSummary} from '../src/inspection.js'
 
 test('every addition is dated once and references a real part',()=>{
   const ids=Object.values(additions).flat()
@@ -32,9 +33,33 @@ test('new examples can be found without knowing their names',()=>{
     ['최근 파일 고정','jumpList'],['빠진 항목','errorSummary'],['밝은 부분만','threshold'],
     ['두 창 나란히','snapLayouts'],['조건 하나라도','ruleBuilder'],['한 줄 밝기','lineProfile'],
     ['점 동그라미','lasso'],['엑셀 틀 고정','pinColumn'],['파일명 한번에','renamePreview'],
-    ['단축키 바꾸기','shortcutEditor'],['검색 조건 기억','savedFilters'],['사진 여러 장 합치기','zProjection']]){
+    ['단축키 바꾸기','shortcutEditor'],['검색 조건 기억','savedFilters'],['사진 여러 장 합치기','zProjection'],
+    ['불량 많은 순','pareto'],['엑셀 셀 평균','rangeStats'],['탭 다시 붙이기','tearOff']]){
     assert.ok(findParts({query}).includes(byPart[id]))
   }
+})
+test('Pareto sorting changes with the unit and includes the first category meeting the threshold',()=>{
+  for(const metric of [0,1]){
+    for(let target=0;target<5;target++){
+      const {rows,total,count,covered,threshold}=paretoData({metric,target})
+      assert.equal(rows[0].label,metric?'잔막':'이물')
+      assert.equal(total,metric?500:120)
+      assert.equal(rows.at(-1).percent,100)
+      assert.equal(rows.at(-1).running,total)
+      assert.ok(rows.every((row,i)=>!i||row.amount<=rows[i-1].amount))
+      assert.ok(covered.percent>=threshold&&rows[count-2].percent<threshold)
+      if(threshold===80)assert.equal(count,metric?4:3)
+      if(threshold===100)assert.equal(count,rows.length)
+    }
+  }
+})
+test('cell range summaries support reverse rectangles, blanks and one-cell selections',()=>{
+  assert.deepEqual(rangeSummary({anchor:4,end:0}),rangeSummary())
+  assert.deepEqual(rangeSummary(),{indices:[0,1,3,4],count:3,missing:1,avg:'100.13',min:'99.8',max:'100.4'})
+  assert.equal(rangeSummary({anchor:8,end:0}).avg,'100.58')
+  assert.deepEqual(rangeSummary({anchor:4,end:4}),{indices:[4],count:0,missing:1,avg:'—',min:'—',max:'—'})
+  assert.deepEqual(rangeSummary({anchor:6,end:2}).indices,[0,1,2,3,4,5,6,7,8])
+  assert.equal(rangeSummary({anchor:7,end:7}).avg,'100.80')
 })
 test('shortcut options and saved filter results match their previews',()=>{
   assert.equal(readShortcut({ctrlKey:true,shiftKey:true,code:'KeyM'}),'Ctrl+Shift+M')

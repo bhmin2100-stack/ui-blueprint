@@ -2,6 +2,16 @@
 
 편집기와 백과사전에는 직접 그린 벡터 그림과 예시 동작을 넣습니다. 아래 자료는 용어와 사용 방식을 살펴본 공개 문서입니다. 프로그램을 열 때 외부 자료를 불러오지 않습니다.
 
+## 2027-01-01
+
+개별 부품 3종을 더해 전체 150종이 됐습니다. **새로 추가**에서 부품을 열고 예시를 조작한 다음 큰 그림을 끌어 놓으세요. 차트의 집계 기준과 누적 기준, 표의 선택 범위, 탭 분리 상태가 각각 설계도와 AI 요청문에 반영됩니다. 수치는 모두 합성 데이터입니다.
+
+| 부품 | 직접 해 보기 | 참고 |
+| --- | --- | --- |
+| 파레토 차트 · Pareto Chart | 불량 유형을 발생 건수와 정지 시간 순으로 번갈아 정렬하고 누적 기준에 도달하는 항목 수를 비교하세요. | [ASQ](https://asq.org/quality-resources/pareto) |
+| 선택한 셀 통계 · Cell Range Statistics | THK 표를 드래그하거나 Shift와 방향키로 범위를 바꿔 보세요. 빈칸을 제외한 개수, 평균, 최솟값과 최댓값이 표시됩니다. | [AG Grid 셀 선택](https://www.ag-grid.com/javascript-data-grid/cell-selection/) · [상태 표시줄](https://www.ag-grid.com/javascript-data-grid/status-bar/) |
+| 탭 분리와 합치기 · Tab Tear-Out | 메모 탭을 예시 창 사이로 끌거나 버튼으로 옮겨 보세요. 예시를 닫으면 입력한 메모가 사라집니다. 실제 Windows 창은 열리지 않습니다. | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/apps/develop/ui/controls/tab-view#tab-tear-out) · [Carbon Design System](https://www.carbondesignsystem.com/building-blocks/core/components/tabs/guidelines) |
+
 ## 2026-12-31
 
 개별 부품 3종을 더해 전체 147종이 됐습니다. 백과사전에서 **새로 추가**를 열고 그림을 누르면 조작 예시를 볼 수 있습니다. 조회 조건과 단축키는 예시에서만 사용합니다.

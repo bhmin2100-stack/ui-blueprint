@@ -335,11 +335,11 @@
 .pb-fields label{display:grid;gap:4px;min-width:0;font-size:12px;color:var(--muted)}
 .pb-fields select{width:100%;font-size:13px;color:var(--ink)}
 .pb-projection .pb-fields{grid-template-columns:repeat(3,minmax(0,1fr))}
-.pb-detail-inner:has(.pb-projection){display:flex;flex-direction:column}
-.pb-detail-inner:has(.pb-projection) :is(.pb-detail-head,.pb-looks,.pb-big){order:-2}
-.pb-detail-inner:has(.pb-projection) :is(h3,.pb-demo){order:-1;margin-top:0}
-.pb-detail-inner:has(.pb-projection) .pb-demo{margin-bottom:14px}
-.pb-detail-inner:has(.pb-projection) .pb-big{flex:none}
+.pb-detail-inner:has(.pb-projection,.pb-inspect){display:flex;flex-direction:column}
+.pb-detail-inner:has(.pb-projection,.pb-inspect) :is(.pb-detail-head,.pb-looks,.pb-big){order:-2}
+.pb-detail-inner:has(.pb-projection,.pb-inspect) :is(h3,.pb-demo){order:-1;margin-top:0}
+.pb-detail-inner:has(.pb-projection,.pb-inspect) .pb-demo{margin-bottom:14px}
+.pb-detail-inner:has(.pb-projection,.pb-inspect) .pb-big{flex:none}
 .pb-shortcuts [data-assigned]{padding:3px 10px;border-radius:5px;border:1px solid var(--edge);border-bottom-width:3px;font-weight:650}
 .pb-shortcuts select{flex:1}
 .pb-shortcuts [data-listen][aria-pressed=true]{color:var(--tint);background:var(--light);border-color:var(--tint)}
@@ -358,6 +358,33 @@
 .pb-workbench table{border-collapse:separate;border-spacing:0;text-align:left;font-size:12px;width:100%;background:var(--panel)}
 .pb-workbench :is(td,th){padding:7px 8px;border-bottom:1px solid var(--line)}
 .pb-workbench th{background:var(--raised);font-weight:600}
+.pb-inspect table{border-radius:7px;overflow:hidden}
+.pb-inspect output{font-weight:600}
+.pb-pareto :is(td,th):not(:first-child){text-align:right}
+.pb-pareto tbody th{background:inherit}
+.pb-pareto .pb-cutoff{color:var(--tint);background:var(--light);font-weight:700}
+.pb-pareto .pb-cutoff span{font-size:11px;display:inline-block;margin-left:4px;padding-inline:4px;border:1px solid;border-radius:4px}
+.pb-stats table{text-align:center;table-layout:fixed}
+.pb-stats th:first-child{width:48px}
+.pb-stats table td{padding:0;border:1px solid var(--line)}
+.pb-stats button[data-cell]{width:100%;min-height:36px;touch-action:none;user-select:none;cursor:cell;justify-content:flex-end;padding:5px 9px;border:0;border-radius:0;background:var(--panel)}
+.pb-inspect button[aria-pressed=true]{color:var(--tint);background:var(--light);font-weight:650}
+.pb-stats button[data-cell]:focus{outline:2px solid var(--tint);outline-offset:-2px}
+.pb-desktops{display:grid;grid-template-columns:1.1fr 1fr;gap:8px;min-width:0;padding:2px}
+.pb-window{min-width:0;border-radius:8px;background:var(--panel);border:1px solid var(--line);height:146px}
+.pb-window [hidden]{display:none}
+.pb-window.pb-vacant{display:grid;place-items:center;color:var(--muted);border:1px dashed var(--muted);background:transparent}
+.pb-tab-strip{display:flex;align-items:end;background:var(--raised);padding:4px 4px 0;gap:3px;border-radius:8px 8px 0}
+.pb-tab-strip:empty{display:none}
+.pb-tab-strip button{padding:3px 5px;gap:2px;font-size:12px;border:0;border-bottom:2px solid transparent;border-radius:5px 5px 0 0;min-height:30px}
+.pb-tab-strip button[aria-pressed=true]{border-color:var(--tint)}
+.pb-tab-strip [data-notetab]{cursor:grab;touch-action:none;user-select:none}
+.pb-tab-strip .pb-moving{position:relative;z-index:1;cursor:grabbing;box-shadow:0 3px 10px #1114}
+.pb-window.pb-over{outline:2px solid var(--tint);background:var(--light)}
+.pb-window textarea{width:calc(100% - 12px);margin:6px;padding:6px;resize:none;font-size:12px;height:96px}
+.pb-window [data-readings]>div{display:flex;justify-content:space-between;font-size:12px;padding:7px 8px;border-bottom:1px solid var(--line)}
+.pb-window [data-readings]>div:last-child{border:0}
+.pb-tear .pb-desktops:has(.pb-moving){overflow:clip}
 .pb-replace{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .pb-rename label{display:grid;gap:4px}
 .pb-rename table{table-layout:fixed;overflow-wrap:anywhere}
@@ -385,6 +412,9 @@
 .pb-wafers span{color:var(--muted)}
 @media(max-width:450px){
   .pb-workbench :is(td,th){padding:6px 4px}
+ .pb-stats table td{padding:0}
+ .pb-stats button[data-cell]{padding-inline:6px}
+ .pb-tear .pb-tab-strip button{padding-inline:4px}
   .pb-wafers label{grid-template-columns:auto 1fr auto;gap:3px 7px}
   .pb-wafers span:last-child{grid-column:3}
   .pb-tools button{padding-inline:7px}
@@ -586,6 +616,10 @@ body:has(main.part-browser:empty){color-scheme:light;background:white}
       <h3>창 배치 선택기 <small lang="en">Snap Layouts</small></h3>
       <p>분할 그림에서 칸을 골라 현재 창을 그 위치와 크기에 맞춰요.</p>
     </article><article>
+      <div><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="탭 분리와 합치기" width="100%" height="100%" viewBox="0 0 216 112" font-family="Segoe UI, Malgun Gothic, sans-serif"><rect x="5" y="9" width="121" height="81" rx="6" fill="#17256516" stroke="none"/><rect x="5" y="7" width="121" height="81" rx="7" fill="#fff" stroke="#cad5e5"/><rect x="7" y="9" width="117" height="19" rx="4" fill="#eef3fa" stroke="none"/><rect x="10" y="10" width="40" height="19" rx="4" fill="#fff" stroke="none"/><text x="30" y="23" font-size="9" fill="#182544" font-weight="650" text-anchor="middle">측정값</text><rect x="54" y="11" width="37" height="14" rx="3" fill="#e9edff" stroke="#4956ef" stroke-dasharray="3 2"/><text x="14" y="43" font-size="8" fill="#526582" font-weight="550" text-anchor="start">W01</text><text x="72" y="43" font-size="9" fill="#182544" font-weight="600" text-anchor="end">99.8</text><text x="14" y="59" font-size="8" fill="#526582" font-weight="550" text-anchor="start">W02</text><text x="72" y="59" font-size="9" fill="#182544" font-weight="600" text-anchor="end">100.4</text><text x="14" y="75" font-size="8" fill="#526582" font-weight="550" text-anchor="start">W03</text><text x="72" y="75" font-size="9" fill="#182544" font-weight="600" text-anchor="end">100.0</text><rect x="89" y="38" width="121" height="70" rx="6" fill="#17256516" stroke="none"/><rect x="89" y="36" width="121" height="70" rx="7" fill="#fff" stroke="#cad5e5"/><rect x="91" y="38" width="117" height="19" rx="4" fill="#eef3fa" stroke="none"/><rect x="94" y="39" width="47" height="19" rx="4" fill="#e9edff" stroke="none"/><text x="117" y="52" font-size="9" fill="#4956ef" font-weight="700" text-anchor="middle">메모</text><g transform="translate(198 47)"><path d="M-3 -3l6 6m0-6l-6 6" stroke="#526582" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(101 73)"><text x="0" y="0" font-size="9" fill="#4956ef" font-weight="700" text-anchor="start">W02</text><rect x="26" y="-5" width="50" height="4" rx="2" fill="#cad5e5" stroke="none"/><rect x="0" y="8" width="70" height="4" rx="2" fill="#cad5e5" stroke="none"/><rect x="0" y="20" width="48" height="4" rx="2" fill="#cad5e5" stroke="none"/></g><path d="M96 18Q141 8 152 32m-7-3 7 3 2-8" stroke="#4956ef" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M132 50l2 14 4-4 4 6 3-2-4-6 5-1z" stroke="#182544" stroke-width="1" fill="#fff" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <h3>탭 분리와 합치기 <small lang="en">Tab Tear-Out</small></h3>
+      <p>탭을 밖으로 끌어 별도 창에서 보고 다시 원래 창으로 옮겨요.</p>
+    </article><article>
       <div><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="하단 상태 표시줄" width="100%" height="100%" viewBox="0 0 216 112" font-family="Segoe UI, Malgun Gothic, sans-serif"><rect x="4" y="42" width="208" height="28" rx="5" fill="#eef3fa" stroke="none"/><circle cx="16" cy="56" r="4" fill="#008678" stroke="none"/><text x="25" y="60" font-size="10" fill="#182544" font-weight="550" text-anchor="start">준비</text><text x="88" y="60" font-size="10" fill="#526582" font-weight="550" text-anchor="start">X 24  Y 80</text><text x="175" y="60" font-size="10" fill="#182544" font-weight="550" text-anchor="start">100%</text></svg></div>
       <h3>하단 상태 표시줄 <small lang="en">Status Bar</small></h3>
       <p>화면 아래에 상태와 좌표를 표시해요.</p>
@@ -597,15 +631,15 @@ body:has(main.part-browser:empty){color-scheme:light;background:white}
       <div><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="도킹 패널" width="100%" height="100%" viewBox="0 0 216 112" font-family="Segoe UI, Malgun Gothic, sans-serif"><rect x="14" y="6" width="188" height="100" rx="7" fill="#fff" stroke="#cad5e5"/><rect x="18" y="10" width="178" height="92" rx="4" fill="#eef3fa" stroke="none"/><rect x="104" y="9" width="94" height="94" rx="3" fill="#fff" stroke="#cad5e5"/><text x="112" y="25" font-size="10" fill="#182544" font-weight="550" text-anchor="start">세부 설정</text><g transform="translate(188 21)"><path d="M-3 -3l6 6m0-6l-6 6" stroke="#526582" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g><rect x="112" y="38" width="64" height="5" rx="2" fill="#cad5e5" stroke="none"/><rect x="112" y="55" width="55" height="5" rx="2" fill="#cad5e5" stroke="none"/><rect x="112" y="72" width="46" height="5" rx="2" fill="#cad5e5" stroke="none"/><path d="M166 17h8l-2 4 3 3h-10l3-3-2-4m4 7v4" stroke="#4956ef" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
       <h3>도킹 패널 <small lang="en">Dock Panel</small></h3>
       <p>도구 창을 화면 가장자리에 붙여요.</p>
-    </article><article>
-      <div><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="속성창" width="100%" height="100%" viewBox="0 0 216 112" font-family="Segoe UI, Malgun Gothic, sans-serif"><rect x="30" y="4" width="156" height="104" rx="7" fill="#fff" stroke="#cad5e5"/><text x="42" y="21" font-size="12" fill="#182544" font-weight="550" text-anchor="start">속성</text><path d="M108 30L108 107" stroke="#cad5e5" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 29L186 29" stroke="#cad5e5" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="42" y="42" font-size="10" fill="#526582" font-weight="550" text-anchor="start">너비</text><text x="119" y="42" font-size="10" fill="#182544" font-weight="550" text-anchor="start">320 px</text><path d="M30 48L186 48" stroke="#cad5e5" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="42" y="61" font-size="10" fill="#526582" font-weight="550" text-anchor="start">높이</text><text x="119" y="61" font-size="10" fill="#182544" font-weight="550" text-anchor="start">240 px</text><path d="M30 67L186 67" stroke="#cad5e5" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="42" y="80" font-size="10" fill="#526582" font-weight="550" text-anchor="start">배율</text><text x="119" y="80" font-size="10" fill="#182544" font-weight="550" text-anchor="start">100%</text><path d="M30 86L186 86" stroke="#cad5e5" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="42" y="99" font-size="10" fill="#526582" font-weight="550" text-anchor="start">잠금</text><text x="119" y="99" font-size="10" fill="#182544" font-weight="550" text-anchor="start">해제</text></svg></div>
-      <h3>속성창 <small lang="en">Property Grid</small></h3>
-      <p>선택한 대상의 설정값을 표로 편집해요.</p>
     </article></div>
   </section><section>
     <header><small>블루프린트　/　디자인 객체 백과사전</small><small>07　/　22</small></header>
     <h2>창과 패널</h2>
     <div class="ref-list"><article>
+      <div><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="속성창" width="100%" height="100%" viewBox="0 0 216 112" font-family="Segoe UI, Malgun Gothic, sans-serif"><rect x="30" y="4" width="156" height="104" rx="7" fill="#fff" stroke="#cad5e5"/><text x="42" y="21" font-size="12" fill="#182544" font-weight="550" text-anchor="start">속성</text><path d="M108 30L108 107" stroke="#cad5e5" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 29L186 29" stroke="#cad5e5" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="42" y="42" font-size="10" fill="#526582" font-weight="550" text-anchor="start">너비</text><text x="119" y="42" font-size="10" fill="#182544" font-weight="550" text-anchor="start">320 px</text><path d="M30 48L186 48" stroke="#cad5e5" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="42" y="61" font-size="10" fill="#526582" font-weight="550" text-anchor="start">높이</text><text x="119" y="61" font-size="10" fill="#182544" font-weight="550" text-anchor="start">240 px</text><path d="M30 67L186 67" stroke="#cad5e5" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="42" y="80" font-size="10" fill="#526582" font-weight="550" text-anchor="start">배율</text><text x="119" y="80" font-size="10" fill="#182544" font-weight="550" text-anchor="start">100%</text><path d="M30 86L186 86" stroke="#cad5e5" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="42" y="99" font-size="10" fill="#526582" font-weight="550" text-anchor="start">잠금</text><text x="119" y="99" font-size="10" fill="#182544" font-weight="550" text-anchor="start">해제</text></svg></div>
+      <h3>속성창 <small lang="en">Property Grid</small></h3>
+      <p>선택한 대상의 설정값을 표로 편집해요.</p>
+    </article><article>
       <div><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="그룹 상자" width="100%" height="100%" viewBox="0 0 216 112" font-family="Segoe UI, Malgun Gothic, sans-serif"><rect x="20" y="17" width="176" height="81" rx="7" fill="#fff" stroke="#cad5e5"/><rect x="29" y="7" width="70" height="20" rx="0" fill="#fff" stroke="none"/><text x="34" y="21" font-size="11" fill="#182544" font-weight="550" text-anchor="start">표시 옵션</text><rect x="40" y="37" width="16" height="16" rx="4" fill="#4956ef" stroke="#4956ef"/><g transform="translate(48 45)"><path d="M-4 0l3 3 5-6" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g><text x="67" y="50" font-size="11" fill="#182544" font-weight="550" text-anchor="start">눈금 표시</text><rect x="40" y="66" width="16" height="16" rx="4" fill="#fff" stroke="#cad5e5"/><text x="67" y="79" font-size="11" fill="#182544" font-weight="550" text-anchor="start">가이드 표시</text></svg></div>
       <h3>그룹 상자 <small lang="en">Group Box</small></h3>
       <p>관련 설정을 테두리와 제목으로 묶어요.</p>
@@ -634,6 +668,10 @@ body:has(main.part-browser:empty){color-scheme:light;background:white}
       <h3>데이터 표 <small lang="en">Data Grid</small></h3>
       <p>행과 열로 데이터를 정렬하고 선택해요.</p>
     </article><article>
+      <div><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="선택한 셀 통계" width="100%" height="100%" viewBox="0 0 216 112" font-family="Segoe UI, Malgun Gothic, sans-serif"><rect x="2" y="2" width="212" height="108" rx="7" fill="#fff" stroke="#cad5e5"/><rect x="7" y="7" width="202" height="17" rx="4" fill="#eef3fa" stroke="none"/><text x="11" y="19" font-size="8" fill="#526582" font-weight="650" text-anchor="start">THK (nm)</text><text x="77" y="19" font-size="8.4" fill="#182544" font-weight="550" text-anchor="middle">중심</text><text x="128" y="19" font-size="8.4" fill="#182544" font-weight="550" text-anchor="middle">중간</text><text x="179" y="19" font-size="8.4" fill="#182544" font-weight="550" text-anchor="middle">가장자리</text><text x="13" y="38" font-size="9" fill="#526582" font-weight="600" text-anchor="start">W01</text><text x="13" y="55" font-size="9" fill="#526582" font-weight="600" text-anchor="start">W02</text><text x="13" y="72" font-size="9" fill="#526582" font-weight="600" text-anchor="start">W03</text><path d="M9 43L207 43" stroke="#cad5e5" stroke-width="0.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 60L207 60" stroke="#cad5e5" stroke-width="0.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="52" y="26" width="102" height="34" rx="2" fill="#e9edff" stroke="#4956ef"/><text x="96" y="38" font-size="9.3" fill="#4956ef" font-weight="600" text-anchor="end">99.8</text><text x="147" y="38" font-size="9.3" fill="#4956ef" font-weight="600" text-anchor="end">100.2</text><text x="198" y="38" font-size="9.3" fill="#182544" font-weight="600" text-anchor="end">100.6</text><text x="96" y="55" font-size="9.3" fill="#4956ef" font-weight="600" text-anchor="end">100.4</text><text x="147" y="55" font-size="9.3" fill="#4956ef" font-weight="600" text-anchor="end">—</text><text x="198" y="55" font-size="9.3" fill="#182544" font-weight="600" text-anchor="end">101.2</text><text x="96" y="72" font-size="9.3" fill="#182544" font-weight="600" text-anchor="end">100.0</text><text x="147" y="72" font-size="9.3" fill="#182544" font-weight="600" text-anchor="end">100.8</text><text x="198" y="72" font-size="9.3" fill="#182544" font-weight="600" text-anchor="end">101.6</text><rect x="151" y="57" width="5" height="5" rx="1" fill="#4956ef" stroke="#fff"/><rect x="7" y="82" width="202" height="23" rx="4" fill="#eef3fa" stroke="none"/><text x="12" y="96" font-size="8.2" fill="#526582" font-weight="550" text-anchor="start">3개 · 빈칸 1</text><text x="108" y="96" font-size="9" fill="#4956ef" font-weight="700" text-anchor="middle">평균 100.13</text><text x="204" y="96" font-size="8.1" fill="#182544" font-weight="600" text-anchor="end">99.8 – 100.4</text></svg></div>
+      <h3>선택한 셀 통계 <small lang="en">Cell Range Statistics</small></h3>
+      <p>표에서 숫자를 쓸어 선택하면 유효한 값의 개수와 평균, 최솟값, 최댓값을 바로 보여 줘요.</p>
+    </article><article>
       <div><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="표 열 고정" width="100%" height="100%" viewBox="0 0 216 112" font-family="Segoe UI, Malgun Gothic, sans-serif"><rect x="3" y="3" width="210" height="106" rx="7" fill="#fff" stroke="#cad5e5"/><rect x="5" y="5" width="206" height="20" rx="4" fill="#eef3fa" stroke="none"/><rect x="5" y="5" width="76" height="94" rx="4" fill="#e9edff" stroke="none"/><text x="12" y="18" font-size="9" fill="#4956ef" font-weight="700" text-anchor="start">LOT / WF</text><path d="M66 10h7l-1 2v4l2 2h-9l2-2v-4zM69.5 18v4" stroke="#4956ef" stroke-width="1.2" fill="#e9edff" stroke-linecap="round" stroke-linejoin="round"/><text x="90" y="18" font-size="9" fill="#526582" font-weight="550" text-anchor="start">RUN</text><text x="161" y="18" font-size="8" fill="#526582" font-weight="600" text-anchor="end">RF (W)</text><text x="203" y="18" font-size="8" fill="#526582" font-weight="600" text-anchor="end">THK (nm)</text><path d="M6 43L210 43" stroke="#cad5e5" stroke-width="0.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="12" y="38" font-size="9" fill="#182544" font-weight="650" text-anchor="start">L101 / W01</text><text x="90" y="38" font-size="9" fill="#526582" font-weight="550" text-anchor="start">R101</text><text x="161" y="38" font-size="9" fill="#182544" font-weight="500" text-anchor="end">304.0</text><text x="203" y="38" font-size="9" fill="#182544" font-weight="600" text-anchor="end">100.56</text><path d="M6 61L210 61" stroke="#cad5e5" stroke-width="0.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="12" y="56" font-size="9" fill="#182544" font-weight="650" text-anchor="start">L101 / W02</text><text x="90" y="56" font-size="9" fill="#526582" font-weight="550" text-anchor="start">R102</text><text x="161" y="56" font-size="9" fill="#182544" font-weight="500" text-anchor="end">297.3</text><text x="203" y="56" font-size="9" fill="#182544" font-weight="600" text-anchor="end">99.59</text><path d="M6 79L210 79" stroke="#cad5e5" stroke-width="0.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="12" y="74" font-size="9" fill="#182544" font-weight="650" text-anchor="start">L101 / W03</text><text x="90" y="74" font-size="9" fill="#526582" font-weight="550" text-anchor="start">R103</text><text x="161" y="74" font-size="9" fill="#182544" font-weight="500" text-anchor="end">292.2</text><text x="203" y="74" font-size="9" fill="#182544" font-weight="600" text-anchor="end">101.47</text><path d="M6 97L210 97" stroke="#cad5e5" stroke-width="0.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="12" y="92" font-size="9" fill="#182544" font-weight="650" text-anchor="start">L101 / W04</text><text x="90" y="92" font-size="9" fill="#526582" font-weight="550" text-anchor="start">R104</text><text x="161" y="92" font-size="9" fill="#182544" font-weight="500" text-anchor="end">300.1</text><text x="203" y="92" font-size="9" fill="#182544" font-weight="600" text-anchor="end">100.70</text><path d="M81 6L81 98" stroke="#4956ef" stroke-width="1.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="88" y="101" width="116" height="3" rx="2" fill="#eef3fa" stroke="none"/><rect x="124" y="101" width="48" height="3" rx="2" fill="#526582" stroke="none"/></svg></div>
       <h3>표 열 고정 <small lang="en">Column Pinning</small></h3>
       <p>표를 옆으로 밀어도 기준 열을 왼쪽이나 오른쪽에 남겨 둬요.</p>
@@ -653,15 +691,15 @@ body:has(main.part-browser:empty){color-scheme:light;background:white}
       <div><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="목록 상자" width="100%" height="100%" viewBox="0 0 216 112" font-family="Segoe UI, Malgun Gothic, sans-serif"><rect x="14" y="6" width="188" height="100" rx="7" fill="#fff" stroke="#cad5e5"/><rect x="26" y="12" width="164" height="21" rx="4" fill="#fff" stroke="none"/><text x="38" y="28" font-size="10" fill="#182544" font-weight="550" text-anchor="start">원본 파일</text><rect x="26" y="35" width="164" height="21" rx="4" fill="#e9edff" stroke="none"/><text x="38" y="51" font-size="10" fill="#4956ef" font-weight="550" text-anchor="start">분석 결과</text><rect x="26" y="58" width="164" height="21" rx="4" fill="#fff" stroke="none"/><text x="38" y="74" font-size="10" fill="#182544" font-weight="550" text-anchor="start">내보내기</text><rect x="26" y="81" width="164" height="21" rx="4" fill="#fff" stroke="none"/><text x="38" y="97" font-size="10" fill="#182544" font-weight="550" text-anchor="start">보관함</text></svg></div>
       <h3>목록 상자 <small lang="en">List Box</small></h3>
       <p>나열된 항목 중 원하는 행을 선택해요.</p>
+    </article><article>
+      <div><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="정보 카드" width="100%" height="100%" viewBox="0 0 216 112" font-family="Segoe UI, Malgun Gothic, sans-serif"><rect x="14" y="6" width="188" height="100" rx="7" fill="#fff" stroke="#cad5e5"/><rect x="27" y="20" width="30" height="30" rx="6" fill="#e9edff" stroke="none"/><g transform="translate(34 29)"><path d="M0 0h6l2 2h8v10H0Z" stroke="none" stroke-width="0" fill="#4956ef" stroke-linecap="round" stroke-linejoin="round"/></g><text x="67" y="33" font-size="12" fill="#182544" font-weight="550" text-anchor="start">분석 프로젝트</text><text x="67" y="48" font-size="10" fill="#526582" font-weight="550" text-anchor="start">파일 12개</text><rect x="28" y="67" width="152" height="5" rx="2" fill="#cad5e5" stroke="none"/><rect x="28" y="81" width="102" height="5" rx="2" fill="#cad5e5" stroke="none"/></svg></div>
+      <h3>정보 카드 <small lang="en">Card</small></h3>
+      <p>한 대상의 이름과 요약을 묶어요.</p>
     </article></div>
   </section><section>
     <header><small>블루프린트　/　디자인 객체 백과사전</small><small>09　/　22</small></header>
     <h2>표와 목록</h2>
     <div class="ref-list"><article>
-      <div><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="정보 카드" width="100%" height="100%" viewBox="0 0 216 112" font-family="Segoe UI, Malgun Gothic, sans-serif"><rect x="14" y="6" width="188" height="100" rx="7" fill="#fff" stroke="#cad5e5"/><rect x="27" y="20" width="30" height="30" rx="6" fill="#e9edff" stroke="none"/><g transform="translate(34 29)"><path d="M0 0h6l2 2h8v10H0Z" stroke="none" stroke-width="0" fill="#4956ef" stroke-linecap="round" stroke-linejoin="round"/></g><text x="67" y="33" font-size="12" fill="#182544" font-weight="550" text-anchor="start">분석 프로젝트</text><text x="67" y="48" font-size="10" fill="#526582" font-weight="550" text-anchor="start">파일 12개</text><rect x="28" y="67" width="152" height="5" rx="2" fill="#cad5e5" stroke="none"/><rect x="28" y="81" width="102" height="5" rx="2" fill="#cad5e5" stroke="none"/></svg></div>
-      <h3>정보 카드 <small lang="en">Card</small></h3>
-      <p>한 대상의 이름과 요약을 묶어요.</p>
-    </article><article>
       <div><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="칸반 보드" width="100%" height="100%" viewBox="0 0 216 112" font-family="Segoe UI, Malgun Gothic, sans-serif"><rect x="3" y="6" width="66" height="100" rx="6" fill="#eef3fa" stroke="none"/><text x="36" y="22" font-size="10" fill="#182544" font-weight="550" text-anchor="middle">대기</text><rect x="7" y="30" width="58" height="29" rx="4" fill="#fff" stroke="#cad5e5"/><rect x="13" y="37" width="24" height="4" rx="2" fill="#4956ef" stroke="none"/><rect x="13" y="47" width="42" height="4" rx="2" fill="#cad5e5" stroke="none"/><rect x="7" y="64" width="58" height="29" rx="4" fill="#fff" stroke="#cad5e5"/><rect x="13" y="71" width="24" height="4" rx="2" fill="#4956ef" stroke="none"/><rect x="13" y="81" width="42" height="4" rx="2" fill="#cad5e5" stroke="none"/><rect x="74" y="6" width="66" height="100" rx="6" fill="#eef3fa" stroke="none"/><text x="107" y="22" font-size="10" fill="#182544" font-weight="550" text-anchor="middle">진행</text><rect x="78" y="30" width="58" height="29" rx="4" fill="#fff" stroke="#cad5e5"/><rect x="84" y="37" width="24" height="4" rx="2" fill="#8769df" stroke="none"/><rect x="84" y="47" width="42" height="4" rx="2" fill="#cad5e5" stroke="none"/><rect x="145" y="6" width="66" height="100" rx="6" fill="#eef3fa" stroke="none"/><text x="178" y="22" font-size="10" fill="#182544" font-weight="550" text-anchor="middle">완료</text><rect x="149" y="30" width="58" height="29" rx="4" fill="#fff" stroke="#cad5e5"/><rect x="155" y="37" width="24" height="4" rx="2" fill="#008678" stroke="none"/><rect x="155" y="47" width="42" height="4" rx="2" fill="#cad5e5" stroke="none"/><rect x="149" y="64" width="58" height="29" rx="4" fill="#fff" stroke="#cad5e5"/><rect x="155" y="71" width="24" height="4" rx="2" fill="#008678" stroke="none"/><rect x="155" y="81" width="42" height="4" rx="2" fill="#cad5e5" stroke="none"/></svg></div>
       <h3>칸반 보드 <small lang="en">Kanban Board</small></h3>
       <p>작업 카드를 진행 단계별로 분류해요.</p>
@@ -865,11 +903,7 @@ body:has(main.part-browser:empty){color-scheme:light;background:white}
       <div><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="파형 보기" width="100%" height="100%" viewBox="0 0 216 112" font-family="Segoe UI, Malgun Gothic, sans-serif"><path d="M18 16L199 16" stroke="#dbe4ef" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 42L199 42" stroke="#dbe4ef" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 68L199 68" stroke="#dbe4ef" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 94L199 94" stroke="#dbe4ef" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 16L18 94" stroke="#eef3fa" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M43 16L43 94" stroke="#eef3fa" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M68 16L68 94" stroke="#eef3fa" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M93 16L93 94" stroke="#eef3fa" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M118 16L118 94" stroke="#eef3fa" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M143 16L143 94" stroke="#eef3fa" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M168 16L168 94" stroke="#eef3fa" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M193 16L193 94" stroke="#eef3fa" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 55L19 55.0L20 55.5L21 56.8L22 58.8L23 61.0L24 62.9L25 64.0L26 64.1L27 62.7L28 59.8L29 55.6L30 50.5L31 45.0L32 39.8L33 35.5L34 32.8L35 32.2L36 34.0L37 38.3L38 44.7L39 52.7L40 61.5L41 70.3L42 78.2L43 84.1L44 87.4L45 87.6L46 84.5L47 78.4L48 69.8L49 59.4L50 48.4L51 37.7L52 28.6L53 22.0L54 18.5L55 18.5L56 22.1L57 28.9L58 38.1L59 48.9L60 60.2L61 70.8L62 79.6L63 85.9L64 89.0L65 88.7L66 85.2L67 79.0L68 70.7L69 61.4L70 51.9L71 43.3L72 36.4L73 31.8L74 29.7L75 30.3L76 33.2L77 37.9L78 43.8L79 50.1L80 56.1L81 61.1L82 64.8L83 66.8L84 67.1L85 66.1L86 64.0L87 61.3L88 58.6L89 56.4L90 54.9L91 54.5L92 54.9L93 56.2L94 57.9L95 59.7L96 60.9L97 61.4L98 60.6L99 58.6L100 55.3L101 51.1L102 46.4L103 41.8L104 38.0L105 35.5L106 34.9L107 36.4L108 40.2L109 46.0L110 53.3L111 61.5L112 69.8L113 77.1L114 82.6L115 85.7L116 85.9L117 83.0L118 77.1L119 68.7L120 58.6L121 47.9L122 37.5L123 28.6L124 22.1L125 18.7L126 18.8L127 22.5L128 29.3L129 38.7L130 49.6L131 61.0L132 71.7L133 80.6L134 87.0L135 90.1L136 89.8L137 86.1L138 79.6L139 71.0L140 61.1L141 51.2L142 42.0L143 34.7L144 29.7L145 27.5L146 28.0L147 31.2L148 36.3L149 42.8L150 49.9L151 56.7L152 62.5L153 66.9L154 69.4L155 70.1L156 69.1L157 66.8L158 63.7L159 60.3L160 57.2L161 54.8L162 53.3L163 52.9L164 53.5L165 54.8L166 56.4L167 57.8L168 58.7L169 58.6L170 57.4L171 55.0L172 51.7L173 47.9L174 44.0L175 40.6L176 38.3L177 37.6L178 38.9L179 42.2L180 47.3L181 53.9L182 61.4L183 69.0L184 75.8L185 81.0L186 83.9L187 84.0L188 81.2L189 75.6L190 67.6L191 57.9L192 47.5L193 37.5L194 28.9L195 22.6L196 19.3L197 19.5L198 23.1" stroke="#4956ef" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
       <h3>파형 보기 <small lang="en">Waveform</small></h3>
       <p>연속 신호의 진폭과 주기를 봐요.</p>
-    </article></div>
-  </section><section>
-    <header><small>블루프린트　/　디자인 객체 백과사전</small><small>16　/　22</small></header>
-    <h2>데이터 분석</h2>
-    <div class="ref-list"><article>
+    </article><article>
       <div><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="거품 차트" width="100%" height="100%" viewBox="0 0 216 112" font-family="Segoe UI, Malgun Gothic, sans-serif"><path d="M18 16L199 16" stroke="#dbe4ef" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 42L199 42" stroke="#dbe4ef" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 68L199 68" stroke="#dbe4ef" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 94L199 94" stroke="#dbe4ef" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="34" cy="84" r="5" fill="#009e97c9" stroke="none"/><circle cx="81" cy="56.099138830731306" r="12" fill="#4956efbf" stroke="none"/><circle cx="128" cy="63.91509045353317" r="6" fill="#4956efbf" stroke="none"/><circle cx="175" cy="16.114736930607556" r="13" fill="#009e97c9" stroke="none"/><circle cx="73" cy="75.82029791017514" r="7" fill="#4956efbf" stroke="none"/><circle cx="120" cy="55.2853473277273" r="14" fill="#4956efbf" stroke="none"/><circle cx="167" cy="20.645075919467395" r="8" fill="#009e97c9" stroke="none"/><circle cx="65" cy="88.20936509948181" r="15" fill="#4956efbf" stroke="none"/><circle cx="112" cy="42.27714236534408" r="9" fill="#4956efbf" stroke="none"/><circle cx="159" cy="39.32541272387981" r="16" fill="#009e97c9" stroke="none"/></svg></div>
       <h3>거품 차트 <small lang="en">Bubble Chart</small></h3>
       <p>점의 크기로 세 번째 값을 나타내요.</p>
@@ -877,6 +911,14 @@ body:has(main.part-browser:empty){color-scheme:light;background:white}
       <div><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="관리도" width="100%" height="100%" viewBox="0 0 216 112" font-family="Segoe UI, Malgun Gothic, sans-serif"><path d="M18 16L199 16" stroke="#dbe4ef" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 42L199 42" stroke="#dbe4ef" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 68L199 68" stroke="#dbe4ef" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 94L199 94" stroke="#dbe4ef" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 29L199 29" stroke="#dc7850" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 79L199 79" stroke="#dc7850" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 50L46 40 72 61 106 21 127 37 151 65 174 49 197 56" stroke="#4956ef" stroke-width="2.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="106" cy="21" r="4" fill="#db552f" stroke="none"/></svg></div>
       <h3>관리도 <small lang="en">Control Chart</small></h3>
       <p>측정값이 관리 한계를 벗어났는지 봐요.</p>
+    </article></div>
+  </section><section>
+    <header><small>블루프린트　/　디자인 객체 백과사전</small><small>16　/　22</small></header>
+    <h2>데이터 분석</h2>
+    <div class="ref-list"><article>
+      <div><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="파레토 차트" width="100%" height="100%" viewBox="0 0 216 112" font-family="Segoe UI, Malgun Gothic, sans-serif"><rect x="2" y="2" width="212" height="108" rx="7" fill="#fff" stroke="#cad5e5"/><text x="11" y="16" font-size="9" fill="#182544" font-weight="700" text-anchor="start">발생 (건)</text><rect x="60" y="6" width="92" height="14" rx="6" fill="#e9edff" stroke="none"/><text x="106" y="16" font-size="8.5" fill="#4956ef" font-weight="700" text-anchor="middle">상위 3개 · 85.0%</text><path d="M160 13L172 13" stroke="#008678" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="166" cy="13" r="2.4" fill="#fff" stroke="#008678"/><text x="204" y="16" font-size="9" fill="#008678" font-weight="700" text-anchor="end">누적 %</text><path d="M25 87L187 87" stroke="#cad5e5" stroke-width="0.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="21" y="89.6" font-size="7.5" fill="#526582" font-weight="500" text-anchor="end">0</text><text x="191" y="89.6" font-size="7.5" fill="#526582" font-weight="550" text-anchor="start">0</text><path d="M25 57L187 57" stroke="#cad5e5" stroke-width="0.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="21" y="59.6" font-size="7.5" fill="#526582" font-weight="500" text-anchor="end">60</text><text x="191" y="59.6" font-size="7.5" fill="#526582" font-weight="550" text-anchor="start">50</text><path d="M25 27L187 27" stroke="#cad5e5" stroke-width="0.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="21" y="29.6" font-size="7.5" fill="#526582" font-weight="500" text-anchor="end">120</text><text x="191" y="29.6" font-size="7.5" fill="#526582" font-weight="550" text-anchor="start">100</text><path d="M25 39H187" stroke="#526582" stroke-dasharray="2 2" stroke-width=".7"/><text x="191" y="41.5" font-size="7.5" fill="#4956ef" font-weight="700" text-anchor="start">80</text><rect x="30" y="55" width="20" height="32" rx="2" fill="#4956ef" stroke="none"/><text x="40" y="101" font-size="8.2" fill="#182544" font-weight="700" text-anchor="middle">이물</text><rect x="63" y="76" width="20" height="11" rx="2" fill="#4956ef" stroke="none"/><text x="73" y="101" font-size="8.2" fill="#182544" font-weight="700" text-anchor="middle">흠집</text><rect x="96" y="79" width="20" height="8" rx="2" fill="#4956ef" stroke="none"/><text x="106" y="101" font-size="8.2" fill="#182544" font-weight="700" text-anchor="middle">잔막</text><rect x="129" y="82" width="20" height="5" rx="2" fill="#cad5e5" stroke="none"/><text x="139" y="101" font-size="8.2" fill="#526582" font-weight="500" text-anchor="middle">얼룩</text><rect x="162" y="83" width="20" height="4" rx="2" fill="#cad5e5" stroke="none"/><text x="172" y="101" font-size="8.2" fill="#526582" font-weight="500" text-anchor="middle">기포</text><path d="M40,55L73,44L106,36L139,31L172,27" stroke="#fff" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M40,55L73,44L106,36L139,31L172,27" stroke="#008678" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="40" cy="55" r="2.3" fill="#fff" stroke="#008678"/><circle cx="73" cy="44" r="2.3" fill="#fff" stroke="#008678"/><circle cx="106" cy="36" r="3.8" fill="#fff" stroke="#008678"/><circle cx="106" cy="36" r="2" fill="#008678" stroke="none"/><circle cx="139" cy="31" r="2.3" fill="#fff" stroke="#008678"/><circle cx="172" cy="27" r="2.3" fill="#fff" stroke="#008678"/></svg></div>
+      <h3>파레토 차트 <small lang="en">Pareto Chart</small></h3>
+      <p>항목을 큰 순서로 세우고 상위 몇 개가 전체의 몇 퍼센트를 차지하는지 봐요.</p>
     </article><article>
       <div><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="색상 눈금" width="100%" height="100%" viewBox="0 0 216 112" font-family="Segoe UI, Malgun Gothic, sans-serif"><rect x="12" y="42" width="16" height="16" rx="0" fill="hsl(222,78%,55%)" stroke="none"/><rect x="28" y="42" width="16" height="16" rx="0" fill="hsl(204,78%,59%)" stroke="none"/><rect x="44" y="42" width="16" height="16" rx="0" fill="hsl(186,78%,63%)" stroke="none"/><rect x="60" y="42" width="16" height="16" rx="0" fill="hsl(168,78%,55%)" stroke="none"/><rect x="76" y="42" width="16" height="16" rx="0" fill="hsl(150,78%,59%)" stroke="none"/><rect x="92" y="42" width="16" height="16" rx="0" fill="hsl(132,78%,63%)" stroke="none"/><rect x="108" y="42" width="16" height="16" rx="0" fill="hsl(114,78%,55%)" stroke="none"/><rect x="124" y="42" width="16" height="16" rx="0" fill="hsl(96,78%,59%)" stroke="none"/><rect x="140" y="42" width="16" height="16" rx="0" fill="hsl(78,78%,63%)" stroke="none"/><rect x="156" y="42" width="16" height="16" rx="0" fill="hsl(60,78%,55%)" stroke="none"/><rect x="172" y="42" width="16" height="16" rx="0" fill="hsl(42,78%,59%)" stroke="none"/><rect x="188" y="42" width="16" height="16" rx="0" fill="hsl(24,78%,63%)" stroke="none"/><text x="12" y="75" font-size="10" fill="#182544" font-weight="550" text-anchor="start">0</text><text x="108" y="75" font-size="10" fill="#182544" font-weight="550" text-anchor="middle">50</text><text x="185" y="75" font-size="10" fill="#182544" font-weight="550" text-anchor="start">100</text></svg></div>
       <h3>색상 눈금 <small lang="en">Color Scale</small></h3>
@@ -1205,6 +1247,7 @@ steps|가져오기, 열 연결, 확인 순서로 진행할 때|현재 단계와 
 context|선택한 파일에만 적용되는 명령을 열 때|우클릭을 몰라도 같은 명령을 찾을 수 있게 해요.|toolbar popover frosted
 command|단축키 하나로 프로그램 명령을 검색할 때|실행할 수 없는 명령은 이유를 알려 줘요.|find menubar combo
 window|열어 둔 문서 여러 개를 구분할 때|창을 끌 수 있는 빈 공간을 남겨요.|menubar status tabs
+tearOff|측정값을 보며 다른 탭의 메모를 이어서 작성할 때|분리와 복귀 과정에서 입력 내용과 선택 위치를 보존해요. 놓을 수 있는 창을 강조하고 드래그 없이도 버튼으로 옮길 수 있게 해요.|tabs dock snapLayouts
 status|이미지의 좌표와 확대 배율을 계속 확인할 때|즉시 대응해야 하는 오류를 이곳에만 표시하지 않아요.|log banner progress
 splitter|탐색기와 결과 표의 너비를 직접 조절할 때|두 영역의 최소 크기와 원래 배치로 돌아갈 방법을 둬요.|dock sidebar slideIn
 dock|측정 도구 창을 옆이나 아래에 고정할 때|패널이 사라졌을 때 다시 찾을 메뉴를 제공해요.|splitter drawer property
@@ -1215,6 +1258,7 @@ drawer|목록을 유지하면서 선택 항목을 수정할 때|닫을 때 미�
 ribbon|편집 명령이 많고 작업 단계별로 나눌 수 있을 때|간단한 화면에는 짧은 도구 모음으로 충분해요.|toolbar menubar tabs
 scroll|긴 표에서 현재 위치와 남은 범위를 보일 때|여러 겹의 스크롤 영역이 겹치지 않게 해요.|pages overview splitter
 grid|행별 수치를 정렬하고 서로 비교할 때|숫자는 오른쪽으로 맞추고 단위를 열 머리에 둬요.|tableSk cellFlash inlineCell
+rangeStats|표에서 웨이퍼 몇 장의 특정 위치만 골라 두께를 비교할 때|같은 단위끼리만 집계해요. 0은 포함하고 빈칸은 제외한 뒤 제외 개수를 표시해요. 숫자가 없으면 평균을 비워 두고 키보드로도 범위를 바꾸게 해요.|grid pinColumn batchBar
 pivot|부서별 월간 처리량처럼 가로와 세로로 집계할 때|합계와 평균 중 무엇으로 집계했는지 명시해요.|grid heat stack
 treegrid|조립품과 하위 부품의 규격을 같은 표에서 볼 때|정렬해도 부모와 자식의 관계를 유지해요.|tree rowExpand grid
 list|사용 가능한 설정 묶음 중 하나를 고를 때|한 번 클릭이 선택인지 실행인지 구분해요.|select tree card
@@ -1262,6 +1306,7 @@ boxplot|여러 집단의 중앙값과 퍼짐을 비교할 때|수염의 정의�
 wave|짧은 시간에 변하는 센서 신호를 볼 때|축 단위와 표본 간격을 알려 주고 확대를 제공해요.|lineplot range zoom
 bubble|두 축의 관계에 생산량까지 함께 표현할 때|원의 넓이로 값을 표현하고 크기 범례를 둬요.|scatter legend heat
 band|공정이 통계적 관리 한계를 벗어나는지 확인할 때|관리 한계와 제품의 규격 한계를 구분해요.|lineplot scatter gauge
+pareto|불량 유형별로 발생 빈도와 설비 정지 시간의 순위가 다른지 볼 때|집계 기준에 따라 내림차순으로 다시 정렬하고 왼쪽 축에 단위, 오른쪽 축에 누적 비율을 표시해요. 기준선을 처음 넘거나 만나는 항목까지 포함하고 빈도가 원인을 입증하지는 않는다고 안내해요.|bars lineplot stack
 colorbar|열지도나 이미지의 색을 수치로 읽을 때|단위와 실제 최솟값, 최댓값을 표시해요.|heat legend color
 legend|여러 선이나 막대가 가리키는 대상을 구분할 때|색 이외에 기호나 선 모양도 함께 써요.|colorbar lineplot stack
 range|긴 파형 중 일부 시간 구간만 살펴볼 때|양쪽 끝의 정확한 숫자와 전체 범위 복원을 제공해요.|slider wave zoom
@@ -1328,6 +1373,7 @@ siteTrend|중심과 가장자리 두께가 서로 다르게 움직이는지 살�
 
   // src/updates.js
   var additions = {
+    "2027-01-01": ["pareto", "rangeStats", "tearOff"],
     "2026-12-31": ["zProjection", "savedFilters", "shortcutEditor"],
     "2026-12-30": ["lasso", "pinColumn", "renamePreview"],
     "2026-12-29": ["thkMap", "fdcTrend", "wfThk", "lotThk", "thkProfile", "thkRange", "thkDelta", "fdcTrace", "runOverlay", "chamberThk", "fdcThk", "siteTrend", "snapLayouts", "ruleBuilder", "lineProfile"],
@@ -1389,6 +1435,7 @@ command|명령 검색창|Command Palette|이름으로 명령을 찾아 실행해
 #창과 패널
 window|창 제목 표시줄|Title Bar|창 이름과 최소화·최대화·닫기를 둬요.|윈도우 창 맨 위 닫기 X 타이틀바|D|800 48
 snapLayouts|창 배치 선택기|Snap Layouts|분할 그림에서 칸을 골라 현재 창을 그 위치와 크기에 맞춰요.|윈도우 최대화 버튼 두 창 나란히 화면 반으로 나누기 바둑판 정렬 창 붙이기 좌우 분할 스냅 레이아웃|D|360 192
+tearOff|탭 분리와 합치기|Tab Tear-Out|탭을 밖으로 끌어 별도 창에서 보고 다시 원래 창으로 옮겨요.|탭 떼기 탭 빼기 새 창으로 열기 분리하기 두 창 나란히 비교 탭 떼어내기 다시 붙이기 합치기 드래그 윈도우 detachable tab|D|456 240
 status|하단 상태 표시줄|Status Bar|화면 아래에 상태와 좌표를 표시해요.|밑줄 상태바 하단 정보 확대 배율|DA|672 40
 splitter|분할 패널|Split Pane|경계를 끌어 두 영역의 크기를 조절해요.|화면 나누기 좌우 구분 스플리터 분할선|DWA|560 280
 dock|도킹 패널|Dock Panel|도구 창을 화면 가장자리에 붙여요.|도킹 창 고정 분리 핀 창 패널|D|304 312
@@ -1400,6 +1447,7 @@ ribbon|리본 메뉴|Ribbon|탭 아래에 관련 도구를 묶어 놓아요.|엑
 scroll|스크롤 막대|Scrollbar|가려진 내용을 위아래로 살펴봐요.|스크롤바 세로 이동 손잡이|DWA|40 296
 #표와 목록
 grid|데이터 표|Data Grid|행과 열로 데이터를 정렬하고 선택해요.|그리드 표 엑셀 정렬 테이블 리스트 조회|DWA|648 328
+rangeStats|선택한 셀 통계|Cell Range Statistics|표에서 숫자를 쓸어 선택하면 유효한 값의 개수와 평균, 최솟값, 최댓값을 바로 보여 줘요.|엑셀 셀 드래그 선택 영역 평균 구하기 빠른 계산 범위 요약 상태줄 최소 최대 개수 표 THK 두께 계측 빈칸 빼고 집계|DWA|480 248
 pinColumn|표 열 고정|Column Pinning|표를 옆으로 밀어도 기준 열을 왼쪽이나 오른쪽에 남겨 둬요.|엑셀 틀 고정 첫 열 고정 가로 스크롤 옆으로 넘겨도 이름 보이게 붙이기 열 잠금 고정 열 sticky frozen column|DWA|496 256
 transfer|두 목록 간 이동|Transfer List|왼쪽에서 필요한 항목을 골라 오른쪽에 모아요.|좌우 화살표 목록 옮기기 열 선택 양쪽 리스트 추가 빼기 선택 해제|DW|496 256
 pivot|피벗 테이블|Pivot Table|행과 열의 교차 기준으로 집계해요.|교차표 합계 요약표 피봇 집계|WA|504 248
@@ -1457,6 +1505,7 @@ boxplot|상자 수염 그림|Box Plot|중앙값과 퍼진 정도를 비교해요
 wave|파형 보기|Waveform|연속 신호의 진폭과 주기를 봐요.|오실로스코프 신호 그래프 파동|DA|520 240
 bubble|거품 차트|Bubble Chart|점의 크기로 세 번째 값을 나타내요.|버블 그래프 산점도 크기|A|432 280
 band|관리도|Control Chart|측정값이 관리 한계를 벗어났는지 봐요.|상한 하한 기준선 SPC 공정 품질|A|520 280
+pareto|파레토 차트|Pareto Chart|항목을 큰 순서로 세우고 상위 몇 개가 전체의 몇 퍼센트를 차지하는지 봐요.|불량 유형 순위 많은 순 설비 정지 시간 손실 발생 건수 누적 비율 누적선 막대 꺾은선 복합 그래프 원인별 우선순위 80 20 법칙 품질|DWA|512 264
 colorbar|색상 눈금|Color Scale|색과 실제 값의 대응 관계를 보여 줘요.|컬러바 범례 그라데이션 스케일|A|320 72
 legend|범례|Legend|선이나 점의 색이 뜻하는 항목을 알려요.|라벨 그래프 설명 구분|WA|320 48
 range|구간 조절기|Range Slider|손잡이 두 개로 볼 범위를 좁혀요.|양쪽 슬라이더 최소 최대 범위 선택 줌|A|360 64
@@ -1718,6 +1767,56 @@ siteTrend|측정점별 THK 추이|Site THK Trend|중심과 가장자리의 지�
     return `<g transform="translate(${x} ${y}) scale(${size / side})" shape-rendering="crispEdges">${shapes}</g>`;
   }
 
+  // src/inspection.js
+  var siteLabels = ["중심", "중간", "가장자리"];
+  var wafers = ["W01", "W02", "W03"];
+  var readings = [99.8, 100.2, 100.6, 100.4, null, 101.2, 100, 100.8, 101.6];
+  var cellLabels = wafers.flatMap((wf) => siteLabels.map((site) => wf + " " + site));
+  var faults = [
+    ["기포", 8, 75],
+    ["흠집", 22, 120],
+    ["잔막", 16, 160],
+    ["이물", 64, 80],
+    ["얼룩", 10, 65]
+  ];
+  var targets = [60, 70, 80, 90, 100];
+  var metrics = ["발생 건수", "정지 시간"];
+  var inspectionFields = {
+    pareto: [["metric", "집계 기준", metrics, 0], ["target", "누적 기준", targets.map((n) => n + "%"), 2]],
+    rangeStats: [["anchor", "선택 시작", cellLabels, 0], ["end", "선택 끝", cellLabels, 4]],
+    tearOff: [["detached", "메모 위치", ["원래 창", "별도 창"], 1]]
+  };
+  function paretoData({ metric = 0, target = 2 } = {}) {
+    const rows2 = faults.map((row2) => ({ label: row2[0], amount: row2[metric + 1] })).sort((a, b) => b.amount - a.amount);
+    const total = rows2.reduce((sum2, row2) => sum2 + row2.amount, 0);
+    let sum = 0;
+    for (const row2 of rows2) {
+      sum += row2.amount;
+      row2.running = sum;
+      row2.percent = sum * 100 / total;
+    }
+    const threshold = targets[target];
+    const count = rows2.findIndex((row2) => row2.running * 100 >= total * threshold) + 1;
+    return { rows: rows2, total, count, threshold, unit: metric ? "분" : "건", covered: rows2[count - 1] };
+  }
+  function rangeSummary({ anchor = 0, end = 4 } = {}) {
+    const width = siteLabels.length;
+    const between = (n, a, b) => n >= Math.min(a, b) && n <= Math.max(a, b);
+    const row2 = (i) => Math.floor(i / width);
+    const indices = readings.map((_, i) => i).filter((i) => between(row2(i), row2(anchor), row2(end)) && between(i % width, anchor % width, end % width));
+    const values = indices.map((i) => readings[i]).filter(Number.isFinite);
+    const count = values.length;
+    const tenths = values.reduce((sum, v) => sum + Math.round(v * 10), 0);
+    return {
+      indices,
+      count,
+      missing: indices.length - count,
+      avg: count ? (Math.round(tenths * 10 / count) / 100).toFixed(2) : "—",
+      min: count ? Math.min(...values).toFixed(1) : "—",
+      max: count ? Math.max(...values).toFixed(1) : "—"
+    };
+  }
+
   // src/process-art.js
   var seq = (n, f) => Array.from({ length: n }, (_, i) => f(i));
   var mean = (a) => a.reduce((sum, n) => sum + n, 0) / a.length;
@@ -1750,7 +1849,7 @@ siteTrend|측정점별 THK 추이|Site THK Trend|중심과 가장자리의 지�
         return { x, y, thk, before, delta: thk - before };
       });
       const values = sites.map((s) => s.thk);
-      const metrics = [40 + (center - 100) * 0.85 + Math.sin(i * 3.7), 298 + 6 * Math.cos(phase * 0.4) + day * 2 + eq * 8, 86 + eq + 4 * Math.sin(phase * 2) - day * 0.4];
+      const metrics2 = [40 + (center - 100) * 0.85 + Math.sin(i * 3.7), 298 + 6 * Math.cos(phase * 0.4) + day * 2 + eq * 8, 86 + eq + 4 * Math.sin(phase * 2) - day * 0.4];
       return {
         key: i,
         day,
@@ -1760,7 +1859,7 @@ siteTrend|측정점별 THK 추이|Site THK Trend|중심과 가장자리의 지�
         chamber: slot % 2 ? "B" : "A",
         run: "R" + (101 + i + eq * 32),
         sites,
-        metrics,
+        metrics: metrics2,
         avg: mean(values),
         range: span(values)
       };
@@ -1972,13 +2071,17 @@ siteTrend|측정점별 THK 추이|Site THK Trend|중심과 가장자리의 지�
       isMap(id) && ["mode", "표현 방식", ["실측점 + 보간", "실측점만"], 0]
     ].filter(Boolean);
   }
-  var settingFields = (id, eq) => id === "zProjection" ? projectionFields : processFields(id, eq);
+  function settingFields(id, eq) {
+    if (id === "zProjection") return projectionFields;
+    if (Object.hasOwn(inspectionFields, id)) return inspectionFields[id];
+    return processFields(id, eq);
+  }
   function settingText(id, value = {}, skin) {
     return settingFields(id, value.eq).map(([k, label, choices2, initial]) => label + " " + choices2[k === "mode" && skin === "classic" ? 1 : value[k] ?? initial]).join(" · ");
   }
   function demoForm(id) {
-    const fields2 = processFields(id).map(([name, label, options2]) => `<label>${label}<select data-setting="${name}">${options2.map((s, i) => `<option value="${i}">${s}</option>`).join("")}</select></label>`);
-    return '<div class="pb-process">' + fields2.join("") + '<output aria-live="polite"></output><small>합성 예시 · 실제 장비와 연결되지 않습니다.</small></div>';
+    const fields3 = processFields(id).map(([name, label, options2]) => `<label>${label}<select data-setting="${name}">${options2.map((s, i) => `<option value="${i}">${s}</option>`).join("")}</select></label>`);
+    return '<div class="pb-process">' + fields3.join("") + '<output aria-live="polite"></output><small>합성 예시 · 실제 장비와 연결되지 않습니다.</small></div>';
   }
   function mountProcess(el, id, changed) {
     const state = Object.fromEntries(processFields(id).map(([key2, , , initial]) => [key2, initial]));
@@ -2031,16 +2134,16 @@ siteTrend|측정점별 THK 추이|Site THK Trend|중심과 가장자리의 지�
     if (!e.ctrlKey || e.altKey || e.metaKey || e.isComposing || !/^Key[A-Z]$/.test(e.code)) return "";
     return (e.shiftKey ? "Ctrl+Shift+" : "Ctrl+") + e.code.at(-1);
   }
-  var analysisRows = sampleWafers(0).map(({ key: key2, lot, wf, run, chamber, metrics, avg }) => ({
+  var analysisRows = sampleWafers(0).map(({ key: key2, lot, wf, run, chamber, metrics: metrics2, avg }) => ({
     key: key2,
     label: lot + " / " + wf,
     run,
     chamber,
-    pressure: metrics[0],
-    power: metrics[1],
-    flow: metrics[2],
+    pressure: metrics2[0],
+    power: metrics2[1],
+    flow: metrics2[2],
     thk: avg,
-    x: 30 + (metrics[0] - 37) * 19,
+    x: 30 + (metrics2[0] - 37) * 19,
     y: 88 - (avg - 98) * 9
   }));
   var exampleLoop = [[77, 55], [78, 50], [91, 44], [111, 44], [128, 48], [132, 53], [127, 60], [111, 65], [101, 62], [91, 59], [81, 59]];
@@ -2254,7 +2357,29 @@ siteTrend|측정점별 THK 추이|Site THK Trend|중심과 가장자리의 지�
   var folder = (x, y, c = "#91b2ff") => group2(x, y, path("M0 0h6l2 2h8v10H0Z", "none", 0, c));
   var picture = (x, y, w, h, c = "#9ab6fa") => group2(x, y, `<svg width="${w}" height="${h}" viewBox="0 0 180 96" preserveAspectRatio="none">${rect(0, 0, 180, 96, "#e6eeff", 3)}${dot(132, 24, 11, "#ffc461")}${path("M0 80L54 20L95 57L128 37L180 86V96H0Z", "none", 0, c)}${path("M0 67L31 45L84 82L113 62L180 91V96H0Z", "none", 0, "#4967af")}</svg>`);
   var listRows = (x, y, n, step, labels2, marked = 0) => repeat2(n, (i) => rect(x, y + i * step, 164, step - 2, i === marked ? cloud : white2, 4) + t(x + 12, y + step - 7 + i * step, labels2[i], 10, i === marked ? blue2 : ink));
+  function paretoArt(state) {
+    const { rows: rows2, total, count, threshold, unit, covered } = paretoData(state);
+    const x = (i) => 40 + 33 * i, y = (n) => 87 - 60 * n / total;
+    const curve = rows2.map((r, i) => [x(i), y(r.running)]);
+    const cutoff = y(total * threshold / 100);
+    return panel(2, 2, 212, 108) + t(11, 16, unit === "건" ? "발생 (건)" : "정지 (분)", 9, ink, 700) + rect(60, 6, 92, 14, cloud, 6) + mid(106, 16, `상위 ${count}개 · ${covered.percent.toFixed(1)}%`, 8.5, blue2, 700) + line(160, 13, 172, 13, teal, 1.7) + dot(166, 13, 2.4, white2, teal) + t(204, 16, "누적 %", 9, teal, 700, "end") + [0, 0.5, 1].map((f) => line(25, y(f * total), 187, y(f * total), edge2, 0.6) + t(21, y(f * total) + 2.6, f * total, 7.5, gray2, 500, "end") + t(191, y(f * total) + 2.6 + (threshold === 90 && f === 1 ? -2 : threshold === 60 && f === 0.5 ? 2 : 0), 100 * f, 7.5, gray2)).join("") + `<path d="M25 ${cutoff}H187" stroke="${gray2}" stroke-dasharray="2 2" stroke-width=".7"/>` + (threshold === 100 ? "" : t(191, cutoff + 2.5 + (threshold === 90 ? 2 : threshold === 60 ? -2 : 0), threshold, 7.5, blue2, 700)) + rows2.map(({ label, amount }, i) => rect(x(i) - 10, y(amount), 20, 87 - y(amount), i < count ? blue2 : edge2, 2) + mid(x(i), 101, label, 8.2, i < count ? ink : gray2, i < count ? 700 : 500)).join("") + path("M" + curve.join("L"), white2, 3.4) + path("M" + curve.join("L"), teal, 1.6) + curve.map(([cx, cy], i) => dot(cx, cy, i === count - 1 ? 3.8 : 2.3, white2, teal) + (i === count - 1 ? dot(cx, cy, 2, teal) : "")).join("");
+  }
+  function statsArt(state) {
+    const { indices, count, missing, avg, min, max } = rangeSummary(state);
+    const start = indices[0], end = indices.at(-1);
+    const x = (i) => 52 + 51 * (i % 3), y = (i) => 26 + 17 * Math.floor(i / 3);
+    return panel(2, 2, 212, 108) + rect(7, 7, 202, 17, soft, 4) + t(11, 19, "THK (nm)", 8, gray2, 650) + siteLabels.map((s, i) => mid(x(i) + 25, 19, s, 8.4, ink)).join("") + wafers.map((wf, i) => t(13, 38 + 17 * i, wf, 9, gray2, 600)).join("") + repeat2(2, (i) => line(9, 43 + 17 * i, 207, 43 + 17 * i, edge2, 0.6)) + rect(x(start), y(start), x(end) - x(start) + 51, y(end) - y(start) + 17, cloud, 2, blue2) + readings.map((v, i) => t(x(i) + 44, y(i) + 12, v === null ? "—" : v.toFixed(1), 9.3, indices.includes(i) ? blue2 : ink, 600, "end")).join("") + rect(x(end) + 48, y(end) + 14, 5, 5, blue2, 1, white2) + rect(7, 82, 202, 23, soft, 4) + t(12, 96, `${count}개 · 빈칸 ${missing}`, 8.2, gray2) + mid(108, 96, "평균 " + avg, 9, blue2, 700) + t(204, 96, count ? min + " – " + max : "값 없음", 8.1, ink, 600, "end");
+  }
+  function tearOffArt({ detached = 1 } = {}) {
+    const memo = (x, y) => group2(x, y, t(0, 0, "W02", 9, blue2, 700) + row(26, -5, 50, edge2, 4) + row(0, 8, 70, edge2, 4) + row(0, 20, 48, edge2, 4));
+    const windowBox = (x, y, w, h) => rect(x, y + 2, w, h, "#17256516", 6) + panel(x, y, w, h) + rect(x + 2, y + 2, w - 4, 19, soft, 4);
+    if (!detached) return windowBox(20, 10, 176, 92) + t(32, 25, "측정값", 9, gray2) + rect(70, 13, 45, 20, white2, 4) + mid(92, 26, "메모", 9, blue2, 700) + line(73, 32, 112, 32, blue2, 1.5) + memo(36, 54) + path("M160 62l14-14m-8 0h8v8M161 51h-5v16h16v-5", blue2, 1.4);
+    return windowBox(5, 7, 121, 81) + rect(10, 10, 40, 19, white2, 4) + mid(30, 23, "측정값", 9, ink, 650) + `<rect x="54" y="11" width="37" height="14" rx="3" fill="${cloud}" stroke="${blue2}" stroke-dasharray="3 2"/>` + wafers.map((s, i) => t(14, 43 + i * 16, s, 8, gray2) + t(72, 43 + i * 16, readings[i * 3].toFixed(1), 9, ink, 600, "end")).join("") + windowBox(89, 36, 121, 70) + rect(94, 39, 47, 19, cloud, 4) + mid(117, 52, "메모", 9, blue2, 700) + cross(198, 47) + memo(101, 73) + path("M96 18Q141 8 152 32m-7-3 7 3 2-8", blue2, 1.8) + path("M132 50l2 14 4-4 4 6 3-2-4-6 5-1z", ink, 1, white2);
+  }
   function workbenchArt(id, state) {
+    if (id === "pareto") return paretoArt(state);
+    if (id === "rangeStats") return statsArt(state);
+    if (id === "tearOff") return tearOffArt(state);
     if (id === "shortcutEditor") {
       const cap = (x, w, key2) => rect(x, 40, w, 31, edge2, 6) + rect(x, 38, w, 30, white2, 6, edge2) + mid(x + w / 2, 57, key2, 12, ink, 650);
       return panel(5, 5, 206, 102) + t(16, 24, "측정 시작", 11, ink, 700) + t(199, 24, "단축키 변경", 8, gray2, 550, "end") + rect(15, 31, 186, 47, soft, 7) + cap(27, 46, "Ctrl") + mid(82, 57, "+", 12, gray2) + cap(91, 47, "Shift") + mid(147, 57, "+", 12, gray2) + cap(156, 32, "M") + dot(21, 92, 6, teal) + tick(21, 92) + t(32, 95, "사용 가능", 9, ink) + rect(155, 83, 45, 18, blue2, 5) + mid(177.5, 95, "적용", 9, white2, 650);
@@ -2457,10 +2582,10 @@ siteTrend|측정점별 THK 추이|Site THK Trend|중심과 가장자리의 지�
     const dateIcon = rect(174, 49, 14, 14, white2, 2, gray2) + line(174, 53, 188, 53, gray2) + path("M178 46v4m6-4v4", gray2);
     switch (k) {
       case "ruleBuilder":
-        return panel(6, 4, 204, 104) + rect(15, 12, 74, 21, cloud, 5) + t(23, 26, "모두 일치", 10, blue2, 700) + down(78, 22) + t(139, 26, "＋ 조건 추가", 10, blue2, 650) + path("M24 34V82H34M24 51H34", edge2, 1.4) + [["상태", "같음", "진행 중"], ["우선순위", "같음", "높음"]].map((fields2, i) => group2(
+        return panel(6, 4, 204, 104) + rect(15, 12, 74, 21, cloud, 5) + t(23, 26, "모두 일치", 10, blue2, 700) + down(78, 22) + t(139, 26, "＋ 조건 추가", 10, blue2, 650) + path("M24 34V82H34M24 51H34", edge2, 1.4) + [["상태", "같음", "진행 중"], ["우선순위", "같음", "높음"]].map((fields3, i) => group2(
           34,
           39 + 31 * i,
-          fields2.map((s, j) => rect(j * 53, 0, 49, 24, j === 2 ? cloud : soft, 4) + mid(j * 53 + 24, 16, s, 10, j === 2 ? blue2 : ink)).join("") + cross(164, 12)
+          fields3.map((s, j) => rect(j * 53, 0, 49, 24, j === 2 ? cloud : soft, 4) + mid(j * 53 + 24, 16, s, 10, j === 2 ? blue2 : ink)).join("") + cross(164, 12)
         )).join("");
       case "calendar":
         return panel(44, 2, 128, 108) + mid(108, 18, "4월", 11) + line(51, 26, 164, 26) + repeat2(30, (i) => {
@@ -3009,10 +3134,191 @@ siteTrend|측정점별 THK 추이|Site THK Trend|중심과 가장자리의 지�
     savedFilters: savedFiltersDemo
   };
 
+  // src/inspection-demos.js
+  var fields = inspectionFields.pareto.map(([key2, label, choices2]) => `<label>${label}<select data-setting="${key2}">${choices2.map((s, i) => `<option value="${i}">${s}</option>`).join("")}</select></label>`).join("");
+  var cellButton = (i) => `<td><button data-cell="${i}" aria-label="${cellLabels[i]} ${readings[i] === null ? "빈칸" : readings[i].toFixed(1) + " nm"}">${readings[i]?.toFixed(1) ?? "—"}</button></td>`;
+  var inspectionDemos = {
+    pareto: `<div class="pb-workbench pb-inspect pb-pareto">
+    <div class="pb-fields">${fields}</div>
+    <output aria-live="polite"></output>
+    <table aria-label="유형별 집계와 누적 비율">
+      <thead><tr><th>불량 유형</th><th data-unit></th><th>누적 비율</th></tr></thead><tbody></tbody>
+    </table>
+    <small>합성 예시입니다. 기준에 처음 도달한 행에 표시가 붙어요. 발생 빈도만으로 원인을 판단할 수는 없어요.</small>
+  </div>`,
+    rangeStats: `<div class="pb-workbench pb-inspect pb-stats">
+    <div class="pb-tools"><strong>THK 측정값 (nm)</strong><button data-all-cells>전체 선택</button></div>
+    <table aria-label="측정 위치별 웨이퍼 두께 예시">
+      <thead><tr><th>WF</th>${siteLabels.map((s) => `<th>${s}</th>`).join("")}</tr></thead>
+      <tbody>${wafers.map((wf, r) => `<tr><th scope="row">${wf}</th>${siteLabels.map((_, c) => cellButton(r * siteLabels.length + c)).join("")}</tr>`).join("")}</tbody>
+    </table>
+    <output aria-live="polite"></output>
+    <small>숫자를 드래그하거나 Shift를 누른 채 방향키로 범위를 늘리세요. ‘—’는 측정값이 없는 칸이에요.</small>
+  </div>`,
+    tearOff: `<div class="pb-workbench pb-inspect pb-tear">
+    <span>‘메모’ 탭을 다른 창으로 끌거나 아래 버튼을 누르세요.</span>
+    <div class="pb-desktops">
+      <div class="pb-window" data-home>
+        <div class="pb-tab-strip"><button data-measurements>측정값</button></div>
+        <div data-readings>${wafers.map((wf, i) => `<div>${wf} <b>${readings[i * 3].toFixed(1)} nm</b></div>`).join("")}</div>
+      </div>
+      <div class="pb-window" data-away>
+        <div class="pb-tab-strip"><button data-notetab><span aria-hidden="true">⠿</span>메모</button></div>
+        <textarea aria-label="예시 메모" maxlength="80">W02 다시 확인</textarea>
+        <span data-drop-note>새 창 위치</span>
+      </div>
+    </div>
+    <div class="pb-tools"><output aria-live="polite"></output><button data-move-tab></button></div>
+    <small>이 예시 안에서만 창이 나뉩니다. 메모는 옮겨도 유지되고 예시를 닫으면 사라져요.</small>
+  </div>`
+  };
+  function mountPareto(root, state, draw) {
+    const controls2 = root.querySelectorAll("select");
+    for (const el of controls2) el.value = state[el.dataset.setting];
+    function refresh() {
+      const { rows: rows2, unit, count, total, covered } = paretoData(state);
+      root.querySelector("output").value = `상위 ${count}개 · ${covered.running} / ${total}${unit} · 누적 ${covered.percent.toFixed(1)}%`;
+      root.querySelector("[data-unit]").textContent = state.metric ? "정지 시간 (분)" : "발생 (건)";
+      root.querySelector("tbody").innerHTML = rows2.map((row2) => `<tr${row2 === covered ? ' class="pb-cutoff"' : ""}><th scope="row">${row2.label}${row2 === covered ? " <span>도달</span>" : ""}</th><td>${row2.amount}</td><td>${row2.percent.toFixed(1)}%</td></tr>`).join("");
+      draw();
+    }
+    root.onchange = (e) => {
+      state[e.target.dataset.setting] = +e.target.value;
+      refresh();
+    };
+    refresh();
+  }
+  function mountStats(root, state, draw) {
+    const cells = Array.from(root.querySelectorAll("[data-cell]"));
+    const width = siteLabels.length;
+    function select(i, extend, focus = true) {
+      if (!extend) state.anchor = i;
+      state.end = i;
+      const { indices, count, missing, avg, min, max } = rangeSummary(state);
+      cells.forEach((b, index) => {
+        b.tabIndex = index === i ? 0 : -1;
+        b.setAttribute("aria-pressed", indices.includes(index));
+      });
+      if (focus) cells[i].focus({ preventScroll: true });
+      root.querySelector("output").value = `유효 ${count}개 · 빈칸 ${missing}개 · ${count ? `평균 ${avg} · 최소 ${min} · 최대 ${max} nm` : "측정값 없음"}`;
+      draw();
+    }
+    for (const [i, b] of cells.entries()) {
+      b.onkeydown = (e) => {
+        const dx = { ArrowRight: 1, ArrowLeft: -1 }[e.key] || 0;
+        const dy = { ArrowDown: 1, ArrowUp: -1 }[e.key] || 0;
+        if (!dx && !dy) return;
+        e.preventDefault();
+        const next = i + dx + dy * width;
+        if (next < 0 || next >= cells.length || i % width + dx < 0 || i % width + dx >= width) return;
+        select(next, e.shiftKey);
+      };
+      b.onclick = (e) => {
+        if (e.detail === 0) select(i, e.shiftKey);
+      };
+      b.onpointerdown = (e) => {
+        if (!e.isPrimary || e.button !== 0) return;
+        b.setPointerCapture(e.pointerId);
+        select(i, e.shiftKey);
+      };
+      b.onpointermove = b.onpointerup = (e) => {
+        if (!b.hasPointerCapture(e.pointerId)) return;
+        const target = document.elementFromPoint(e.clientX, e.clientY)?.closest("[data-cell]");
+        if (target && root.contains(target) && +target.dataset.cell !== state.end) select(+target.dataset.cell, true);
+      };
+    }
+    root.querySelector("[data-all-cells]").onclick = () => {
+      state.anchor = 0;
+      select(cells.length - 1, true, false);
+    };
+    select(state.end, true, false);
+  }
+  function mountTearOff(root, state, draw) {
+    const home = root.querySelector("[data-home]"), away = root.querySelector("[data-away]");
+    const tab = root.querySelector("[data-notetab]"), measure2 = root.querySelector("[data-measurements]");
+    const note = root.querySelector("textarea"), action = root.querySelector("[data-move-tab]");
+    const destination = () => state.detached ? home : away;
+    function activate(memo) {
+      measure2.setAttribute("aria-pressed", !!state.detached || !memo);
+      tab.setAttribute("aria-pressed", memo);
+      root.querySelector("[data-readings]").hidden = !state.detached && memo;
+      note.hidden = !memo;
+    }
+    function arrange() {
+      const host = state.detached ? away : home;
+      host.querySelector(".pb-tab-strip").append(tab);
+      host.append(note);
+      away.classList.toggle("pb-vacant", !state.detached);
+      root.querySelector("[data-drop-note]").hidden = !!state.detached;
+      action.textContent = state.detached ? "다시 합치기" : "탭 분리";
+      root.querySelector("output").value = state.detached ? "별도 창에서 보는 중" : "원래 창에 합쳐짐";
+      activate(true);
+      draw();
+    }
+    function move2() {
+      state.detached = 1 - state.detached;
+      arrange();
+    }
+    measure2.onclick = () => activate(!!state.detached);
+    tab.onclick = () => activate(true);
+    action.onclick = move2;
+    let drag;
+    const overTarget = (e) => {
+      const r = destination().getBoundingClientRect();
+      return e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+    };
+    function clear() {
+      drag = void 0;
+      tab.style.transform = "";
+      tab.classList.remove("pb-moving");
+      for (const win of [home, away]) win.classList.remove("pb-over");
+    }
+    tab.onpointerdown = (e) => {
+      if (e.button !== 0 || !e.isPrimary) return;
+      tab.setPointerCapture(e.pointerId);
+      drag = { id: e.pointerId, x: e.clientX, y: e.clientY };
+    };
+    tab.onpointermove = (e) => {
+      if (drag?.id !== e.pointerId) return;
+      tab.classList.add("pb-moving");
+      tab.style.transform = `translate(${e.clientX - drag.x}px,${e.clientY - drag.y}px)`;
+      destination().classList.toggle("pb-over", overTarget(e));
+    };
+    tab.onpointerup = (e) => {
+      if (drag?.id !== e.pointerId) return;
+      const drop = overTarget(e);
+      clear();
+      if (drop) {
+        move2();
+        tab.focus({ preventScroll: true });
+      }
+    };
+    tab.onlostpointercapture = tab.onpointercancel = clear;
+    tab.onkeydown = (e) => {
+      if (drag && e.key === "Escape") {
+        e.preventDefault();
+        clear();
+      }
+    };
+    arrange();
+  }
+  var mountInspection = { pareto: mountPareto, rangeStats: mountStats, tearOff: mountTearOff };
+  function mountInspectionDemo(root, id, updateSettings) {
+    const state = Object.fromEntries(inspectionFields[id].map(([key2, , , initial]) => [key2, initial]));
+    const diagram = root.closest("dialog").querySelector(".pb-big");
+    function draw() {
+      diagram.innerHTML = partArt(id, "", true, state, root.closest(".part-browser").dataset.look);
+      updateSettings({ ...state });
+    }
+    root.closest(".pb-demo").addEventListener("stylechange", draw);
+    mountInspection[id](root, state, draw);
+  }
+
   // src/new-demos.js
   var look = (el) => el.closest(".part-browser")?.dataset.look;
   var zoneStyle = ([, x, y, w, h]) => `grid-area:${y + 1}/${x + 1}/span ${h}/span ${w}`;
   var extraDemos = {
+    ...inspectionDemos,
     ...workbenchDemos,
     snapLayouts: `<div class="pb-snap-layouts">
     <span>작업 창을 놓을 칸을 고르세요.</span>
@@ -3088,8 +3394,8 @@ siteTrend|측정점별 THK 추이|Site THK Trend|중심과 가장자리의 지�
     };
     choose(root.querySelector('[data-layout="2"][data-zone="1"]'));
   }
-  var fields = ["상태", "우선순위", "담당팀"];
-  var choices = fields.map((_, i) => [...new Set(sampleTasks.map((row2) => row2[i + 1]))]);
+  var fields2 = ["상태", "우선순위", "담당팀"];
+  var choices = fields2.map((_, i) => [...new Set(sampleTasks.map((row2) => row2[i + 1]))]);
   function builderDemo(root) {
     const rules = root.querySelector(".pb-rules"), join = root.querySelector("select"), add = root.querySelector("[data-add-rule]");
     const setOptions = (select, values) => select.replaceChildren(...values.map((value) => new Option(value, value)));
@@ -3102,7 +3408,7 @@ siteTrend|측정점별 THK 추이|Site THK Trend|중심과 가장자리의 지�
       });
       const matches = sampleTasks.filter((row2) => !conditions.length || (join.value === "and" ? conditions.every((test) => test(row2)) : conditions.some((test) => test(row2))));
       join.disabled = conditions.length < 2;
-      add.disabled = conditions.length >= fields.length;
+      add.disabled = conditions.length >= fields2.length;
       root.querySelector("output").value = (conditions.length ? "검색 결과 " : "전체 ") + matches.length + "건";
       root.querySelector("tbody").innerHTML = matches.map((row2) => "<tr>" + row2.map((s) => "<td>" + s + "</td>").join("") + "</tr>").join("") || '<tr><td colspan="4">조건을 바꾸거나 삭제해 보세요.</td></tr>';
     }
@@ -3111,7 +3417,7 @@ siteTrend|측정점별 THK 추이|Site THK Trend|중심과 가장자리의 지�
       el.setAttribute("role", "group");
       el.innerHTML = '<select aria-label="항목"></select><select aria-label="비교"></select><select aria-label="값"></select><button>×</button>';
       const [field, op, value] = el.querySelectorAll("select");
-      setOptions(field, fields);
+      setOptions(field, fields2);
       field.selectedIndex = index;
       setOptions(op, ["같음", "다름"]);
       const changeField = () => setOptions(value, choices[field.selectedIndex]);
@@ -3129,7 +3435,7 @@ siteTrend|측정점별 THK 추이|Site THK Trend|중심과 가장자리의 지�
     }
     add.onclick = () => {
       const used = Array.from(rules.children, (el) => el.querySelector("select").selectedIndex);
-      const field = addRule(fields.findIndex((_, i) => !used.includes(i)));
+      const field = addRule(fields2.findIndex((_, i) => !used.includes(i)));
       refresh();
       field.focus();
     };
@@ -3273,6 +3579,7 @@ siteTrend|측정점별 THK 추이|Site THK Trend|중심과 가장자리의 지�
     update();
   }
   function mountExtra(el, id, updateSettings) {
+    if (Object.hasOwn(inspectionDemos, id)) return mountInspectionDemo(el.querySelector(".pb-inspect"), id, updateSettings);
     if (Object.hasOwn(mountWorkbench, id)) return mountWorkbench[id](el.querySelector(".pb-workbench"), updateSettings);
     if (id === "snapLayouts") return layoutDemo(el.querySelector(".pb-snap-layouts"));
     if (id === "ruleBuilder") return builderDemo(el.querySelector(".pb-builder"));

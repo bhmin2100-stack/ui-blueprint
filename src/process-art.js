@@ -1,5 +1,6 @@
 // Deterministic example measurements. No file or live equipment connection.
 import {projectionFields} from './projection.js'
+import {inspectionFields} from './inspection.js'
 const seq=(n,f)=>Array.from({length:n},(_,i)=>f(i))
 const mean=a=>a.reduce((sum,n)=>sum+n,0)/a.length
 const span=a=>Math.max(...a)-Math.min(...a)
@@ -232,7 +233,11 @@ export function processFields(id,eq=0){
     isMap(id)&&['mode','표현 방식',['실측점 + 보간','실측점만'],0]
   ].filter(Boolean)
 }
-export const settingFields=(id,eq)=>id==='zProjection'?projectionFields:processFields(id,eq)
+export function settingFields(id,eq){
+  if(id==='zProjection')return projectionFields
+  if(Object.hasOwn(inspectionFields,id))return inspectionFields[id]
+  return processFields(id,eq)
+}
 export function validSettings(id,value){
   if(!value||typeof value!=='object'||Array.isArray(value))return false
   const fields=settingFields(id)

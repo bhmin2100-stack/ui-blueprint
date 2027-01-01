@@ -48,6 +48,21 @@ test('process settings and styles survive save, reopen, drag and agent handoff',
   assert.throws(()=>readFile(html.replace('"skin":"night"','"skin":"__proto__"')))
   assert.throws(()=>readFile(html.replace('"group":1','"group":-1')))
 })
+test('inspection examples keep selected settings but reject free text and invalid choices',()=>{
+  for(const [id,settings,token,bad] of [
+    ['pareto',{metric:1,target:3},'집계 기준 정지 시간 · 누적 기준 90%',{metric:2}],
+    ['rangeStats',{anchor:8,end:2},'선택 시작 W03 가장자리 · 선택 끝 W01 가장자리',{anchor:9}],
+    ['tearOff',{detached:0},'메모 위치 원래 창',{detached:0,memo:'draft'}]
+  ]){
+    const tool=paletteItem('control',id,'night',settings)
+    const doc={...emptyDoc(),items:[makeBox([],tool,8,8,true)]}
+    const html=exportHTML(doc,'','')
+    assert.deepEqual(readFile(html),doc)
+    for(const text of [html,plainSpec(doc,'')])assert.ok(text.includes(token))
+    assert.equal(paletteItem('control',id,'night',bad),null)
+    assert.throws(()=>readFile(html.replace(JSON.stringify(settings),JSON.stringify(bad))))
+  }
+})
 test('image projection settings survive placement, HTML round trip and text handoff',()=>{
   const settings={first:1,last:3,method:1}
   const tool=paletteItem('control','zProjection','night',settings)

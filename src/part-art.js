@@ -6,6 +6,7 @@ import {processArt,processKinds} from './process-art.js'
 import {analysisRows,exampleLoop,insideLoop,renameRows,defaultFilters,taskMatches} from './workbench.js'
 import {slices,methods,projectionValues,projectSlices,planeArt} from './projection.js'
 import {tintArt,detailedArt} from './skins.js'
+import {paretoData,rangeSummary,readings,siteLabels,wafers} from './inspection.js'
 const ink='#25344c', gray='#60718b', edge='#cad5e5', soft='#eef3fa', cloud='#e3ecff',blue='#295be7',violet='#8769df',teal='#18887c',white='#fff'
 const repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('')
 const rect=(x,y,w,h,fill=white,r=5,stroke='none')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${stroke}"/>`
@@ -28,7 +29,57 @@ const chip=(x,y,s,w=53)=>rect(x,y,w,22,cloud,6)+t(x+7,y+15,s,10,blue)+cross(x+w-
 const folder=(x,y,c='#91b2ff')=>group(x,y,path('M0 0h6l2 2h8v10H0Z','none',0,c))
 const picture=(x,y,w,h,c='#9ab6fa')=>group(x,y,`<svg width="${w}" height="${h}" viewBox="0 0 180 96" preserveAspectRatio="none">${rect(0,0,180,96,'#e6eeff',3)}${dot(132,24,11,'#ffc461')}${path('M0 80L54 20L95 57L128 37L180 86V96H0Z','none',0,c)}${path('M0 67L31 45L84 82L113 62L180 91V96H0Z','none',0,'#4967af')}</svg>`)
 const listRows=(x,y,n,step,labels,marked=0)=>repeat(n,i=>rect(x,y+i*step,164,step-2,i===marked?cloud:white,4)+t(x+12,y+step-7+i*step,labels[i],10,i===marked?blue:ink))
+function paretoArt(state){
+  const {rows,total,count,threshold,unit,covered}=paretoData(state)
+  const x=i=>40+33*i,y=n=>87-60*n/total
+  const curve=rows.map((r,i)=>[x(i),y(r.running)])
+  const cutoff=y(total*threshold/100)
+  return panel(2,2,212,108)+t(11,16,unit==='건'?'발생 (건)':'정지 (분)',9,ink,700)+
+    rect(60,6,92,14,cloud,6)+mid(106,16,`상위 ${count}개 · ${covered.percent.toFixed(1)}%`,8.5,blue,700)+
+    line(160,13,172,13,teal,1.7)+dot(166,13,2.4,white,teal)+t(204,16,'누적 %',9,teal,700,'end')+
+    [0,.5,1].map(f=>line(25,y(f*total),187,y(f*total),edge,.6)+
+      t(21,y(f*total)+2.6,f*total,7.5,gray,500,'end')+
+      t(191,y(f*total)+2.6+(threshold===90&&f===1?-2:threshold===60&&f===.5?2:0),100*f,7.5,gray)).join('')+
+    `<path d="M25 ${cutoff}H187" stroke="${gray}" stroke-dasharray="2 2" stroke-width=".7"/>`+
+    (threshold===100?'':t(191,cutoff+2.5+(threshold===90?2:threshold===60?-2:0),threshold,7.5,blue,700))+
+    rows.map(({label,amount},i)=>rect(x(i)-10,y(amount),20,87-y(amount),i<count?blue:edge,2)+
+      mid(x(i),101,label,8.2,i<count?ink:gray,i<count?700:500)).join('')+
+    path('M'+curve.join('L'),white,3.4)+path('M'+curve.join('L'),teal,1.6)+
+    curve.map(([cx,cy],i)=>dot(cx,cy,i===count-1?3.8:2.3,white,teal)+(i===count-1?dot(cx,cy,2,teal):'')).join('')
+}
+function statsArt(state){
+  const {indices,count,missing,avg,min,max}=rangeSummary(state)
+  const start=indices[0],end=indices.at(-1)
+  const x=i=>52+51*(i%3),y=i=>26+17*Math.floor(i/3)
+  return panel(2,2,212,108)+rect(7,7,202,17,soft,4)+t(11,19,'THK (nm)',8,gray,650)+
+    siteLabels.map((s,i)=>mid(x(i)+25,19,s,8.4,ink)).join('')+
+    wafers.map((wf,i)=>t(13,38+17*i,wf,9,gray,600)).join('')+
+    repeat(2,i=>line(9,43+17*i,207,43+17*i,edge,.6))+
+    rect(x(start),y(start),x(end)-x(start)+51,y(end)-y(start)+17,cloud,2,blue)+
+    readings.map((v,i)=>t(x(i)+44,y(i)+12,v===null?'—':v.toFixed(1),9.3,indices.includes(i)?blue:ink,600,'end')).join('')+
+    rect(x(end)+48,y(end)+14,5,5,blue,1,white)+rect(7,82,202,23,soft,4)+
+    t(12,96,`${count}개 · 빈칸 ${missing}`,8.2,gray)+mid(108,96,'평균 '+avg,9,blue,700)+
+    t(204,96,count?min+' – '+max:'값 없음',8.1,ink,600,'end')
+}
+function tearOffArt({detached=1}={}){
+  const memo=(x,y)=>group(x,y,t(0,0,'W02',9,blue,700)+row(26,-5,50,edge,4)+
+    row(0,8,70,edge,4)+row(0,20,48,edge,4))
+  const windowBox=(x,y,w,h)=>rect(x,y+2,w,h,'#17256516',6)+panel(x,y,w,h)+rect(x+2,y+2,w-4,19,soft,4)
+  if(!detached)return windowBox(20,10,176,92)+t(32,25,'측정값',9,gray)+
+    rect(70,13,45,20,white,4)+mid(92,26,'메모',9,blue,700)+line(73,32,112,32,blue,1.5)+
+    memo(36,54)+path('M160 62l14-14m-8 0h8v8M161 51h-5v16h16v-5',blue,1.4)
+  return windowBox(5,7,121,81)+rect(10,10,40,19,white,4)+mid(30,23,'측정값',9,ink,650)+
+    `<rect x="54" y="11" width="37" height="14" rx="3" fill="${cloud}" stroke="${blue}" stroke-dasharray="3 2"/>`+
+    wafers.map((s,i)=>t(14,43+i*16,s,8,gray)+t(72,43+i*16,readings[i*3].toFixed(1),9,ink,600,'end')).join('')+
+    windowBox(89,36,121,70)+rect(94,39,47,19,cloud,4)+mid(117,52,'메모',9,blue,700)+
+    cross(198,47)+memo(101,73)+
+    path('M96 18Q141 8 152 32m-7-3 7 3 2-8',blue,1.8)+
+    path('M132 50l2 14 4-4 4 6 3-2-4-6 5-1z',ink,1,white)
+}
 function workbenchArt(id,state){
+  if(id==='pareto')return paretoArt(state)
+  if(id==='rangeStats')return statsArt(state)
+  if(id==='tearOff')return tearOffArt(state)
   if(id==='shortcutEditor'){
     const cap=(x,w,key)=>rect(x,40,w,31,edge,6)+rect(x,38,w,30,white,6,edge)+mid(x+w/2,57,key,12,ink,650)
     return panel(5,5,206,102)+t(16,24,'측정 시작',11,ink,700)+t(199,24,'단축키 변경',8,gray,550,'end')+

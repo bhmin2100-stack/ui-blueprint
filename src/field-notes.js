@@ -32,6 +32,7 @@ steps|가져오기, 열 연결, 확인 순서로 진행할 때|현재 단계와 
 context|선택한 파일에만 적용되는 명령을 열 때|우클릭을 몰라도 같은 명령을 찾을 수 있게 해요.|toolbar popover frosted
 command|단축키 하나로 프로그램 명령을 검색할 때|실행할 수 없는 명령은 이유를 알려 줘요.|find menubar combo
 window|열어 둔 문서 여러 개를 구분할 때|창을 끌 수 있는 빈 공간을 남겨요.|menubar status tabs
+tearOff|측정값을 보며 다른 탭의 메모를 이어서 작성할 때|분리와 복귀 과정에서 입력 내용과 선택 위치를 보존해요. 놓을 수 있는 창을 강조하고 드래그 없이도 버튼으로 옮길 수 있게 해요.|tabs dock snapLayouts
 status|이미지의 좌표와 확대 배율을 계속 확인할 때|즉시 대응해야 하는 오류를 이곳에만 표시하지 않아요.|log banner progress
 splitter|탐색기와 결과 표의 너비를 직접 조절할 때|두 영역의 최소 크기와 원래 배치로 돌아갈 방법을 둬요.|dock sidebar slideIn
 dock|측정 도구 창을 옆이나 아래에 고정할 때|패널이 사라졌을 때 다시 찾을 메뉴를 제공해요.|splitter drawer property
@@ -42,6 +43,7 @@ drawer|목록을 유지하면서 선택 항목을 수정할 때|닫을 때 미�
 ribbon|편집 명령이 많고 작업 단계별로 나눌 수 있을 때|간단한 화면에는 짧은 도구 모음으로 충분해요.|toolbar menubar tabs
 scroll|긴 표에서 현재 위치와 남은 범위를 보일 때|여러 겹의 스크롤 영역이 겹치지 않게 해요.|pages overview splitter
 grid|행별 수치를 정렬하고 서로 비교할 때|숫자는 오른쪽으로 맞추고 단위를 열 머리에 둬요.|tableSk cellFlash inlineCell
+rangeStats|표에서 웨이퍼 몇 장의 특정 위치만 골라 두께를 비교할 때|같은 단위끼리만 집계해요. 0은 포함하고 빈칸은 제외한 뒤 제외 개수를 표시해요. 숫자가 없으면 평균을 비워 두고 키보드로도 범위를 바꾸게 해요.|grid pinColumn batchBar
 pivot|부서별 월간 처리량처럼 가로와 세로로 집계할 때|합계와 평균 중 무엇으로 집계했는지 명시해요.|grid heat stack
 treegrid|조립품과 하위 부품의 규격을 같은 표에서 볼 때|정렬해도 부모와 자식의 관계를 유지해요.|tree rowExpand grid
 list|사용 가능한 설정 묶음 중 하나를 고를 때|한 번 클릭이 선택인지 실행인지 구분해요.|select tree card
@@ -89,6 +91,7 @@ boxplot|여러 집단의 중앙값과 퍼짐을 비교할 때|수염의 정의�
 wave|짧은 시간에 변하는 센서 신호를 볼 때|축 단위와 표본 간격을 알려 주고 확대를 제공해요.|lineplot range zoom
 bubble|두 축의 관계에 생산량까지 함께 표현할 때|원의 넓이로 값을 표현하고 크기 범례를 둬요.|scatter legend heat
 band|공정이 통계적 관리 한계를 벗어나는지 확인할 때|관리 한계와 제품의 규격 한계를 구분해요.|lineplot scatter gauge
+pareto|불량 유형별로 발생 빈도와 설비 정지 시간의 순위가 다른지 볼 때|집계 기준에 따라 내림차순으로 다시 정렬하고 왼쪽 축에 단위, 오른쪽 축에 누적 비율을 표시해요. 기준선을 처음 넘거나 만나는 항목까지 포함하고 빈도가 원인을 입증하지는 않는다고 안내해요.|bars lineplot stack
 colorbar|열지도나 이미지의 색을 수치로 읽을 때|단위와 실제 최솟값, 최댓값을 표시해요.|heat legend color
 legend|여러 선이나 막대가 가리키는 대상을 구분할 때|색 이외에 기호나 선 모양도 함께 써요.|colorbar lineplot stack
 range|긴 파형 중 일부 시간 구간만 살펴볼 때|양쪽 끝의 정확한 숫자와 전체 범위 복원을 제공해요.|slider wave zoom

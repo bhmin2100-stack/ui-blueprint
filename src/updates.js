@@ -1,5 +1,6 @@
 // Use the Korean calendar day for both offline copies and the scheduled update.
 export const additions={
+  '2027-01-01':['pareto','rangeStats','tearOff'],
   '2026-12-31':['zProjection','savedFilters','shortcutEditor'],
   '2026-12-30':['lasso','pinColumn','renamePreview'],
   '2026-12-29':['thkMap','fdcTrend','wfThk','lotThk','thkProfile','thkRange','thkDelta','fdcTrace','runOverlay','chamberThk','fdcThk','siteTrend','snapLayouts','ruleBuilder','lineProfile'],
