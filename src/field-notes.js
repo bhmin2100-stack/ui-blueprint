@@ -1,5 +1,8 @@
 // Concrete examples, limits, and useful comparisons for browsing without a search term.
 const rows=`
+semanticZoom|긴 파일 목록에서 몇 달 전의 검사 자료로 바로 이동할 때|전체 보기로 돌아가면 마지막으로 연 묶음에 표시와 키보드 초점을 남겨요. 묶음별 파일 수도 보여 주세요.|tree thumbs list
+columnMapping|엑셀에서 내보낸 CSV와 프로그램의 열 이름이 다를 때|원본 열 이름과 예시 값을 나란히 보여 줘요. 필수 열 누락, 중복 연결과 단위 불일치를 확인하고 승인 전에는 저장하지 않아요.|upload transfer grid
+linkedCursor|같은 공정 설비에서 FDC 값이 튄 날의 WF 두께를 함께 볼 때|두 그래프의 공정일 눈금을 맞추고 단위는 따로 표시해요. 날짜만으로 짝짓지 말고 LOT·WF·RUN을 확인해요. 계측일은 따로 표기하고 짝이 없는 지점은 비워 둬요.|fdcTrend wfThk fdcThk
 button|검사 시작, 저장, 조회처럼 한 번 실행할 때|켜진 상태를 유지해야 한다면 스위치를 써요.|switch split busyBtn
 switch|자동 저장처럼 바꾸자마자 반영할 설정|저장 버튼을 눌러야 반영된다면 체크박스가 더 자연스러워요.|check radio button
 check|내보낼 열을 여러 개 고를 때|하나만 고를 수 있다면 라디오 버튼을 써요.|radio checks switch

@@ -50,6 +50,9 @@ test('process settings and styles survive save, reopen, drag and agent handoff',
 })
 test('inspection examples keep selected settings but reject free text and invalid choices',()=>{
   for(const [id,settings,token,bad] of [
+    ['linkedCursor',{eq:1,param:2,slot:3,day:7},'공정 설비 EQ-02 · FDC 파라미터 Flow (sccm) · LOT 내 WF W04 · 공정일 04/08',{day:8}],
+    ['columnMapping',{lot_id:1,slot:2,film_nm:3},'lot_id → LOT · slot → WF · film_nm → 두께 (nm)',{film_nm:4}],
+    ['semanticZoom',{month:5,detail:1},'선택한 달 6월 · 보기 파일 목록',{month:6}],
     ['pareto',{metric:1,target:3},'집계 기준 정지 시간 · 누적 기준 90%',{metric:2}],
     ['rangeStats',{anchor:8,end:2},'선택 시작 W03 가장자리 · 선택 끝 W01 가장자리',{anchor:9}],
     ['tearOff',{detached:0},'메모 위치 원래 창',{detached:0,memo:'draft'}]

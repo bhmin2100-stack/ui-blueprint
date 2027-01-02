@@ -5,6 +5,7 @@ export const looks={
 }
 export const skinNote=skin=>looks[skin].join(' · ')
 const nightColors={
+  '#6544bb':'#c8a0ff',
   '#25344c':'#eef6ff','#60718b':'#afc3dd','#cad5e5':'#44536c','#eef3fa':'#243553',
   '#e3ecff':'#253e5b','#295be7':'#42dec8','#8769df':'#ba9afd','#18887c':'#6eebd8',
   '#dbe4f5':'#42536d','#89aafa':'#6277de','#a9bfff':'#495f8d','#e8edf6':'#0e192d',

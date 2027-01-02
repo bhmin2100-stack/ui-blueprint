@@ -5,7 +5,8 @@ import {recentIds,newIds,newGroup,additions,addedOn} from '../src/updates.js'
 import {maskCount,partArt,windowLayouts,profileRow} from '../src/part-art.js'
 import {analysisRows,exampleLoop,insideLoop,renameRows,readShortcut,defaultFilters,taskMatches} from '../src/workbench.js'
 import {slices,projectSlices,updateProjection} from '../src/projection.js'
-import {paretoData,rangeSummary} from '../src/inspection.js'
+import {paretoData,rangeSummary,months,mappingData,suggestedMapping} from '../src/inspection.js'
+import {linkedData,sampleWafers} from '../src/process-art.js'
 
 test('every addition is dated once and references a real part',()=>{
   const ids=Object.values(additions).flat()
@@ -34,9 +35,45 @@ test('new examples can be found without knowing their names',()=>{
     ['두 창 나란히','snapLayouts'],['조건 하나라도','ruleBuilder'],['한 줄 밝기','lineProfile'],
     ['점 동그라미','lasso'],['엑셀 틀 고정','pinColumn'],['파일명 한번에','renamePreview'],
     ['단축키 바꾸기','shortcutEditor'],['검색 조건 기억','savedFilters'],['사진 여러 장 합치기','zProjection'],
-    ['불량 많은 순','pareto'],['엑셀 셀 평균','rangeStats'],['탭 다시 붙이기','tearOff']]){
+    ['불량 많은 순','pareto'],['엑셀 셀 평균','rangeStats'],['탭 다시 붙이기','tearOff'],
+    ['그래프 같이 움직이는 선','linkedCursor'],['엑셀 열 맞추기','columnMapping'],['월별 모아 보기','semanticZoom']]){
     assert.ok(findParts({query}).includes(byPart[id]))
   }
+})
+test('linked points use the same run even when THK was measured the next day',()=>{
+  for(const eq of [0,1]){
+    const records=sampleWafers(eq)
+    for(const param of [0,1,2])for(const slot of [0,1,2,3])for(let day=0;day<8;day++){
+      const r=records[day*4+slot]
+      const {current,series,processed,measured}=linkedData({eq,param,slot,day})
+      assert.equal(current.run,r.run)
+      assert.equal(processed,'04/0'+(day+1))
+      assert.equal(measured,'04/0'+(day+(slot===3?2:1)))
+      assert.equal(series[0].values[day],r.metrics[param])
+      assert.equal(series[1].values[day],r.avg)
+      for(const {values,domain:[low,high]} of series){
+        assert.equal(values.length,8)
+        assert.ok(values[day]>=low&&values[day]<=high)
+      }
+    }
+  }
+})
+test('CSV mapping flags missing, duplicate and swapped fields and only accepts the three intended pairs',()=>{
+  assert.match(mappingData().status,/누락된 항목 · 두께/)
+  assert.deepEqual(mappingData({film_nm:2}).rows.map(r=>r.error),['','중복','중복'])
+  assert.equal(mappingData({lot_id:2,slot:1,film_nm:3}).status,'불일치')
+  assert.equal(mappingData(suggestedMapping).ready,true)
+  for(let lot_id=0;lot_id<4;lot_id++)for(let slot=0;slot<4;slot++)for(let film_nm=0;film_nm<4;film_nm++){
+    assert.equal(mappingData({lot_id,slot,film_nm}).ready,lot_id===1&&slot===2&&film_nm===3)
+  }
+})
+test('semantic zoom only reveals files from the current month',()=>{
+  months.forEach((m,month)=>{
+    const overview=partArt('semanticZoom','',true,{month,detail:0})
+    const detail=partArt('semanticZoom','',true,{month,detail:1})
+    assert.equal(overview.includes('.csv'),false)
+    for(const other of months)for(const file of other.files)assert.equal(detail.includes(file.name),m===other)
+  })
 })
 test('Pareto sorting changes with the unit and includes the first category meeting the threshold',()=>{
   for(const metric of [0,1]){

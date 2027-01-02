@@ -8,10 +8,36 @@ const faults=[
 ]
 const targets=[60,70,80,90,100]
 const metrics=['발생 건수','정지 시간']
+export const months=[3,2,4,3,2,4].map((count,i)=>({
+  label:(i+1)+'월',
+  files:Array.from({length:count},(_,j)=>{
+    const day=3+i+j*6
+    return {day,name:`검사_0${i+1}${String(day).padStart(2,'0')}.csv`}
+  })
+}))
+const targetsCSV=['건너뜀','LOT','WF','두께 (nm)']
+const columns=[['lot_id','L106'],['slot','W02'],['film_nm','102.8']]
+// Explicit matches for these synthetic headers only. Do not infer by column order.
+export const suggestedMapping={lot_id:1,slot:2,film_nm:3}
 export const inspectionFields={
+  semanticZoom:[['month','선택한 달',months.map(m=>m.label),2],['detail','보기',['월별 묶음','파일 목록'],0]],
+  columnMapping:columns.map(([key])=>[key,key+' →',targetsCSV,key==='film_nm'?0:suggestedMapping[key]]),
   pareto:[['metric','집계 기준',metrics,0],['target','누적 기준',targets.map(n=>n+'%'),2]],
   rangeStats:[['anchor','선택 시작',cellLabels,0],['end','선택 끝',cellLabels,4]],
   tearOff:[['detached','메모 위치',['원래 창','별도 창'],1]]
+}
+
+export function mappingData(state={}){
+  const selected=inspectionFields.columnMapping.map(([key,,,initial])=>state[key]??initial)
+  const missing=targetsCSV.filter((_,i)=>i&&!selected.includes(i))
+  const rows=columns.map(([key,sample],i)=>{
+    const value=selected[i]
+    const error=!value?'미연결':selected.filter(v=>v===value).length>1?'중복':value!==suggestedMapping[key]?'불일치':''
+    return {key,sample,value,label:targetsCSV[value],error}
+  })
+  const issues=[...new Set(rows.map(r=>r.error).filter(s=>s&&s!=='미연결'))]
+  if(missing.length)issues.push('누락된 항목 · '+missing.join(', '))
+  return {rows,ready:!issues.length,status:issues.join(' · ')||'연결 완료'}
 }
 
 export function paretoData({metric=0,target=2}={}){

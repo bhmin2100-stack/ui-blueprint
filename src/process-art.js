@@ -30,6 +30,26 @@ export function sampleWafers(eq){
   })
 }
 const fixtures=[sampleWafers(0),sampleWafers(1)]
+const slots=fixtures[0].slice(0,4).map(r=>r.wf)
+// Geometry in the 216 × 112 preview, shared by rendering and pointer hit testing.
+export const linkedPlot={first:86,step:16,days:8}
+const linkedFields=[
+  ['eq','공정 설비',['EQ-01','EQ-02'],0],
+  ['param','FDC 파라미터',params.map(([s,u])=>s+' ('+u+')'),0],
+  ['slot','LOT 내 WF',slots,1],
+  ['day','공정일',seq(linkedPlot.days,date),5]
+]
+// Select the same slot in each LOT. Both points come from ONE run record,
+// even when the wafer was measured the next day.
+export function linkedData({eq=0,param=0,slot=1,day=5}={}){
+  const rows=fixtures[eq].filter(r=>r.wf===slots[slot])
+  const current=rows[day], [sensor,unit]=params[param]
+  const series=[
+    {name:sensor,unit,values:rows.map(r=>r.metrics[param]),domain:[[37,45],[290,330],[78,92]][param]},
+    {name:'THK',unit:'nm',values:rows.map(r=>r.avg),domain:[98,105]}
+  ]
+  return {series,current,eq:'EQ-0'+(eq+1),day,processed:date(current.day),measured:date(current.measured)}
+}
 const contours=new Map()
 const isMap=id=>id==='thkMap'||id==='thkDelta'
 const isTrace=id=>id==='fdcTrace'||id==='runOverlay'
@@ -234,6 +254,7 @@ export function processFields(id,eq=0){
   ].filter(Boolean)
 }
 export function settingFields(id,eq){
+  if(id==='linkedCursor')return linkedFields
   if(id==='zProjection')return projectionFields
   if(Object.hasOwn(inspectionFields,id))return inspectionFields[id]
   return processFields(id,eq)

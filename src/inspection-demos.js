@@ -1,12 +1,32 @@
 import {partArt} from './part-art.js'
-import {inspectionFields,paretoData,rangeSummary,siteLabels,wafers,readings,cellLabels} from './inspection.js'
+import {inspectionFields,paretoData,rangeSummary,siteLabels,wafers,readings,cellLabels,months,mappingData,suggestedMapping} from './inspection.js'
+import {settingFields,linkedData,linkedPlot} from './process-art.js'
 
-const fields=inspectionFields.pareto.map(([key,label,choices])=>
-  `<label>${label}<select data-setting="${key}">${choices.map((s,i)=>`<option value="${i}">${s}</option>`).join('')}</select></label>`).join('')
+const selectField=([key,label,choices])=>
+  `<label>${label}<select data-setting="${key}">${choices.map((s,i)=>`<option value="${i}">${s}</option>`).join('')}</select></label>`
 const cellButton=i=>`<td><button data-cell="${i}" aria-label="${cellLabels[i]} ${readings[i]===null?'빈칸':readings[i].toFixed(1)+' nm'}">${readings[i]?.toFixed(1)??'—'}</button></td>`
 export const inspectionDemos={
+  linkedCursor:`<div class="pb-workbench pb-inspect pb-linked">
+    <div class="pb-tools"><span>공정일 <b data-date></b></span><label><input type="checkbox" data-follow>마우스 따라가기</label></div>
+    <input type="range" aria-label="공정일" min="0" max="${linkedPlot.days-1}" step="1" data-setting="day">
+    <div class="pb-fields">${settingFields('linkedCursor').slice(0,3).map(selectField).join('')}</div>
+    <output aria-live="polite"></output>
+    <small>합성 예시입니다. 슬라이더나 방향키로 공정일을 고정하세요. W04의 두께는 다음 날 계측했어요.</small>
+  </div>`,
+  columnMapping:`<div class="pb-workbench pb-inspect pb-mapping">
+    <div class="pb-tools"><strong>CSV 열 → 필수 항목</strong><button data-match>자동 연결</button></div>
+    <div class="pb-fields">${inspectionFields.columnMapping.map(selectField).join('')}</div>
+    <output aria-live="polite"></output>
+    <small>LOT, WF, 두께(nm)를 한 번씩 연결하세요. 합성 예시로만 동작하며 파일을 읽거나 저장하지 않아요.</small>
+  </div>`,
+  semanticZoom:`<div class="pb-workbench pb-inspect pb-months">
+    <div class="pb-tools"><output aria-live="polite"></output><button data-months-back>← 전체 묶음</button></div>
+    <div data-month-picker>${months.map(({label,files},i)=>`<button data-month="${i}">${label}<small>${files.length}개</small></button>`).join('')}</div>
+    <ul aria-label="검사 파일 목록"></ul>
+    <small>달을 눌러 예시 파일을 확인하세요. 전체 묶음으로 돌아가면 방금 연 달이 선택돼요.</small>
+  </div>`,
   pareto:`<div class="pb-workbench pb-inspect pb-pareto">
-    <div class="pb-fields">${fields}</div>
+    <div class="pb-fields">${inspectionFields.pareto.map(selectField).join('')}</div>
     <output aria-live="polite"></output>
     <table aria-label="유형별 집계와 누적 비율">
       <thead><tr><th>불량 유형</th><th data-unit></th><th>누적 비율</th></tr></thead><tbody></tbody>
@@ -38,6 +58,87 @@ export const inspectionDemos={
     <div class="pb-tools"><output aria-live="polite"></output><button data-move-tab></button></div>
     <small>이 예시 안에서만 창이 나뉩니다. 메모는 옮겨도 유지되고 예시를 닫으면 사라져요.</small>
   </div>`
+}
+
+function mountLinked(root,state,draw){
+  const chart=root.closest('dialog').querySelector('.pb-big')
+  const slider=root.querySelector('[data-setting=day]'),follow=root.querySelector('[data-follow]')
+  function refresh(){
+    const {series,current,day,processed,measured}=linkedData(state)
+    const detail=series.map(s=>s.name+' '+s.values[day].toFixed(2)+' '+s.unit).join(' · ')
+    root.querySelector('output').value=`${current.lot} / ${current.wf} / ${current.run} · ${detail} · 계측 ${measured}`
+    slider.value=day
+    slider.setAttribute('aria-valuetext',processed)
+    root.querySelector('[data-date]').textContent=processed
+    draw()
+  }
+  for(const el of root.querySelectorAll('[data-setting]')){
+    el.value=state[el.dataset.setting]
+    el.oninput=()=>{
+      if(el===slider)follow.checked=false
+      state[el.dataset.setting]=+el.value
+      refresh()
+    }
+  }
+  chart.onpointermove=e=>{
+    if(!follow.checked||e.pointerType!=='mouse'||e.buttons)return
+    const {x,y}=new DOMPoint(e.clientX,e.clientY).matrixTransform(chart.querySelector('svg').getScreenCTM().inverse())
+    const day=Math.round((x-linkedPlot.first)/linkedPlot.step)
+    if(y<24||y>106||day<0||day>=linkedPlot.days)return
+    if(day!==state.day){state.day=day;refresh()}
+  }
+  refresh()
+}
+
+function mountMapping(root,state,draw){
+  const controls=root.querySelectorAll('select')
+  const output=root.querySelector('output')
+  function refresh(){
+    const {rows,ready,status}=mappingData(state)
+    controls.forEach((el,i)=>{
+      el.value=rows[i].value
+      el.setAttribute('aria-invalid',!!rows[i].error)
+    })
+    const wrong=rows.filter(r=>r.error==='불일치').map(r=>r.key)
+    output.classList.toggle('pb-invalid',!ready)
+    output.value=status+(wrong.length?' ('+wrong.join(', ')+')':'')
+    draw()
+  }
+  for(const el of controls)el.onchange=()=>{
+    state[el.dataset.setting]=+el.value
+    refresh()
+  }
+  root.querySelector('[data-match]').onclick=()=>{
+    Object.assign(state,suggestedMapping)
+    refresh()
+  }
+  refresh()
+}
+
+function mountMonths(root,state,draw){
+  const picker=root.querySelector('[data-month-picker]'),list=root.querySelector('ul')
+  const buttons=picker.querySelectorAll('button'),back=root.querySelector('[data-months-back]')
+  function refresh(){
+    const {files,label}=months[state.month]
+    buttons.forEach((b,i)=>b.setAttribute('aria-pressed',i===state.month))
+    picker.hidden=!!state.detail
+    list.hidden=back.hidden=!state.detail
+    list.innerHTML=files.map(f=>`<li>${f.name}</li>`).join('')
+    root.querySelector('output').value=state.detail?label+' · 파일 '+files.length+'개':'검사 파일 · 월별 묶음'
+    draw()
+  }
+  buttons.forEach((b,i)=>b.onclick=()=>{
+    state.month=i
+    state.detail=1
+    refresh()
+    back.focus()
+  })
+  back.onclick=()=>{
+    state.detail=0
+    refresh()
+    buttons[state.month].focus()
+  }
+  refresh()
 }
 
 function mountPareto(root,state,draw){
@@ -161,9 +262,12 @@ function mountTearOff(root,state,draw){
   arrange()
 }
 
-const mountInspection={pareto:mountPareto,rangeStats:mountStats,tearOff:mountTearOff}
+const mountInspection={
+  linkedCursor:mountLinked,columnMapping:mountMapping,semanticZoom:mountMonths,
+  pareto:mountPareto,rangeStats:mountStats,tearOff:mountTearOff
+}
 export function mountInspectionDemo(root,id,updateSettings){
-  const state=Object.fromEntries(inspectionFields[id].map(([key,,,initial])=>[key,initial]))
+  const state=Object.fromEntries(settingFields(id).map(([key,,,initial])=>[key,initial]))
   const diagram=root.closest('dialog').querySelector('.pb-big')
   function draw(){
     diagram.innerHTML=partArt(id,'',true,state,root.closest('.part-browser').dataset.look)

@@ -2,11 +2,11 @@
 import {byPart} from './parts.js'
 import {effectScene} from './effect-art.js'
 import {isEffect} from './effects.js'
-import {processArt,processKinds} from './process-art.js'
+import {processArt,processKinds,linkedData,linkedPlot} from './process-art.js'
 import {analysisRows,exampleLoop,insideLoop,renameRows,defaultFilters,taskMatches} from './workbench.js'
 import {slices,methods,projectionValues,projectSlices,planeArt} from './projection.js'
 import {tintArt,detailedArt} from './skins.js'
-import {paretoData,rangeSummary,readings,siteLabels,wafers} from './inspection.js'
+import {paretoData,rangeSummary,readings,siteLabels,wafers,months,mappingData} from './inspection.js'
 const ink='#25344c', gray='#60718b', edge='#cad5e5', soft='#eef3fa', cloud='#e3ecff',blue='#295be7',violet='#8769df',teal='#18887c',white='#fff'
 const repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('')
 const rect=(x,y,w,h,fill=white,r=5,stroke='none')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${stroke}"/>`
@@ -76,7 +76,70 @@ function tearOffArt({detached=1}={}){
     path('M96 18Q141 8 152 32m-7-3 7 3 2-8',blue,1.8)+
     path('M132 50l2 14 4-4 4 6 3-2-4-6 5-1z',ink,1,white)
 }
+function linkedArt(state){
+  const {series,current,eq,day,processed,measured}=linkedData(state)
+  const x=i=>linkedPlot.first+linkedPlot.step*i
+  return panel(2,2,212,108)+
+    t(10,15,eq+'  /  '+current.lot+' · '+current.wf,8.2,ink,700)+
+    t(206,15,'공정 '+processed+' · 계측 '+measured,7.6,gray,600,'end')+
+    line(10,21,206,21,edge,.6)+
+    rect(x(day)-5,24,10,67,cloud,3)+
+    `<path d="M${x(day)} 24V91" stroke="${ink}" stroke-dasharray="2 2" stroke-width=".8"/>`+
+    series.map(({name,unit,values,domain:[low,high]},k)=>{
+      const y=28+k*36,c=k?'#8566cc':blue
+      const points=values.map((v,i)=>[x(i),y+25*(high-v)/(high-low)])
+      const curve='M'+points.join('L')
+      return t(11,y+4,name,8.5,ink,650)+t(11,y+17,values[day].toFixed(2),12.5,k?'#6544bb':blue,700)+
+        t(11,y+26,unit,7.8,gray,550)+
+        [high,low].map((v,i)=>t(79,y+2.5+i*25,v,7,gray,500,'end')+line(85,y+i*25,200,y+i*25,edge,.6)).join('')+
+        `<path d="${curve}V${y+25}H${x(0)}Z" fill="${c}" opacity=".09"/>`+
+        path(curve,c,1.25)+points.map(([cx,cy],i)=>i===day
+          ?dot(cx,cy,4.5,white,c)+dot(cx,cy,2.6,c)
+          :dot(cx,cy,1.6,white,c)).join('')
+    }).join('')+
+    t(11,103,'공정일 · 4월',7.6,gray)+rect(x(day)-7,94,14,12,blue,4)+
+    repeat(linkedPlot.days,i=>mid(x(i),103,'0'+(i+1),7.5,i===day?white:ink,i===day?700:500))
+}
+function mappingArt(state){
+  const {rows,status,ready}=mappingData(state)
+  return panel(2,2,212,108)+t(11,15,'원본 열',8,gray)+t(58,15,'예시 값',8,gray)+
+    t(117,15,'가져올 항목',8,gray)+line(10,20,206,20,edge,.6)+
+    rows.map(({key,sample,label,error},i)=>{
+      const y=33+i*21,c=!error?teal:error==='미연결'?gray:'#b52137'
+      return t(11,y+3,key,9,ink,650)+t(58,y+3,sample,8.6,gray)+
+        path(`M94 ${y}h11m-3-3 3 3-3 3`,c,1.2)+
+        rect(113,y-8,72,16,error?soft:white,4,error?c:edge)+t(118,y+3,label,8.4,error?c:ink,600)+
+        path(`M174 ${y-1}l3 3 3-3`,gray,1.25)+dot(199,y,6,c)+
+        (error?mid(199,y+3,error==='미연결'?'–':'!',9,white,750):tick(199,y))
+    }).join('')+
+    rect(7,88,202,17,ready?'#d7f5e9':'#fff4d6',4)+t(12,99.5,status,8.2,ready?'#086149':'#774511',650)+
+    t(203,99.5,rows.filter(r=>!r.error).length+' / 3',8,ready?'#086149':'#774511',700,'end')
+}
+function monthArt({month=2,detail=0}={}){
+  const {label,files}=months[month]
+  const header=panel(2,2,212,108)+
+    (detail?path('M16 9l-5 5 5 5m-5-5h11',blue,1.4):repeat(4,i=>rect(11+i%2*7,8+Math.floor(i/2)*7,5,5,blue,1)))+
+    t(29,17,detail?label+' 검사 파일':'월별 검사 파일',10,ink,700)+
+    t(204,17,detail?'전체 묶음':months.reduce((n,m)=>n+m.files.length,0)+'개 파일',8.5,detail?blue:gray,600,'end')
+  if(detail)return header+files.map(({name,day},i)=>{
+    const y=26+20*i
+    return (i%2?'':rect(8,y,200,18,soft,4))+
+      group(15,y+3,path('M0 0h7l3 3v9H0Z',teal,.9,'#d7f5e9')+path('M7 0v3h3M2 6h6M2 9h6',teal,.8))+
+      t(33,y+12,name,9,ink,600)+t(201,y+12,label+' '+day+'일',8,gray,500,'end')
+  }).join('')
+  return header+months.map((m,i)=>{
+    const selected=i===month,c=selected?blue:ink
+    return group(10+i%3*67,27+Math.floor(i/3)*40,
+      rect(0,0,61,35,selected?cloud:soft,5,selected?blue:'none')+
+      folder(6,10,selected?blue:'#91b2ff')+rect(8,13,12,6,white,1)+
+      path('M5 15h18l-2 9H7Z','none',0,selected?blue:'#6598fe')+
+      t(29,15,m.label,10,c,700)+t(29,27,m.files.length+'개',8,gray))
+  }).join('')
+}
 function workbenchArt(id,state){
+  if(id==='linkedCursor')return linkedArt(state)
+  if(id==='columnMapping')return mappingArt(state)
+  if(id==='semanticZoom')return monthArt(state)
   if(id==='pareto')return paretoArt(state)
   if(id==='rangeStats')return statsArt(state)
   if(id==='tearOff')return tearOffArt(state)

@@ -2,6 +2,16 @@
 
 편집기와 백과사전에는 직접 그린 벡터 그림과 예시 동작을 넣습니다. 아래 자료는 용어와 사용 방식을 살펴본 공개 문서입니다. 프로그램을 열 때 외부 자료를 불러오지 않습니다.
 
+## 2027-01-02
+
+개별 부품 3종을 더해 전체 153종이 됐습니다. **새로 추가**에서 예시를 조작한 뒤 큰 그림을 캔버스로 끌어 놓으면 선택한 설정이 설계도와 AI 요청문에 반영됩니다. 모든 수치와 파일명은 합성 예시입니다. 실제 파일과 설비에는 접근하지 않습니다.
+
+| 부품 | 직접 해 보기 | 참고 |
+| --- | --- | --- |
+| FDC·THK 연동 커서 · Synchronized Crosshairs | 설비와 파라미터를 고르고 ‘마우스 따라가기’를 켜 두 그래프의 같은 공정일을 짚어 보세요. 슬라이더로 날짜를 고정할 수 있어요. W04는 같은 RUN의 두께를 다음 날 계측한 예시입니다. | [Highcharts](https://www.highcharts.com/demo/highcharts/synchronized-charts) · [Carbon Design System](https://www.carbondesignsystem.com/building-blocks/data-visualization/axes-and-labels) |
+| CSV 열 연결 · Column Mapping | film_nm을 WF에 연결해 중복과 누락 표시를 확인하세요. ‘자동 연결’을 누르면 예시 열 세 개를 알맞게 맞춥니다. | [Microsoft Power Apps](https://learn.microsoft.com/en-us/power-apps/user/import-data#review-mapping) |
+| 월별 묶음 이동 · Semantic Zoom | 월별 파일 수를 한눈에 보고 원하는 달을 열어 보세요. ‘전체 묶음’으로 돌아오면 마지막으로 연 달에 키보드 초점이 돌아옵니다. | [Microsoft Windows](https://learn.microsoft.com/en-us/windows/apps/develop/ui/controls/semantic-zoom) |
+
 ## 2027-01-01
 
 개별 부품 3종을 더해 전체 150종이 됐습니다. **새로 추가**에서 부품을 열고 예시를 조작한 다음 큰 그림을 끌어 놓으세요. 차트의 집계 기준과 누적 기준, 표의 선택 범위, 탭 분리 상태가 각각 설계도와 AI 요청문에 반영됩니다. 수치는 모두 합성 데이터입니다.

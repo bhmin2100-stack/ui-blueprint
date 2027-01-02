@@ -27,6 +27,7 @@ password|비밀번호 입력|Password Field|입력한 글자를 가려서 보여
 color|색상 선택기|Color Picker|색을 고르거나 색상 코드를 확인해요.|팔레트 컬러 피커 색깔 RGB HEX|DA|208 48
 upload|파일 놓기 영역|Drop Zone|파일을 끌어다 놓는 자리를 표시해요.|업로드 첨부 드래그 드롭 불러오기|DWA|384 168
 #메뉴와 탐색
+semanticZoom|월별 묶음 이동|Semantic Zoom|월별로 모아 보고 원하는 달을 눌러 그 달의 파일로 바로 이동해요.|폴더 한눈에 전체 보기 월별 점프 그룹 목록 빠른 이동 시맨틱 줌 날짜별 모아 보기|DA|448 232
 menubar|상단 메뉴 바|Menu Bar|파일·편집 같은 명령을 묶어 둬요.|윈도우 위쪽 메뉴 모음 풀다운|D|656 48
 toolbar|도구 모음|Toolbar|자주 쓰는 명령을 아이콘으로 모아요.|툴바 도구 상자 단축 버튼 상단|DA|456 56
 keyTips|키 안내 배지|KeyTips|Alt를 누르면 메뉴 위에 실행 키가 떠요.|단축키 키보드 알트 글자 힌트 리본 키팁 마우스 없이 메뉴|D|352 144
@@ -53,6 +54,7 @@ drawer|옆에서 여는 패널|Drawer|화면을 유지하며 옆에 상세 창�
 ribbon|리본 메뉴|Ribbon|탭 아래에 관련 도구를 묶어 놓아요.|엑셀 오피스 위쪽 메뉴 도구 그룹|D|784 112
 scroll|스크롤 막대|Scrollbar|가려진 내용을 위아래로 살펴봐요.|스크롤바 세로 이동 손잡이|DWA|40 296
 #표와 목록
+columnMapping|CSV 열 연결|Column Mapping|가져올 파일의 각 열을 어디에 넣을지 예시 값을 보며 맞춰요.|엑셀 열 맞추기 필드 매핑 매칭 불러오기 업로드 헤더 가져오기 중복 누락 컬럼 대응|DW|448 232
 grid|데이터 표|Data Grid|행과 열로 데이터를 정렬하고 선택해요.|그리드 표 엑셀 정렬 테이블 리스트 조회|DWA|648 328
 rangeStats|선택한 셀 통계|Cell Range Statistics|표에서 숫자를 쓸어 선택하면 유효한 값의 개수와 평균, 최솟값, 최댓값을 바로 보여 줘요.|엑셀 셀 드래그 선택 영역 평균 구하기 빠른 계산 범위 요약 상태줄 최소 최대 개수 표 THK 두께 계측 빈칸 빼고 집계|DWA|480 248
 pinColumn|표 열 고정|Column Pinning|표를 옆으로 밀어도 기준 열을 왼쪽이나 오른쪽에 남겨 둬요.|엑셀 틀 고정 첫 열 고정 가로 스크롤 옆으로 넘겨도 이름 보이게 붙이기 열 잠금 고정 열 sticky frozen column|DWA|496 256
@@ -132,6 +134,7 @@ angle|각도 측정|Angle Tool|세 점을 찍어 두 선 사이의 각을 재요
 crosshair|십자선|Crosshair|커서가 가리키는 지점의 좌표를 봐요.|십자 커서 조준선 좌표 픽셀 위치|DA|352 248
 overview|전체 위치 보기|Minimap|확대한 부분이 전체 어디인지 확인해요.|미니맵 내비게이터 네비게이터 전체보기|DA|240 176
 #반도체 공정 분석
+linkedCursor|FDC·THK 연동 커서|Synchronized Crosshairs|같은 공정일의 두 그래프에서 세로선을 함께 움직여 한 웨이퍼의 센서 값과 평균 두께를 읽어요.|차트 같이 움직이는 선 마우스 동기화 십자선 날짜별 트렌드 비교 파라미터 설비 LOT WF 겹쳐 보기 동시 툴팁 압력|DWA|512 264
 thkMap|THK 맵|Film Thickness Map|웨이퍼의 각 계측 위치에 막 두께를 색과 숫자로 표시해요.|THK map 두께맵 박막 웨이퍼맵 wafer WF 두께 분포 사이트 측정점|DWA|488 256
 fdcTrend|날짜별 FDC 산점도|FDC Parameter Trend|파라미터별로 공정 진행일에 따른 FDC 값을 점으로 봐요.|파라메터 parameter 날짜별 센서 데이터 data 트렌드 트랜드 점 그래프 설비 압력 유량 RF|DWA|512 264
 wfThk|설비별 WF 두께 추이|Wafer THK Trend|선택한 설비를 거친 웨이퍼의 THK 계측값을 날짜별로 봐요.|WF 웨이퍼 wafer 설비별 장비 호기 EQP 진행일 측정일 계측일 점 그래프 두께 트랜드 트렌드|DWA|512 264
